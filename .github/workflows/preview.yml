@@ -1,0 +1,56 @@
+name: Publish Chroma preview
+on:
+  push:
+    branches: [main]
+    paths: ['Website Starter.html']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: chroma-public-preview
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'aboodiqtr/Chroma-Theme'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read only the standalone page from current main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/git"
+          blob=$(gh api "$api/trees/main" --jq '.tree[] | select(.path == "Website Starter.html" and .type == "blob" and .mode == "100644") | .sha')
+          [[ "$blob" =~ ^[0-9a-f]{40}$ ]]
+          gh api "$api/blobs/$blob" --jq .content | base64 --decode > "$RUNNER_TEMP/preview.html"
+          test -s "$RUNNER_TEMP/preview.html"
+          test "$(git hash-object "$RUNNER_TEMP/preview.html")" = "$blob"
+
+      - name: Publish index.html to the isolated Pages repository
+        env:
+          DEPLOY_KEY: ${{ secrets.CHROMA_PREVIEW_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key="$RUNNER_TEMP/preview_key"
+          trap 'rm -f "$key" "$RUNNER_TEMP/preview.html"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$key"
+          unset DEPLOY_KEY
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$RUNNER_TEMP/hosts"
+          export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/hosts"
+          git clone --quiet --depth 1 --single-branch --branch main git@github.com:aboodiqtr/Chroma-Theme-Preview.git public
+          cd public
+          test "$(git ls-files)" = index.html
+          test -f index.html && test ! -L index.html
+          cp "$RUNNER_TEMP/preview.html" index.html
+          git add -- index.html
+          test "$(git rev-parse :index.html)" = "$(git hash-object "$RUNNER_TEMP/preview.html")"
+          if git diff --cached --quiet && [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then
+            echo "Preview is current."
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit --allow-empty -m 'Refresh interactive website preview'
+          git push origin HEAD:main
