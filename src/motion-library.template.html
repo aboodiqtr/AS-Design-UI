@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="AS Design UI Motion Library: original motion presets for buttons, toggles, text, data, cards and feedback. Every preset follows your brand colour and light or dark mode."><meta name="theme-color" id="chromeColor"><title>Motion Library · AS Design UI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-1%20-1%2018%2018%22%3E%3Cpath%20fill%3D%22%231016da%22%20d%3D%22M0%204h4v4h2v2.5h4V13h3v3H0Z%22/%3E%3Cpath%20fill%3D%22%23090f30%22%20d%3D%22M16%2012h-4V8h-2V5.5H6V3H3V0h13Z%22/%3E%3Cpath%20fill%3D%22%23005aff%22%20d%3D%22M7%207h2v2H7Z%22/%3E%3C/svg%3E">
+<style>
+/*@@FONT@@*/
+/*@@MOTION_CSS@@*/
+*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:16px/1.5 Geist,system-ui,sans-serif;transition:background .3s,color .3s}
+main,header,footer{width:min(1120px,90%);margin:auto}a{color:inherit}
+h1,h2,h3,p{margin:0;text-wrap:balance}p{color:var(--muted)}
+:focus-visible{outline:3px solid var(--focus-ring);outline-offset:4px}
+button{font:inherit}
+.controls{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:10px 5%;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);font-size:14px}
+.controls label{display:flex;align-items:center;gap:8px;font-weight:550}.controls input[type=color]{width:44px;height:36px;padding:2px;border:1px solid var(--border);border-radius:10px;background:var(--surface);cursor:pointer}
+.controls output{font:500 14px ui-monospace,monospace;color:var(--muted);min-width:8ch}
+.controls>button{min-height:40px;padding:6px 14px;border-radius:100px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+.controls>button:hover{border-color:var(--focus-ring)}
+.presets{display:flex;gap:6px}.presets button{width:24px;height:24px;border-radius:50%;padding:0;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--border);background:var(--c);cursor:pointer;transition:transform .18s var(--ease-back)}.presets button:hover{transform:scale(1.15)}.presets button[aria-pressed=true]{box-shadow:0 0 0 2px var(--focus-ring)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid var(--border)}
+.logo{display:inline-flex;align-items:center;gap:12px;font-size:20px;font-weight:600;letter-spacing:-.04em;text-decoration:none;white-space:nowrap}
+.logo svg{width:28px;height:28px}
+header nav{display:flex;gap:24px;color:var(--muted);flex-wrap:wrap}header nav a{text-decoration:none;padding-block:8px}header nav a:hover{color:var(--focus-ring)}
+.intro{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:64px 0 40px}
+.intro h1{font-size:clamp(40px,6vw,76px);font-weight:500;letter-spacing:-.055em;line-height:1.02}
+.intro p{font-size:18px;margin-top:20px;max-width:46ch}
+.intro .as-haze{border-radius:50% 50% 20px 20px/40% 40% 20px 20px;min-height:300px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--border)}
+section{padding:40px 0;border-top:1px solid var(--border)}section>h2{font-size:clamp(26px,3.4vw,36px);font-weight:500;letter-spacing:-.03em}section>p{margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px;margin-top:24px}
+.tile{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:24px;background:var(--surface);overflow:hidden}
+.stage{min-height:210px;display:grid;place-items:center;padding:28px 20px;background:linear-gradient(160deg,var(--background),color-mix(in srgb,var(--primary-subtle) 45%,var(--background)))}
+.meta{display:flex;flex-direction:column;gap:4px;padding:16px 18px 18px;border-top:1px solid var(--border)}
+.meta h3{font-size:18px;font-weight:600;letter-spacing:-.02em}.meta p{font-size:14px}
+.meta .row{display:flex;gap:8px;margin-top:10px}
+.meta .row button{min-height:38px;padding:6px 14px;border-radius:100px;border:1px solid var(--border);background:var(--background);color:var(--text);cursor:pointer;font-size:14px}
+.meta .row button:hover{border-color:var(--focus-ring)}
+footer{padding:32px 0 48px;border-top:1px solid var(--border);color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+#toast{position:fixed;bottom:24px;left:50%;translate:-50% 0;background:var(--text);color:var(--surface);border-radius:14px;padding:14px 22px;z-index:30;animation:as-drop .45s var(--ease-back)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* demo content */
+.mini{padding:16px;border-radius:14px;height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;background:var(--background);color:var(--text)}
+.mini b{font-size:15px}.mini span{font-size:12px;color:var(--muted)}.mini em{font-style:normal;font-size:12px;font-weight:600;background:var(--primary);color:var(--on-primary);padding:6px 12px;border-radius:100px}
+.stage .as-cascade,.stage .as-scramble{font-size:28px;font-weight:600;letter-spacing:-.03em;text-align:center}
+.stage .as-highlight-wrap{font-size:22px;font-weight:500;line-height:1.5;text-align:center;max-width:22ch}
+.chart{width:100%;max-width:300px}
+@media(max-width:760px){.intro{grid-template-columns:1fr;padding:36px 0 24px}.controls{gap:8px}.controls output{display:none}header{flex-wrap:wrap;gap:8px}header nav{gap:6px 14px;font-size:14px;width:100%}}
+</style>
+<body>
+<aside class="controls" aria-label="Theme"><label>Brand <input type="color" id="picker" value="#332d52"></label><output id="hex" for="picker"></output><div class="presets" role="group" aria-label="Brand presets"></div><button id="mode">Dark mode</button></aside>
+<header><a class="logo" href="https://aboodiqtr.github.io/AS-Design-UI-Preview/"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="var(--primary)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path fill="var(--accent)" d="M7 7h2v2H7Z"/></svg>AS Design UI</a>
+<nav aria-label="Categories"><a href="#buttons">Buttons</a><a href="#inputs">Inputs</a><a href="#text">Text</a><a href="#data">Data</a><a href="#cards">Cards</a><a href="#feedback">Feedback</a><a href="#brand">Brand</a></nav></header>
+<main>
+<div class="intro"><div><h1 class="as-cascade">Motion Library</h1><p>Original motion presets for AS Design UI. Each one takes its colours from your theme, answers an action or plays once when it comes into view, and stays still when the visitor prefers reduced motion.</p></div>
+<div class="as-haze" aria-hidden="true"><svg class="as-logo" viewBox="0 0 16 16"><path class="a" fill="var(--primary)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path class="b" fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path class="c" fill="var(--accent)" d="M7 7h2v2H7Z"/></svg></div></div>
+<div id="sections"></div>
+</main>
+<footer><span>AS Design UI · Motion Library</span><a href="https://aboodiqtr.github.io/">Abdulrahman’s portfolio ↗</a></footer>
+<div role="status" aria-live="polite" id="toast" hidden></div>
+<script>
+/*@@PALETTE_JS@@*/
+const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)],root=document.documentElement
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches
+const vt=fn=>reduceMotion||!document.startViewTransition?fn():document.startViewTransition(fn)
+let dark=matchMedia('(prefers-color-scheme: dark)').matches,p,timer
+try{const s=JSON.parse(localStorage.getItem('chroma.preview.v1'));if(s&&/^#[0-9a-f]{6}$/i.test(s.brand)){$('picker').value=s.brand;dark=s.dark===true}}catch{}
+const setVars=(el,o)=>{for(const [k,v] of Object.entries(o))el.style.setProperty('--'+k,v)}
+function draw(){
+ p=generatePalette($('picker').value)
+ setVars(root,{...p.base,...(dark?p.dark:p.light)})
+ root.style.colorScheme=dark?'dark':'light';$('chromeColor').content=(dark?p.dark:p.light).background
+ $('hex').textContent=p.base.brand.toUpperCase();$('mode').textContent=dark?'Light mode':'Dark mode'
+ all('.as-compare .side.light').forEach(el=>setVars(el,p.light));all('.as-compare .side.dark').forEach(el=>setVars(el,p.dark))
+ all('.presets button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hex===$('picker').value.toLowerCase())))
+ try{localStorage.setItem('chroma.preview.v1',JSON.stringify({brand:p.base.brand,dark}))}catch{}
+}
+function toast(s){clearTimeout(timer);$('toast').textContent=s;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,2200)}
+
+const check='<svg class="done" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+const S=[
+ ['buttons','Buttons','Buttons that answer the pointer and show what happens after a click.',[
+  ['Glow button','A soft light follows the pointer across the button.','<button class="as-glow">Start a project</button>'],
+  ['Trace button','A light runs around the border while the button is hovered or focused.','<button class="as-trace">View the case study</button>'],
+  ['Confirm button','Shows that the action is working, then that it is done.','<button class="as-confirm" data-done="Saved"><span class="label">Save changes</span><span class="spin"></span>'+check+'</button>'],
+  ['Action menu','The plus turns into a close and the actions fan out above it.','<div class="as-fab"><a href="#" aria-label="Share">↗</a><a href="#" aria-label="Copy link">⧉</a><a href="#" aria-label="Download">↓</a><button aria-label="Actions">+</button></div>']]],
+ ['inputs','Inputs','Controls that move with the person using them.',[
+  ['Switch','The knob stretches as it travels; the track fills with the brand.','<button class="as-switch" aria-label="Notifications"></button>'],
+  ['Search reveal','The icon opens into a search field.','<div class="as-search"><button aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><input type="search" placeholder="Search projects" aria-label="Search projects"></div>'],
+  ['Theme compare','Drag the divider to compare the light and dark theme of the same card.','<div class="as-compare"><div class="side light"><div class="mini"><div><b>Field Notes</b><br><span>Editorial website</span></div><em>Open project</em></div></div><div class="side dark"><div class="mini"><div><b>Field Notes</b><br><span>Editorial website</span></div><em>Open project</em></div></div><div class="handle"></div><input type="range" min="0" max="100" value="50" aria-label="Compare light and dark"></div>']]],
+ ['text','Text','Headlines that arrive once, when they come into view.',[
+  ['Cascade','Each letter rises out of a soft blur.','<div class="as-cascade">Ship it with style</div>',1],
+  ['Scramble','Letters decode into the words.','<div class="as-scramble">DESIGN SYSTEM</div>',1],
+  ['Highlight','A marker sweeps behind the key phrase.','<p class="as-highlight-wrap">One colour becomes <span class="as-highlight">a whole theme</span> in light and dark.</p>',1]]],
+ ['data','Data','Numbers that build up instead of appearing at once.',[
+  ['Progress ring','The ring draws while the number counts up.','<div class="as-ring" style="--value:72"><svg viewBox="0 0 132 132" aria-hidden="true"><circle class="track" cx="66" cy="66" r="56"/><circle class="bar" cx="66" cy="66" r="56" pathLength="1"/></svg><strong data-count="72">0</strong></div>',1],
+  ['Bar chart','Bars grow one after another.','<div class="as-bars chart"><div><b style="--v:40;--i:0"></b>Mon</div><div><b style="--v:65;--i:1"></b>Tue</div><div><b style="--v:52;--i:2"></b>Wed</div><div><b style="--v:80;--i:3"></b>Thu</div><div><b style="--v:95;--i:4"></b>Fri</div></div>',1],
+  ['Line chart','The line draws itself, then the area fades in.','<svg class="as-line chart" viewBox="0 0 300 150" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="M10 120 C50 110 70 70 110 78 S170 40 200 52 S260 20 290 24 V150 H10Z"/><path class="stroke" pathLength="1" d="M10 120 C50 110 70 70 110 78 S170 40 200 52 S260 20 290 24"/><circle class="dot" cx="290" cy="24" r="6"/></svg>',1],
+  ['Loader','Three pills breathe in the brand scale while something loads.','<div class="as-loader" role="status" aria-label="Loading"><i></i><i></i><i></i></div>']]],
+ ['cards','Cards','Cards that react to the pointer and to a click.',[
+  ['Card stack','Hover to fan the cards; click to send the top card to the back.','<div class="as-stack" role="button" tabindex="0" aria-label="Next card"><div style="background:linear-gradient(135deg,var(--brand-400),var(--brand-700))">Brand</div><div style="background:linear-gradient(135deg,var(--accent-300),var(--accent-700))">Accent</div><div style="background:linear-gradient(135deg,var(--gray-500),var(--gray-800))">Neutral</div></div>'],
+  ['Flip card','Turns over in 3D on hover, click or Enter.','<div class="as-flip" aria-label="Brand card, flip for details"><div><div class="front"><span>AS Design UI</span><span>Brand card</span></div><div class="back"><span>One colour, two themes</span><small style="color:var(--muted)">Light and dark from the same seed</small></div></div></div>']]],
+ ['feedback','Feedback','Messages that arrive in place and get out of the way.',[
+  ['Notifications','New messages spring in on top; older ones sink back.','<div><div class="as-notify" id="notes"></div><button class="as-trace" id="addNote" style="margin-top:8px">Send a notification</button></div>']]],
+ ['brand','Brand','Motion for the identity itself.',[
+  ['Logo build','The pixel mark assembles from its three parts.','<svg class="as-logo" viewBox="0 0 16 16" aria-label="AS logo"><path class="a" fill="var(--primary)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path class="b" fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path class="c" fill="var(--accent)" d="M7 7h2v2H7Z"/></svg>',1],
+  ['Haze','Slow brand-coloured light drifting behind content. Decorative; it stops for reduced motion.','<div class="as-haze" style="width:100%;height:150px;border-radius:18px;display:grid;place-items:center"><b>Haze background</b></div>']]]
+]
+const box=$('sections')
+for(const [id,title,intro,items] of S){
+ const sec=document.createElement('section');sec.id=id;sec.innerHTML='<h2></h2><p></p><div class="grid"></div>';sec.querySelector('h2').textContent=title;sec.querySelector('p').textContent=intro
+ for(const [name,desc,html,replay] of items){
+  const t=document.createElement('article');t.className='tile'
+  t.innerHTML='<div class="stage">'+html+'</div><div class="meta"><h3></h3><p></p><div class="row"></div></div>'
+  t.querySelector('h3').textContent=name;t.querySelector('.meta p').textContent=desc
+  const row=t.querySelector('.row')
+  if(replay){const b=document.createElement('button');b.textContent='Replay';b.onclick=()=>{const el=t.querySelector('.as-cascade,.as-scramble,.as-highlight,.as-ring,.as-bars,.as-line,.as-logo');ASMotion.replay(el)};row.append(b)}
+  const c=document.createElement('button');c.textContent='Copy HTML';c.onclick=async()=>{try{await navigator.clipboard.writeText(html);toast(name+' HTML copied')}catch{toast('Select the demo and copy it from the page source')}};row.append(c)
+  sec.querySelector('.grid').append(t)
+ }
+ box.append(sec)
+}
+const presets=[['AS Design UI','#332d52'],['Ocean Depths','#2d8b8b'],['Sunset Boulevard','#e76f51'],['Forest Canopy','#2d4a2b'],['Modern Minimalist','#36454f'],['Golden Hour','#c1666b'],['Arctic Frost','#4a6fa5'],['Desert Rose','#b87d6d'],['Tech Innovation','#0066ff'],['Botanical Garden','#4a7c59'],['Midnight Galaxy','#4a4e8f']]
+for(const [name,hex] of presets){const b=document.createElement('button');b.type='button';b.dataset.hex=hex;b.style.setProperty('--c',hex);b.title=name;b.setAttribute('aria-label',name+' preset');b.onclick=()=>vt(()=>{$('picker').value=hex;draw()});document.querySelector('.presets').append(b)}
+$('picker').oninput=draw
+$('mode').onclick=e=>{const go=()=>{dark=!dark;draw()};if(reduceMotion||!document.startViewTransition)return go();const r=e.currentTarget.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));document.startViewTransition(go).ready.then(()=>root.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},{duration:650,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)'}))}
+draw()
+</script>
+<script>
+/*@@MOTION_JS@@*/
+</script>
+<script>
+const notes=[['Payment received','COSMALINE · 240 QAR'],['New message','Sara: Loved the new theme!'],['Build passed','Website Starter · main'],['Export ready','AS-Design-UI.css for both themes']];let ni=0
+$('addNote').onclick=()=>{const [t,b]=notes[ni++%notes.length];ASMotion.push($('notes'),t,b)};ASMotion.push($('notes'),'Welcome','Press the button to send another')
+all('.as-stack').forEach(s=>s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();s.click()}}))
+</script>
+</body></html>
