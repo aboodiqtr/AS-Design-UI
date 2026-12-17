@@ -1,4 +1,4 @@
-name: Publish Chroma preview
+name: Publish AS Design UI preview
 on:
   push:
     branches: [main]
@@ -8,12 +8,12 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: chroma-public-preview
+  group: as-design-ui-preview
   cancel-in-progress: false
 
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main' && github.repository == 'aboodiqtr/Chroma-Theme'
+    if: github.ref == 'refs/heads/main' && github.repository == 'aboodiqtr/AS-Design-UI'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -41,7 +41,7 @@ jobs:
           unset DEPLOY_KEY
           echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$RUNNER_TEMP/hosts"
           export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/hosts"
-          git clone --quiet --depth 1 --single-branch --branch main git@github.com:aboodiqtr/Chroma-Theme-Preview.git public
+          git clone --quiet --depth 1 --single-branch --branch main git@github.com:aboodiqtr/AS-Design-UI-Preview.git public
           cd public
           test "$(git ls-files)" = index.html
           test -f index.html && test ! -L index.html
