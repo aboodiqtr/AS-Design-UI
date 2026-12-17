@@ -204,12 +204,20 @@ dialog[open]{animation:pop .36s var(--ease)}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 @media(max-width:520px){.presets{grid-column:1/-1;justify-content:center;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html.intro .hero .art i{transform:var(--pose);opacity:1}.hero .art i{transform:var(--pose)}}
+/* AS Design UI identity: the hero is a pixel stage. The AS mark is drawn from pixels in the brand
+   colours, the pixels answer the pointer, and switching mode floods the new colours from the button. */
+body{overflow-x:clip}
+.hero{position:relative;isolation:isolate;margin:0 calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;min-height:min(680px,84vh);background:var(--background)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.pixel-slot{min-height:420px}
+.hero h1 .w{display:inline-block;white-space:nowrap}.hero h1 .l{display:inline-block;font-variation-settings:'wght' var(--wg,500);transition:font-variation-settings .5s var(--ease)}
+@media(max-width:850px){.hero{min-height:auto;padding-top:32px}.pixel-slot{min-height:280px;order:-1}}
 </style>
 <body id=top><script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("intro")</script>
 <a class=skip href="#main">Skip to content</a><aside class=controls aria-label="Theme preview"><label>Brand <input type=color id=picker name=brand autocomplete=off value="#332d52"></label><output id=hex for=picker translate=no></output><div class=presets role=group aria-label="Brand presets"></div><button id=theme>Dark mode</button><button id=export>Export CSS</button></aside>
-<header class=flex><a class=logo translate=no href="https://aboodiqtr.github.io/" aria-label="AS Design UI — Abdulrahman’s portfolio"><svg width="30" height="30" style="flex:none;vertical-align:middle" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="var(--primary,#1016da)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path fill="var(--focus-ring,#005aff)" d="M7 7h2v2H7Z"/></svg>AS Design UI</a><nav><a href="#work">Work</a><a href="#services">Process</a><a href="https://aboodiqtr.github.io/">Portfolio ↗</a></nav><a href="#contact" class=cta>Start a project</a></header>
+<header class=flex><a class=logo translate=no href="https://aboodiqtr.github.io/" aria-label="AS Design UI — Abdulrahman’s portfolio"><svg width="30" height="30" style="flex:none;vertical-align:middle" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="var(--primary,#1016da)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path fill="var(--focus-ring,#005aff)" d="M7 7h2v2H7Z"/></svg>AS Design UI</a><nav><a href="#work">Work</a><a href="#services">Process</a><a href="./motion/">Motion ↗</a><a href="https://aboodiqtr.github.io/">Portfolio ↗</a></nav><a href="#contact" class=cta>Start a project</a></header>
 <main id=main tabindex=-1>
-<section class=hero><div><small>DESIGN SYSTEM BY ABDULRAHMAN</small><h1>From first idea<br><span>to finished site.</span></h1><p>Choose one brand color to preview a complete website in light and dark modes. Export the CSS for your next project.</p><a class=cta href="#work">Explore our work</a></div><div class=art aria-hidden=true></div></section>
+<section class=hero><div><small>DESIGN SYSTEM BY ABDULRAHMAN</small><h1>From first idea<br><span>to finished site.</span></h1><p>Choose one brand color to preview a complete website in light and dark modes. Export the CSS for your next project.</p><a class=cta href="#work">Explore our work</a></div><div class=pixel-slot aria-hidden=true></div><canvas id=field aria-hidden=true></canvas></section>
 <section id=work><div class=flex><h2>Selected work</h2><div class=tabs role=group aria-label="Filter work"><span id=slider></span><button aria-pressed=true>All work</button><button aria-pressed=false>Branding</button><button aria-pressed=false>Websites</button></div></div>
 <div class=grid>
 <article data-kind=Websites><div class=art aria-hidden=true></div><h3>Field Notes</h3><p>Editorial website</p></article>
@@ -294,7 +302,7 @@ all('.art').forEach((a,i)=>{
  for(let j=0;j<13;j++){
   const n=document.createElement('i'),k=j-6
   const poses=['translateX('+k*8+'%) rotate('+(k*10+28)+'deg)','translateX('+k*10+'%) rotate('+k*4+'deg)','rotate('+k*28+'deg) translateX(28%) scale(.78)','translateX('+k*19+'%) translateY('+Math.sin(k*.45)*18+'%) rotate(-22deg)']
-  n.style.setProperty('--pose',poses[i]);n.style.backgroundColor='var(--brand-'+[300,500,700][j%3]+')';a.append(n)
+  n.style.setProperty('--pose',poses[a.closest('.hero')?0:[...document.querySelectorAll('article .art')].indexOf(a)+1]);n.style.backgroundColor='var(--brand-'+[300,500,700][j%3]+')';a.append(n)
  }
 })
 function slide(){let b=document.querySelector('.tabs [aria-pressed=true]');let w=b.offsetWidth;$('slider').style.transform='translateX('+b.offsetLeft+'px)';$('slider').style.width=w+'px'}
@@ -332,4 +340,60 @@ const presetBox=document.querySelector('.presets')
 function markPreset(){all('.presets button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hex===$('picker').value.toLowerCase())))}
 for(const [name,hex] of presets){const b=document.createElement('button');b.type='button';b.dataset.hex=hex;b.style.setProperty('--c',hex);b.title=name;b.setAttribute('aria-label',name+' preset');b.onclick=()=>vt(()=>{$('picker').value=hex;draw();markPreset()});presetBox.append(b)}
 $('picker').addEventListener('input',markPreset);markPreset()
+// ---- AS Design UI identity: pixel stage + kinetic headline ----
+const field=(()=>{
+ const hero=document.querySelector('.hero'),cv=$('field'),slot=document.querySelector('.pixel-slot');if(!cv||!slot)return null
+ const ctx=cv.getContext('2d'),A=new Path2D('M0 4h4v4h2v2.5h4V13h3v3H0Z'),B=new Path2D('M16 12h-4V8h-2V5.5H6V3H3V0h13Z'),C=new Path2D('M7 7h2v2H7Z')
+ let w,h,cell,dots=[],logo=[],col,prev,wave=null,pointer={x:-999,y:-999,t:-1e9},ripples=[],t0=performance.now(),running=false,visible=true
+ const hx=v=>v.replace('#',''),mix=(a,b,k)=>{const pa=a.match(/\w\w/g).map(x=>parseInt(x,16)),pb=b.match(/\w\w/g).map(x=>parseInt(x,16));return 'rgb('+pa.map((v,i)=>Math.round(v+(pb[i]-v)*k)).join(',')+')'}
+ const colors=()=>{const t=dark?p.dark:p.light;return {bg:hx(t.background),dot:hx(p.gray[dark?800:200]),glow:hx(p.brand[dark?300:400]),a:hx(t.primary),b:hx(t.text),c:hx(t.accent)}}
+ function layout(){
+  col=colors();const r=hero.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);w=r.width;h=r.height
+  cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);cell=w<700?12:16;dots=[];logo=[]
+  for(let y=cell/2;y<h;y+=cell)for(let x=cell/2;x<w;x+=cell)dots.push({x,y})
+  const sr=slot.getBoundingClientRect(),size=Math.min(sr.width,sr.height)*.86,step=size/32,ox=sr.left-r.left+(sr.width-size)/2,oy=sr.top-r.top+(sr.height-size)/2,test=document.createElement('canvas').getContext('2d')
+  for(let gy=0;gy<32;gy++)for(let gx=0;gx<32;gx++){const ux=(gx+.5)/2,uy=(gy+.5)/2,part=test.isPointInPath(C,ux,uy)?'c':test.isPointInPath(A,ux,uy)?'a':test.isPointInPath(B,ux,uy)?'b':null;if(!part)continue
+   const tx=ox+gx*step+step/2,ty=oy+gy*step+step/2,ang=Math.random()*Math.PI*2,dist=Math.max(w,h)*.22
+   logo.push({tx,ty,sx:tx+Math.cos(ang)*dist,sy:ty+Math.sin(ang)*dist,part,size:step*.82,delay:250+(gx+(32-gy))*14+Math.random()*120})}
+  start()
+ }
+ const ease=x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)
+ function frame(now){
+  let R=Infinity;if(wave){R=Math.max(0,now-wave.t)*1.25;if(R>Math.hypot(w,h)+120)wave=null}
+  if(wave){ctx.fillStyle='#'+prev.bg;ctx.fillRect(0,0,w,h);ctx.fillStyle='#'+col.bg;ctx.beginPath();ctx.arc(wave.x,wave.y,R,0,Math.PI*2);ctx.fill()}else{ctx.fillStyle='#'+col.bg;ctx.fillRect(0,0,w,h)}
+  const pick=(x,y)=>{if(!wave)return [col,0];const d=Math.hypot(x-wave.x,y-wave.y);return d<R?[col,Math.max(0,1-(R-d)/90)]:[prev,0]}
+  const since=now-pointer.t,active=since<1600,el=now-t0;ripples=ripples.filter(r=>now-r.t<1400);let busy=active||ripples.length>0||!!wave
+  for(const d of dots){let k=active?Math.max(0,1-Math.hypot(d.x-pointer.x,d.y-pointer.y)/170)*(1-since/1600):0
+   for(const r of ripples){const rad=(now-r.t)*.55,dd=Math.abs(Math.hypot(d.x-r.x,d.y-r.y)-rad);if(dd<26)k=Math.max(k,(1-dd/26)*(1-(now-r.t)/1400))}
+   const [c0,f0]=pick(d.x,d.y),kk=Math.max(k,f0*.85),s=2+kk*(cell*.62);ctx.fillStyle=kk>.02?mix(c0.dot,c0.glow,Math.min(1,kk*1.4)):'#'+c0.dot;ctx.fillRect(d.x-s/2,d.y-s/2,s,s)}
+  for(const c of logo){const q=reduce?1:Math.min(1,Math.max(0,(el-c.delay)/900));if(q<1)busy=true
+   const e=reduce?1:ease(q);let x=c.sx+(c.tx-c.sx)*e,y=c.sy+(c.ty-c.sy)*e
+   if(active&&!reduce){const dx=x-pointer.x,dy=y-pointer.y,dd=Math.hypot(dx,dy),k=Math.max(0,1-dd/120)*(1-since/1600);x+=dx/(dd||1)*k*14;y+=dy/(dd||1)*k*14}
+   const [c1,f1]=pick(x,y),s=c.size*Math.min(1,q*1.6)*(1+f1*.4);ctx.globalAlpha=Math.min(1,q*2);ctx.fillStyle='#'+c1[c.part];ctx.fillRect(x-s/2,y-s/2,s,s);ctx.globalAlpha=1}
+  if(busy&&visible&&!reduce)requestAnimationFrame(frame);else running=false
+ }
+ function start(){if(!w||running)return;running=true;requestAnimationFrame(frame)}
+ if(!reduce){
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();pointer={x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()};start()})
+  hero.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;const r=hero.getBoundingClientRect();ripples.push({x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()});start()})
+ }
+ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start()}).observe(hero)
+ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,150)})
+ document.fonts.ready.then(layout);layout()
+ return {recolor(flood){const next=colors();if(!flood||reduce){col=next;start();return}const b=$('theme').getBoundingClientRect(),r=hero.getBoundingClientRect();prev=col;col=next;wave={x:b.left+b.width/2-r.left,y:b.top+b.height/2-r.top,t:performance.now()};start()}}
+})()
+// keep the pixels in step with the theme: a flood on mode change, an instant recolour on brand change
+{let lastDark=dark;const d0=draw;draw=()=>{d0();if(field)field.recolor(dark!==lastDark);lastDark=dark};$('picker').oninput=()=>draw()}
+// kinetic headline: each letter's weight follows the pointer
+;(()=>{
+ const h1=document.querySelector('.hero h1');if(!h1||reduce)return
+ h1.setAttribute('aria-label',h1.textContent)
+ const walk=node=>{for(const n of [...node.childNodes]){if(n.nodeType===1){walk(n);continue}
+  const frag=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(part=>{if(!part)return;if(/^\s+$/.test(part)){frag.append(document.createTextNode(' '));return}
+   const wd=document.createElement('span');wd.className='w';wd.setAttribute('aria-hidden','true');[...part].forEach(ch=>{const l=document.createElement('span');l.className='l';l.textContent=ch;wd.append(l)});frag.append(wd)});n.replaceWith(frag)}}
+ walk(h1);const letters=[...h1.querySelectorAll('.l')],hero=document.querySelector('.hero');let raf
+ letters.forEach((l,i)=>{l.style.setProperty('--wg',200);setTimeout(()=>l.style.setProperty('--wg',800),350+i*35);setTimeout(()=>l.style.setProperty('--wg',500),850+i*35)})
+ hero.addEventListener('pointermove',e=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>letters.forEach(l=>{const r=l.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY);l.style.setProperty('--wg',Math.round(300+600*Math.max(0,1-d/320)))}))})
+ hero.addEventListener('pointerleave',()=>letters.forEach(l=>l.style.setProperty('--wg',500)))
+})()
 </script></body></html>
