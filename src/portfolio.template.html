@@ -1,0 +1,413 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Abdulrahman Yahya · Software Developer</title>
+<meta name="description" content="Abdulrahman Yahya, full-stack and mobile developer in Istanbul and Doha. Projects: COSMALINE, Mizaniyati, Islamic AI Assistant and iTrack.">
+<link rel="canonical" href="https://aboodiqtr.github.io/">
+<link rel="alternate" hreflang="en" href="https://aboodiqtr.github.io/?lang=en">
+<link rel="alternate" hreflang="ar" href="https://aboodiqtr.github.io/?lang=ar">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23757099%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23906490%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23g%29%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2241%22%20font-family%3D%22ui-monospace%2CMenlo%2Cmonospace%22%20font-size%3D%2224%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EAY%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aboodiqtr.github.io/">
+<meta property="og:title" content="Abdulrahman Yahya · Software Developer">
+<meta property="og:description" content="Abdulrahman Yahya, full-stack and mobile developer in Istanbul and Doha. Projects: COSMALINE, Mizaniyati, Islamic AI Assistant and iTrack.">
+<meta property="og:image" content="https://aboodiqtr.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8f8f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)">
+<style>
+/*@@FONT@@*/
+/*@@THEME@@*/
+/*@@ARABIC_FONT@@*/
+:root{--ease:cubic-bezier(.22,1,.36,1);--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+[hidden]{display:none!important}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--background);color:var(--text);font:16px/1.5 Geist,"Plex Arabic",system-ui,sans-serif;transition:background .3s,color .3s}
+::selection{background:var(--selection);color:var(--on-selection)}
+main,header,footer{width:min(1072px,90%);margin:auto}section{margin:96px 0;scroll-margin:88px}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.flex,nav,.tabs{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6vw,70px);font-weight:500;letter-spacing:-.045em;line-height:1.03}
+h1 em{font-style:normal;background:var(--gradient-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;font-weight:500;line-height:1.1}
+h3,.logo{font-size:22px;font-weight:550;letter-spacing:-.025em}
+p{color:var(--muted)}
+.eyebrow{display:block;font-size:13px;color:var(--focus-ring);font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+.lead{max-width:58ch;margin-top:12px}
+:focus-visible{outline:3px solid var(--focus-ring);outline-offset:4px}
+.skip{position:absolute;left:12px;top:-80px;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;z-index:20}.skip:focus{top:12px}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--background) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-color:var(--border)}
+header{padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;color:var(--text);font-size:20px}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--gradient-vivid);color:#fff;font:600 14px/1 var(--mono);letter-spacing:-.04em}
+nav{gap:28px;color:var(--muted);font-size:15px}nav a:hover,footer a:hover{color:var(--text)}nav a[aria-current=true]{color:var(--text)}
+.actions{display:flex;gap:10px;align-items:center}
+
+/* buttons */
+button,input,textarea,.btn{font:inherit;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:11px 20px;min-height:46px}
+button,.btn{cursor:pointer;font-weight:550;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .3s var(--ease),border-color .2s;touch-action:manipulation}
+button:hover,.btn:hover{border-color:var(--focus-ring)}button:active,.btn:active{transform:scale(.97)}
+.cta{background:var(--primary);color:var(--on-primary);border-color:transparent;position:relative;isolation:isolate;overflow:hidden}
+.cta:before{content:"";position:absolute;inset:0;background:var(--primary-hover);transform:translateY(105%);transition:transform .28s var(--ease);z-index:-1}.cta:hover:before{transform:none}.cta:hover{color:var(--on-primary-hover);border-color:transparent}
+.icon{width:46px;padding:0}.icon svg{width:20px;height:20px}
+svg{flex:none}
+#lang{min-width:46px;padding:0 14px;font-weight:600}
+html[lang=ar] body *{letter-spacing:0!important}html[lang=ar] .eyebrow{text-transform:none;font-size:14px}
+html[lang=ar] h1{line-height:1.3}html[lang=ar] h2{line-height:1.35}html[lang=ar] p,html[lang=ar] li{line-height:1.8}
+html[dir=rtl] .links svg,html[dir=rtl] .cta-arrow{transform:scaleX(-1)}
+#theme .sun{display:none}[data-theme=dark] #theme .sun{display:block}[data-theme=dark] #theme .moon{display:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;margin-top:64px}
+.status{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface);font-size:14px;color:var(--muted);margin-bottom:28px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--success);box-shadow:0 0 0 0 color-mix(in srgb,var(--success) 60%,transparent);animation:pulse 2s infinite}
+.hero .lead{font-size:19px;margin:24px 0 32px}
+.hero .actions{flex-wrap:wrap;gap:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:32px;color:var(--muted);font-size:15px}.meta span{display:inline-flex;align-items:center;gap:8px}.meta svg{width:17px;height:17px;color:var(--focus-ring)}
+.socials{display:flex;gap:8px;margin-top:20px}.socials a{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--border);color:var(--muted);transition:color .2s,border-color .2s,transform .3s var(--ease)}.socials a:hover{color:var(--text);border-color:var(--focus-ring);transform:translateY(-2px)}.socials svg{width:19px;height:19px}
+
+/* signature art from the theme */
+.art{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(125deg,var(--brand-300),var(--brand-700));border-radius:16px;aspect-ratio:1.5}
+.art i{position:absolute;z-index:-1;width:28%;height:114%;border-radius:999px;transform-origin:0 0;transform:rotate(var(--angle));transition:transform .55s var(--ease)}
+.hero .art{aspect-ratio:auto;min-height:440px;border-radius:24px;display:grid;place-items:center;padding:32px}
+.hero .art:hover i,article:hover .art i,article:focus-within .art i{transform:rotate(calc(var(--angle) - 5deg)) translateY(-6%)}
+
+/* code window */
+.window{direction:ltr;text-align:left;position:relative;z-index:1;width:100%;max-width:450px;background:color-mix(in srgb,var(--gray-950) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,#fff 14%,transparent);border-radius:16px;box-shadow:0 30px 60px -20px color-mix(in srgb,var(--brand-950) 70%,transparent);color:var(--gray-100);overflow:hidden}
+.window .bar{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid color-mix(in srgb,#fff 10%,transparent);font:12px var(--mono);color:var(--gray-400)}
+.window .bar span{width:11px;height:11px;border-radius:50%}.window .bar span:nth-child(1){background:#ff5f57}.window .bar span:nth-child(2){background:#febc2e}.window .bar span:nth-child(3){background:#28c840}.window .bar em{margin-left:auto;font-style:normal}
+.window pre{margin:0;padding:20px 20px 24px;font:13.5px/1.75 var(--mono);white-space:pre-wrap;min-height:270px}
+.k{color:var(--accent-300)}.f{color:var(--brand-200)}.s{color:#9fe0b0}.c{color:var(--gray-500)}.n{color:#f8c77a}
+.caret{display:inline-block;width:8px;height:1.1em;vertical-align:-3px;background:var(--brand-200);animation:blink 1s steps(1) infinite}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:24px;overflow:hidden;margin-top:72px}
+.stats div{background:var(--surface);padding:28px 24px}
+.stats strong{display:block;font-size:clamp(30px,3.6vw,44px);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted);font-size:15px;display:block;margin-top:8px}
+
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+
+/* projects */
+.tabs{position:relative;gap:4px;isolation:isolate;padding:4px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.tabs button{background:transparent;border:0;padding:8px 14px;min-height:38px;border-radius:10px;font-size:15px;color:var(--muted)}.tabs button[aria-pressed=true]{color:var(--on-primary)}
+#slider{position:absolute;left:0;top:4px;height:calc(100% - 8px);border-radius:10px;z-index:-1;background:var(--primary);transition:transform .32s var(--ease),width .32s var(--ease)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
+article,details,.panel{border:1px solid var(--border);border-radius:24px;background:var(--surface)}
+article{position:relative;padding:16px;display:flex;flex-direction:column;animation:arrive .42s var(--ease) backwards;animation-delay:calc(var(--order)*55ms)}
+article:hover{background:linear-gradient(var(--surface),var(--surface)) padding-box,radial-gradient(220px circle at var(--x) var(--y),var(--focus-ring),var(--border)) border-box;border-color:transparent}
+article .art{margin-bottom:18px;display:grid;place-items:center}
+.label{position:absolute;top:12px;inset-inline-start:12px;z-index:2;font:12px var(--mono);background:color-mix(in srgb,var(--gray-950) 70%,transparent);color:#fff;padding:5px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+.title{display:flex;align-items:center;gap:12px;margin:0 8px 8px}
+.title img{width:40px;height:40px;border-radius:11px;object-fit:contain;background:var(--background);border:1px solid var(--border);padding:4px;flex:none}
+.title img.fill{padding:0;object-fit:cover}
+.title small{display:block;color:var(--muted);font-size:14px;font-weight:400;letter-spacing:0}
+article>p{margin:0 8px}
+article .tags{margin:16px 8px 8px}article .links{margin:auto 8px 6px;padding-top:16px;display:flex;flex-wrap:wrap;gap:18px;font-size:15px;font-weight:550}
+article .links a{display:inline-flex;align-items:center;gap:6px;color:var(--focus-ring)}article .links a:hover{text-decoration:underline;text-underline-offset:4px}article .links svg{width:16px;height:16px}
+article .links .private{color:var(--muted);font-weight:450;display:inline-flex;align-items:center;gap:6px}
+article.featured{grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}
+article.featured .art{margin:0;aspect-ratio:1.45}article.featured>div:last-child{padding:12px 16px 12px 0}article.featured h3{font-size:30px}
+article.featured .title,article.featured>div>p,article.featured .tags,article.featured .links{margin-left:0;margin-right:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{direction:ltr;unicode-bidi:isolate;font:12.5px/1 var(--mono);padding:7px 10px;border-radius:8px;background:var(--primary-subtle);color:var(--on-primary-subtle)}
+
+/* device frames for the screenshots */
+.browser{position:relative;width:86%;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 24px 50px -18px color-mix(in srgb,var(--brand-950) 75%,transparent),0 0 0 1px color-mix(in srgb,#fff 25%,transparent);transition:transform .5s var(--ease)}
+.browser .chrome{display:flex;align-items:center;gap:6px;height:26px;padding:0 10px;background:var(--gray-100);font:10.5px var(--mono);color:var(--gray-600)}
+.browser .chrome span{width:8px;height:8px;border-radius:50%;background:var(--gray-300)}.browser .chrome em{direction:ltr;margin:0 auto;font-style:normal;background:#fff;border-radius:6px;padding:2px 14px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.browser img{width:100%;aspect-ratio:1.6;object-fit:cover;object-position:top}
+.phone{position:relative;width:34%;min-width:130px;border-radius:26px;padding:7px;background:var(--gray-950);box-shadow:0 24px 50px -18px color-mix(in srgb,var(--brand-950) 80%,transparent);transform:translateY(14%);transition:transform .5s var(--ease)}
+.phone img{border-radius:20px;width:100%;aspect-ratio:.5;object-fit:cover;object-position:top}
+.phone:before{content:"";position:absolute;top:13px;left:50%;translate:-50% 0;width:28%;height:9px;border-radius:9px;background:var(--gray-950);z-index:1}
+.appicon{width:30%;border-radius:22%;box-shadow:0 24px 50px -18px color-mix(in srgb,var(--brand-950) 80%,transparent);transition:transform .5s var(--ease)}
+article:hover .browser,article:hover .appicon{transform:translateY(-4px) scale(1.015)}article:hover .phone{transform:translateY(10%)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:20px}
+.panel{padding:28px}.panel h3{font-size:18px;display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.panel h3>span:first-child{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--gradient-glass),var(--primary-subtle);color:var(--focus-ring)}.panel h3 svg{width:20px;height:20px}
+.focus{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:10px 24px}
+.focus li{display:flex;gap:12px;align-items:baseline;color:var(--muted)}.focus li:before{content:"▸";color:var(--accent)}.focus b{color:var(--text);font-weight:550}
+
+/* education */
+.timeline{display:grid;gap:12px}
+details{padding:24px 28px;border-radius:20px;transition:border-color .2s}details:hover,details[open]{border-color:var(--focus-ring)}
+summary{display:grid;grid-template-columns:150px 1fr auto;align-items:center;cursor:pointer;gap:24px;list-style:none}summary::-webkit-details-marker{display:none}
+summary time{font:14px var(--mono);color:var(--focus-ring)}
+summary strong{font-size:20px;font-weight:550;letter-spacing:-.02em;display:block}summary span{color:var(--muted);font-size:15px}
+summary:after{content:'+';font-size:24px;color:var(--muted);transition:transform .25s var(--ease)}details[open] summary:after{transform:rotate(45deg)}
+details .body{margin:18px 0 0;margin-inline-start:174px;animation:arrive .3s var(--ease)}
+details ul{margin:0 0 16px;padding-inline-start:18px;color:var(--muted)}details li{margin:6px 0}details li::marker{color:var(--accent)}
+
+/* languages */
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.lang{padding:24px 28px}
+.lang strong{font-size:22px;font-weight:550;letter-spacing:-.02em;display:block}
+.lang span{color:var(--muted);font-size:15px}
+.dots{display:flex;gap:6px;margin:16px 0 10px}.dots i{flex:1;height:6px;border-radius:9px;background:var(--primary-subtle)}.dots i.on{background:var(--gradient-vivid)}
+
+/* contact */
+#contact{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;padding:clamp(28px,5vw,56px);border-radius:32px;background:var(--surface);border:1px solid var(--border);position:relative;overflow:hidden;isolation:isolate}
+#contact:before{content:"";position:absolute;width:520px;height:520px;right:-180px;top:-260px;border-radius:50%;background:var(--gradient-glass);z-index:-1;filter:blur(10px)}
+#contact .mail{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font:14px var(--mono);padding:12px 16px;border:1px dashed var(--border);border-radius:12px;cursor:pointer;background:var(--background);max-width:100%;overflow-wrap:anywhere;text-align:start;direction:ltr}
+#contact .mail:hover{border-color:var(--focus-ring)}#contact .mail svg{width:16px;height:16px;color:var(--muted)}
+#contact form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:grid;gap:6px;font-size:14px;color:var(--muted);font-weight:500}
+label.wide,#contact form button,#contact form p{grid-column:1/-1}
+#contact form p{font-size:13px}
+input,textarea{background:var(--background);width:100%;font-size:16px}textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--focus-ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus-ring) 25%,transparent)}
+input::placeholder,textarea::placeholder{color:var(--gray-400)}
+
+.foot{border-top:1px solid var(--border);margin-top:96px}
+footer{padding:32px 0;color:var(--muted);font-size:15px}footer nav{gap:24px}
+#toast{position:fixed;bottom:24px;left:50%;translate:-50% 0;background:var(--text);color:var(--surface);border-radius:14px;padding:14px 22px;animation:arrive .36s var(--ease);width:max-content;max-width:90%;z-index:30}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.reveal.in{opacity:1;transform:none}
+@keyframes arrive{from{opacity:0;transform:translateY(12px)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;gap:40px;margin-top:32px}.hero .art{min-height:360px;padding:20px}
+ article.featured{grid-template-columns:1fr}article.featured>div:last-child{padding:4px 8px 8px}
+ #contact{grid-template-columns:1fr;gap:32px}
+ .stats{grid-template-columns:repeat(2,1fr)}.langs{grid-template-columns:1fr}
+ summary{grid-template-columns:1fr auto;gap:6px 16px}summary time{grid-column:1/-1}details .body{margin-inline-start:0}
+}
+@media(max-width:720px){nav.primary{display:none}section{margin:64px 0}.head{align-items:start}#contact form{grid-template-columns:1fr}.window pre{font-size:12px}.browser{width:94%}.phone{width:44%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+<body id="top">
+<a class="skip" href="#main" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
+<div class="top" id="topbar">
+<header class="flex">
+ <a class="logo" href="#top" aria-label="Abdulrahman Yahya, home" data-ar-aria-label="عبدالرحمن يحيى، الصفحة الرئيسية"><b>AY</b><span data-ar="عبدالرحمن يحيى">Abdulrahman Yahya</span></a>
+ <nav class="primary" aria-label="Main" data-ar-aria-label="القائمة الرئيسية"><a href="#work" data-ar="المشاريع">Projects</a><a href="#skills" data-ar="المهارات">Skills</a><a href="#education" data-ar="التعليم">Education</a><a href="#contact" data-ar="تواصل">Contact</a></nav>
+ <div class="actions">
+  <button id="lang" lang="ar" aria-label="عرض الصفحة بالعربية">عربي</button>
+  <button class="icon" id="theme" aria-label="Switch to dark mode">
+   <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+   <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+  <a class="btn cta" href="#contact" data-ar="تواصل معي">Contact me</a>
+ </div>
+</header>
+</div>
+
+<main id="main">
+<section class="hero" aria-labelledby="intro">
+ <div>
+  <span class="status"><i aria-hidden="true"></i><span data-ar="متاح للتدريب والعمل الحر">Open to internships and freelance work</span></span>
+  <h1 id="intro" data-ar="أبني <em>تطبيقات عملية</em> تحل مشكلات حقيقية.">I build <em>practical apps</em> that solve real problems.</h1>
+  <p class="lead" data-ar="مطوّر برمجيات أعمل على تطبيقات الويب والجوال. أدرس في السنة الثالثة من بكالوريوس تطوير البرمجيات في جامعة إسطنبول آيدن، وبنيتُ وأطلقتُ نظامًا للمحاسبة ونقاط البيع، وتطبيقًا للميزانية، ومساعدًا بالذكاء الاصطناعي، وتطبيقًا لتتبع العادات.">Software developer working across web and mobile. I'm in my third year of a BSc in Software Development at Istanbul Aydın University, and I've built and shipped an accounting and POS system, a budget app, an AI assistant and a habit tracker.</p>
+  <div class="actions">
+   <a class="btn cta" href="#work" data-ar="شاهد مشاريعي">See my projects</a>
+   <a class="btn" href="@@FILE:cv@@" download="Abdulrahman_Sharaf_CV.docx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg><span data-ar="تحميل السيرة الذاتية (بالإنجليزية)">Download CV</span></a>
+  </div>
+  <div class="meta">
+   <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-ar="إسطنبول، تركيا · الدوحة، قطر">Istanbul, Turkey · Doha, Qatar</span></span>
+   <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span data-ar="العربية · الإنجليزية · التركية">Arabic · English · Turkish</span></span>
+  </div>
+  <div class="socials">
+   <a href="https://github.com/aboodiqtr" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+   <a href="https://www.linkedin.com/in/abdulrahman-yahya-mohammed-s-35b268214" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+   <a href="mailto:abdulrahman.sharafaddin1@gmail.com" aria-label="Email" data-ar-aria-label="البريد الإلكتروني"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg></a>
+  </div>
+ </div>
+ <div class="art" aria-hidden="true">
+  <div class="window">
+   <div class="bar"><span></span><span></span><span></span><em>about-me.ts</em></div>
+   <pre id="code"></pre>
+  </div>
+ </div>
+</section>
+
+<div class="stats reveal" role="list">
+ <div role="listitem"><strong data-count="4">0</strong><span data-ar="منتجات بنيتُها بالكامل">Products built end to end</span></div>
+ <div role="listitem"><strong data-count="3.31" data-dec="2">0</strong><span data-ar="المعدل الجامعي (من 4.00)">University GPA (of 4.00)</span></div>
+ <div role="listitem"><strong data-count="97.81" data-dec="2" data-suffix="%">0</strong><span data-ar="معدل الثانوية العامة">High school final grade</span></div>
+ <div role="listitem"><strong data-count="3">0</strong><span data-ar="لغات أتحدثها">Languages spoken</span></div>
+</div>
+
+<section id="work" aria-labelledby="work-title">
+ <div class="head reveal">
+  <div><span class="eyebrow" data-ar="المشاريع">Projects</span><h2 id="work-title" data-ar="أعمال بنيتُها">Things I've built</h2></div>
+  <div class="tabs" role="group" aria-label="Filter projects" data-ar-aria-label="تصفية المشاريع"><span id="slider"></span><button aria-pressed="true" data-filter="all" data-ar="الكل">All</button><button aria-pressed="false" data-filter="web" data-ar="ويب">Web</button><button aria-pressed="false" data-filter="mobile" data-ar="جوال">Mobile</button><button aria-pressed="false" data-filter="ai" data-ar="ذكاء اصطناعي">AI</button></div>
+ </div>
+ <div class="grid">
+  <article class="featured" data-kind="web">
+   <div class="art"><span class="label" data-ar="مميز · مباشر">Featured · Live</span>
+    <div class="browser"><div class="chrome"><span></span><span></span><span></span><em>cosmaline-qa.pages.dev</em></div><img src="@@IMG:cosmaline-store@@" data-ar-src="@@IMG:cosmaline-store-ar@@" alt="COSMALINE online store home page: Every salon supply from one shop in Doha" data-ar-alt="الصفحة الرئيسية لمتجر كوزمالين: كل ما يحتاجه صالونك من مورد واحد في الدوحة" loading="lazy"></div>
+   </div>
+   <div>
+    <div class="title"><img src="@@IMG:cosmaline-logo@@" alt="" width="40" height="40"><h3 data-ar="COSMALINE<small>نظام محاسبة ومخزون ونقاط بيع</small>">COSMALINE<small>Accounting, inventory &amp; point-of-sale system</small></h3></div>
+    <p data-ar="نظام متكامل لنقاط البيع والمخزون والمحاسبة لشركة مستحضرات تجميل في الدوحة، مع متجرها الإلكتروني. يسجّل محرك القيد المزدوج قيدًا محاسبيًا لكل عملية بيع ومصروف، ويُنتج دفتر الأستاذ وميزان المراجعة وقائمة الدخل والميزانية العمومية. ويدعم أيضًا مسح الباركود وطباعة الملصقات، وتنبيهات المخزون، والبيع الآجل للعملاء، والدفع عبر Moyasar وPayTabs وMyFatoorah، والصلاحيات حسب الدور، بواجهة عربية وإنجليزية.">Full-stack POS, inventory and accounting system for a cosmetics business in Doha, plus its online store. A double-entry engine posts a journal entry for every sale and expense and produces the ledger, trial balance, income statement and balance sheet. It also handles barcode scanning and label printing, stock alerts, customer credit, Moyasar, PayTabs and MyFatoorah payments, and role-based access, with a bilingual Arabic/English interface.</p>
+    <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">PostgreSQL</span><span class="tag">Supabase</span><span class="tag">JWT</span><span class="tag">Docker</span><span class="tag">Sentry</span></div>
+    <div class="links"><a href="https://cosmaline-qa.pages.dev"><span data-ar="زيارة المتجر">Visit the store</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+   </div>
+  </article>
+  <article data-kind="mobile">
+   <div class="art"><div class="phone"><img src="@@IMG:mizaniyati-home@@" data-ar-src="@@IMG:mizaniyati-home-ar@@" alt="Mizaniyati home screen showing money left this month and recent transactions" data-ar-alt="الشاشة الرئيسية لتطبيق ميزانيتي تعرض المتبقي لهذا الشهر وآخر المعاملات" loading="lazy"></div></div>
+   <div class="title"><img class="fill" src="@@IMG:mizaniyati-logo@@" alt="" width="40" height="40"><h3 data-ar="ميزانيتي<small>متتبع الميزانية والمصاريف</small>">Mizaniyati<small>Budget &amp; expense tracker</small></h3></div>
+   <p data-ar="تطبيق ميزانية يعمل على أندرويد وiOS والويب. يتتبع الدخل والمصاريف والميزانيات وأهداف الادخار والاشتراكات، ويستورد المصاريف من كشوف الحساب البنكية ورسائل البنك ويصنّفها تلقائيًا. ثنائي اللغة، ومتعدد العملات، ومتزامن مع Firebase، ومصمَّم في Figma.">Cross-platform budget app for Android, iOS and the web. It tracks income, expenses, budgets, savings goals and subscriptions, and imports expenses from bank statements and bank SMS with automatic categorization. Bilingual, multi-currency, synced with Firebase and designed in Figma.</p>
+   <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Firebase Auth</span><span class="tag">Firestore</span><span class="tag">Figma</span></div>
+   <div class="links"><span class="private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-ar="قيد التجهيز للنشر على Google Play">Being prepared for Google Play</span></span></div>
+  </article>
+  <article data-kind="web ai">
+   <div class="art">
+    <div class="browser"><div class="chrome"><span></span><span></span><span></span><em>islamic-ai-assistant</em></div><img src="@@IMG:islamic-ai-chat-en@@" data-ar-src="@@IMG:islamic-ai-chat@@" alt="Islamic AI Assistant chat screen with the assistant's greeting and a user question" data-ar-alt="شاشة المحادثة في المساعد الإسلامي الذكي مع ترحيب المساعد وسؤال من المستخدم" loading="lazy"></div>
+   </div>
+   <div class="title"><img class="fill" src="@@IMG:islamic-ai-logo@@" alt="" width="40" height="40"><h3 data-ar="المساعد الإسلامي الذكي<small>منصة معرفية بالذكاء الاصطناعي</small>">Islamic AI Assistant<small>AI knowledge platform</small></h3></div>
+   <p data-ar="منصة ويب بالذكاء الاصطناعي تجيب عن الأسئلة الفقهية بالاستناد إلى مصادر فتوى موثوقة مثل إسلام ويب وموقع الشيخ ابن باز. تتضمن واجهة محادثة بشخصية رمزية، وتسجيل الدخول عبر Google وApple والبريد الإلكتروني، وتنبيهًا واضحًا بمراجعة المصدر الأصلي.">An AI web platform that answers questions on Islamic jurisprudence by retrieving from trusted fatwa sources such as IslamWeb and Sheikh Ibn Baz. It has an avatar-based chat interface, Google, Apple and email sign-in, and a clear reminder to check the original source.</p>
+   <div class="tags"><span class="tag">Python</span><span class="tag">LLM</span><span class="tag">Supabase</span><span class="tag">Tailwind</span><span class="tag">Render</span></div>
+   <div class="links"><a href="https://islamic-ai-assistant-2.onrender.com/"><span data-ar="جرّبه مباشرة">Try it live</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+  </article>
+  <article data-kind="mobile web">
+   <div class="art">
+    <div class="phone"><img src="@@IMG:itrack-home@@" data-ar-src="@@IMG:itrack-home-ar@@" alt="iTrack home screen showing total savings and habit cards" data-ar-alt="الشاشة الرئيسية لتطبيق iTrack تعرض إجمالي التوفير وبطاقات العادات" loading="lazy"></div>
+   </div>
+   <div class="title"><img class="fill" src="@@IMG:itrack-logo@@" alt="" width="40" height="40"><h3 data-ar="iTrack<small>متتبع العادات والادخار</small>">iTrack<small>Habit &amp; savings tracker</small></h3></div>
+   <p data-ar="يحوّل الانضباط الذاتي إلى مدخرات. كل عادة تلتزم بها تضيف مبلغًا إلى رصيد ينمو، مع سلاسل الإنجاز، وحلقة تغذية راجعة مالية، ومساءلة مجتمعية عبر محادثة فورية. تطبيق جوال وتطبيق ويب وواجهة REST API.">Turns self-discipline into savings. Every habit you keep adds money to a growing balance, with streaks, a financial feedback loop and community accountability through real-time chat. Mobile app, web app and REST API.</p>
+   <div class="tags"><span class="tag">React Native</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Socket.IO</span><span class="tag">MySQL</span><span class="tag">JWT</span></div>
+   <div class="links"><a href="https://github.com/aboodiqtr/Smart-Habit-Tracker-Discipline-System"><span data-ar="الشيفرة المصدرية">Source code</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+  </article>
+ </div>
+</section>
+
+<section id="skills" aria-labelledby="skills-title">
+ <div class="head reveal"><div><span class="eyebrow" data-ar="المهارات">Skills</span><h2 id="skills-title" data-ar="أدوات أعمل بها">What I work with</h2><p class="lead" data-ar="تطوير ويب متكامل وتطبيقات جوال متعددة المنصات، من تصميم قاعدة البيانات إلى الواجهة التي يلمسها المستخدم.">Full-stack web and cross-platform mobile development, from database design to the interface people tap on.</p></div></div>
+ <div class="skills reveal">
+  <div class="panel"><h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span data-ar="لغات البرمجة">Languages</span></h3>
+   <div class="tags"><span class="tag">JavaScript</span><span class="tag">Dart</span><span class="tag">C#</span><span class="tag">Python</span><span class="tag">Java</span><span class="tag">C</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">SQL</span></div></div>
+  <div class="panel"><h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg></span><span data-ar="الواجهات والجوال">Frontend &amp; mobile</span></h3>
+   <div class="tags"><span class="tag">Flutter</span><span class="tag">React</span><span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">Next.js</span><span class="tag">Angular</span><span class="tag">Tailwind</span><span class="tag">Bootstrap</span></div></div>
+  <div class="panel"><h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span data-ar="الخوادم والبيانات">Backend &amp; data</span></h3>
+   <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">.NET</span><span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">REST APIs</span><span class="tag">JWT</span><span class="tag">Socket.IO</span><span class="tag">PostgreSQL</span><span class="tag">Supabase</span><span class="tag">MySQL</span><span class="tag">Firebase</span></div></div>
+  <div class="panel"><h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12 3.5 3.5 0 0 0 6 19z"/></svg></span><span data-ar="السحابة والأدوات">Cloud &amp; tools</span></h3>
+   <div class="tags"><span class="tag">Docker</span><span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">Google Cloud</span><span class="tag">Cloudflare</span><span class="tag">Render</span><span class="tag">Sentry</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Figma</span><span class="tag">Jira</span></div></div>
+ </div>
+ <ul class="focus reveal">
+  <li><span data-ar="<b>تطوير الويب</b>: تطبيقات ويب متكاملة ومتجاوبة"><b>Web development</b>: responsive, full-stack web apps</span></li>
+  <li><span data-ar="<b>تطوير الجوال</b>: تطبيقات متعددة المنصات وأصلية"><b>Mobile development</b>: cross-platform and native apps</span></li>
+  <li><span data-ar="<b>تصميم قواعد البيانات</b>: قواعد علائقية وNoSQL"><b>Database design</b>: relational and NoSQL databases</span></li>
+  <li><span data-ar="<b>البرمجة الكائنية وتصميم البرمجيات</b>: شيفرة نظيفة وسهلة الصيانة"><b>OOP and software design</b>: clean, maintainable code</span></li>
+  <li><span data-ar="<b>حل المشكلات</b>: منهجية منظمة للمشكلات الصعبة"><b>Problem solving</b>: a structured approach to hard problems</span></li>
+  <li><span data-ar="<b>تجربة المستخدم وواجهته</b>: واجهات سهلة تتمحور حول المستخدم"><b>UI/UX</b>: intuitive, user-centred interfaces</span></li>
+ </ul>
+</section>
+
+<section id="education" aria-labelledby="edu-title">
+ <div class="head reveal"><div><span class="eyebrow" data-ar="التعليم">Education</span><h2 id="edu-title" data-ar="مسيرتي الدراسية">Where I've studied</h2></div></div>
+ <div class="timeline reveal">
+  <details open><summary><time data-ar="2023 — الآن">2023 — Now</time><div data-ar="<strong>بكالوريوس تطوير البرمجيات</strong><span>جامعة إسطنبول آيدن · إسطنبول، تركيا</span>"><strong>BSc Software Development</strong><span>Istanbul Aydın University · Istanbul, Turkey</span></div></summary>
+   <div class="body"><ul data-ar="<li>حاليًا في السنة الثالثة.</li><li>المعدل التراكمي 3.31 من 4.00.</li><li>مقررات في البرمجة الكائنية، وتصميم البرمجيات، وتصميم قواعد البيانات، وتطوير الويب والجوال.</li>"><li>Currently in my third year.</li><li>Cumulative GPA 3.31 / 4.00.</li><li>Coursework in object-oriented programming, software design, database design, and web and mobile development.</li></ul></div></details>
+  <details><summary><time data-ar="حتى 2023">Until 2023</time><div data-ar="<strong>التعليم الابتدائي والإعدادي والثانوي</strong><span>المدارس الحكومية في قطر · قطر</span>"><strong>Primary, Preparatory &amp; Secondary Education</strong><span>Government Schools of Qatar · Qatar</span></div></summary>
+   <div class="body"><ul data-ar="<li>تخرجتُ بمعدل نهائي 97.81% بتقدير امتياز.</li>"><li>Graduated with a final grade of 97.81%, with distinction.</li></ul></div></details>
+ </div>
+</section>
+
+<section aria-labelledby="lang-title" class="reveal">
+ <div class="head"><div><span class="eyebrow" data-ar="اللغات">Languages</span><h2 id="lang-title" data-ar="أعمل بين ثقافات متعددة">I work across cultures</h2></div></div>
+ <div class="langs">
+  <div class="panel lang"><strong data-ar="العربية">Arabic</strong><div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><span data-ar="اللغة الأم · إتقان مهني كامل">Native · full professional proficiency</span></div>
+  <div class="panel lang"><strong data-ar="الإنجليزية">English</strong><div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span data-ar="إتقان مهني في العمل">Professional working proficiency</span></div>
+  <div class="panel lang"><strong data-ar="التركية">Turkish</strong><div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div><span data-ar="المستوى A1 · بشهادة من معهد معتمد">A1 · certified by an accredited institute</span></div>
+ </div>
+</section>
+
+<section id="contact" class="reveal" aria-labelledby="contact-title">
+ <div>
+  <span class="eyebrow" data-ar="تواصل">Contact</span>
+  <h2 id="contact-title" data-ar="لنبنِ شيئًا معًا">Let's build something together</h2>
+  <p class="lead" data-ar="تبحث عن متدرب، أو مطور مستقل، أو شريك في مشروع؟ أرسل لي رسالة.">Looking for an internship, a freelance developer or a teammate for a project? Send me a message.</p>
+  <button type="button" class="mail" id="copy-mail"><span>abdulrahman.sharafaddin1@gmail.com</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+ </div>
+ <form id="form">
+  <label><span data-ar="الاسم">Name</span><input name="name" autocomplete="name" required placeholder="Your name" data-ar-placeholder="اسمك"></label>
+  <label><span data-ar="البريد الإلكتروني">Email</span><input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
+  <label class="wide"><span data-ar="الرسالة">Message</span><textarea name="message" required placeholder="Tell me about your project or role…" data-ar-placeholder="حدّثني عن مشروعك أو الوظيفة…"></textarea></label>
+  <button class="cta" data-ar="إرسال الرسالة">Send message</button>
+  <p data-ar="سيفتح هذا تطبيق البريد لديك والرسالة جاهزة.">This opens your email app with the message filled in.</p>
+ </form>
+</section>
+</main>
+
+<div class="foot"><footer class="flex"><span>© <span id="year">2026</span> <span data-ar="عبدالرحمن يحيى">Abdulrahman Yahya</span></span><nav aria-label="Footer" data-ar-aria-label="روابط التذييل"><a href="https://github.com/aboodiqtr">GitHub</a><a href="https://www.linkedin.com/in/abdulrahman-yahya-mohammed-s-35b268214">LinkedIn</a><a href="#top" data-ar="العودة للأعلى ↑">Back to top ↑</a></nav></footer></div>
+<div role="status" id="toast" hidden></div>
+
+<script>
+const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)],root=document.documentElement
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+const EMAIL='abdulrahman.sharafaddin1@gmail.com'
+const T={en:{title:'Abdulrahman Yahya · Software Developer',copied:'Email copied to clipboard',opening:'Opening your email app…',subject:'Hello from your portfolio, ',dark:'Switch to dark mode',light:'Switch to light mode',other:'عربي',otherLang:'ar',otherLabel:'عرض الصفحة بالعربية'},
+ ar:{title:'عبدالرحمن يحيى · مطوّر برمجيات',copied:'تم نسخ البريد الإلكتروني',opening:'جارٍ فتح تطبيق البريد…',subject:'مرحبًا من موقعك، ',dark:'التبديل إلى الوضع الداكن',light:'التبديل إلى الوضع الفاتح',other:'English',otherLang:'en',otherLabel:'View this page in English'}}
+let lang='en'
+const t=k=>T[lang][k]
+let timer
+function toast(s){clearTimeout(timer);$('toast').textContent=s;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,2600)}
+
+// theme
+function setTheme(m){root.dataset.theme=m;$('theme').setAttribute('aria-label',m==='dark'?t('light'):t('dark'));try{localStorage.setItem('theme',m)}catch{}}
+let saved;try{saved=localStorage.getItem('theme')}catch{}
+setTheme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))
+$('theme').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark')
+
+// language: English is written in the HTML, Arabic sits in data-ar attributes
+const ATTRS=['alt','placeholder','aria-label','src']
+function setLang(l){
+ lang=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';document.title=t('title')
+ all('[data-ar]').forEach(el=>{if(el.dataset.en===undefined)el.dataset.en=el.innerHTML;el.innerHTML=l==='ar'?el.dataset.ar:el.dataset.en})
+ for(const a of ATTRS)all('[data-ar-'+a+']').forEach(el=>{if(!el.hasAttribute('data-en-'+a))el.setAttribute('data-en-'+a,el.getAttribute(a)||'');el.setAttribute(a,el.getAttribute('data-'+l+'-'+a))})
+ const b=$('lang');b.textContent=t('other');b.lang=t('otherLang');b.setAttribute('aria-label',t('otherLabel'))
+ setTheme(root.dataset.theme);slide()
+ try{localStorage.setItem('lang',l)}catch{}
+}
+$('lang').onclick=()=>setLang(lang==='ar'?'en':'ar')
+addEventListener('scroll',()=>$('topbar').classList.toggle('scrolled',scrollY>8),{passive:true})
+
+// signature pill art
+all('.art').forEach((a,i)=>{for(let j=0;j<13;j++){const n=document.createElement('i');n.style.cssText='left:'+(4+j*7.1)+'%;top:'+(12+23*Math.sin(j*.44+i))+'%;--angle:'+(i%2?j*5-20:-4-j*4)+'deg;background:var(--brand-'+[300,500,700][j%3]+')';a.prepend(n)}})
+
+// typed code
+const lines=[
+ ['c','// about me\n'],
+ ['k','const '],['f','developer'],['',' = {\n'],
+ ['','  name: '],['s','"Abdulrahman Yahya"'],['',',\n'],
+ ['','  role: '],['s','"Full-Stack & Mobile Developer"'],['',',\n'],
+ ['','  basedIn: ['],['s','"Istanbul"'],['',', '],['s','"Doha"'],['','],\n'],
+ ['','  stack: ['],['s','"Flutter"'],['',', '],['s','"Node.js"'],['',', '],['s','"PostgreSQL"'],['','],\n'],
+ ['','  gpa: '],['n','3.31'],['',',\n'],
+ ['','  openToWork: '],['k','true'],['','\n};\n\n'],
+ ['f','developer'],['','.'],['f','build'],['','('],['s','"something useful"'],['',');']
+]
+function renderCode(n){let left=n,html='';for(const [cls,txt] of lines){if(left<=0)break;const part=txt.slice(0,left);left-=txt.length;const esc=part.replace(/&/g,'&amp;').replace(/</g,'&lt;');html+=cls?'<span class="'+cls+'">'+esc+'</span>':esc}$('code').innerHTML=html+'<span class="caret"></span>'}
+const total=lines.reduce((s,[,t])=>s+t.length,0)
+if(reduce)renderCode(total);else{let i=0;(function type(){renderCode(i);if(i++<total)setTimeout(type,i<20?40:20+Math.random()*28)})()}
+
+// project filter
+function slide(){const b=document.querySelector('.tabs [aria-pressed=true]');$('slider').style.transform='translateX('+(b.offsetLeft-4)+'px)';$('slider').style.width=b.offsetWidth+'px'}
+all('#work article').forEach((a,i)=>{if(a.classList.contains('featured'))a.dataset.featured='';a.style.setProperty('--order',i);a.onpointermove=e=>{const r=a.getBoundingClientRect();a.style.setProperty('--x',e.clientX-r.left+'px');a.style.setProperty('--y',e.clientY-r.top+'px')}})
+all('.tabs button').forEach(b=>b.onclick=()=>{
+ all('.tabs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+ const f=b.dataset.filter;let order=0
+ all('#work article').forEach(a=>{const show=f==='all'||a.dataset.kind.split(' ').includes(f);a.hidden=!show;a.classList.toggle('featured','featured' in a.dataset&&f==='all');if(show){a.style.animation='none';a.offsetWidth;a.style.animation='';a.style.setProperty('--order',order++)}})
+ slide()
+})
+addEventListener('resize',slide);document.fonts.ready.then(slide);slide()
+let savedLang;try{savedLang=localStorage.getItem('lang')}catch{}
+const askedLang=new URLSearchParams(location.search).get('lang')
+setLang(['ar','en'].includes(askedLang)?askedLang:savedLang||(navigator.language||'').toLowerCase().startsWith('ar')&&'ar'||'en')
+
+// reveal + counters
+function count(el){const end=+el.dataset.count,dec=+(el.dataset.dec||0),suf=el.dataset.suffix||'';if(reduce){el.textContent=end.toFixed(dec)+suf;return}const t0=performance.now(),d=1400;(function f(t){const p=Math.min(1,(t-t0)/d),v=end*(1-Math.pow(1-p,4));el.textContent=v.toFixed(dec)+suf;if(p<1)requestAnimationFrame(f)})(t0)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target)}),{threshold:.15})
+all('.reveal').forEach(el=>io.observe(el))
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)all('nav.primary a').forEach(a=>a.setAttribute('aria-current',String(a.hash==='#'+e.target.id)))}),{rootMargin:'-45% 0px -50% 0px'})
+all('main section[id]').forEach(s=>spy.observe(s))
+
+// contact
+$('copy-mail').onclick=async()=>{try{await navigator.clipboard.writeText(EMAIL);toast(t('copied'))}catch{toast(EMAIL)}}
+$('form').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);const body=d.get('message')+'\n\n— '+d.get('name')+' ('+d.get('email')+')';location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(t('subject')+d.get('name'))+'&body='+encodeURIComponent(body);toast(t('opening'))}
+$('year').textContent=new Date().getFullYear()
+</script></body></html>
