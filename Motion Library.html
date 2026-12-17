@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="AS Design UI Motion Library: original motion presets for buttons, toggles, text, data, cards and feedback. Every preset follows your brand colour and light or dark mode."><meta name="theme-color" id="chromeColor"><title>Motion Library · AS Design UI</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="AS Design UI Motion Library: original motion presets for buttons, inputs, text, data, cards and feedback. Every preset follows your brand colour and light or dark mode."><meta name="theme-color" id="chromeColor"><title>Motion Library · AS Design UI</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-1%20-1%2018%2018%22%3E%3Cpath%20fill%3D%22%231016da%22%20d%3D%22M0%204h4v4h2v2.5h4V13h3v3H0Z%22/%3E%3Cpath%20fill%3D%22%23090f30%22%20d%3D%22M16%2012h-4V8h-2V5.5H6V3H3V0h13Z%22/%3E%3Cpath%20fill%3D%22%23005aff%22%20d%3D%22M7%207h2v2H7Z%22/%3E%3C/svg%3E">
 <style>
 /* Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font) Geist-Italic[wght].ttf: Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
@@ -227,55 +227,93 @@ html[dir=rtl] .as-switch:after{left:auto;right:4px}html[dir=rtl] .as-switch[aria
  .as-loader i{animation-duration:2.4s}
 }
 
-*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:16px/1.5 Geist,system-ui,sans-serif;transition:background .3s,color .3s}
-main,header,footer{width:min(1120px,90%);margin:auto}a{color:inherit}
-h1,h2,h3,p{margin:0;text-wrap:balance}p{color:var(--muted)}
-:focus-visible{outline:3px solid var(--focus-ring);outline-offset:4px}
-button{font:inherit}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--background);color:var(--text);font:16px/1.5 Geist,system-ui,sans-serif;transition:background .3s,color .3s}
+a{color:inherit}h1,h2,h3,p{margin:0}p{color:var(--muted);text-wrap:pretty}
+:focus-visible{outline:3px solid var(--focus-ring);outline-offset:4px}button{font:inherit}
+.wrap{width:min(1180px,90%);margin:auto}
+
+/* theme bar */
 .controls{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:10px 5%;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);font-size:14px}
 .controls label{display:flex;align-items:center;gap:8px;font-weight:550}.controls input[type=color]{width:44px;height:36px;padding:2px;border:1px solid var(--border);border-radius:10px;background:var(--surface);cursor:pointer}
 .controls output{font:500 14px ui-monospace,monospace;color:var(--muted);min-width:8ch}
-.controls>button{min-height:40px;padding:6px 14px;border-radius:100px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
-.controls>button:hover{border-color:var(--focus-ring)}
+.controls>button{min-height:40px;padding:6px 14px;border-radius:100px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}.controls>button:hover{border-color:var(--focus-ring)}
 .presets{display:flex;gap:6px}.presets button{width:24px;height:24px;border-radius:50%;padding:0;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--border);background:var(--c);cursor:pointer;transition:transform .18s var(--ease-back)}.presets button:hover{transform:scale(1.15)}.presets button[aria-pressed=true]{box-shadow:0 0 0 2px var(--focus-ring)}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid var(--border)}
-.logo{display:inline-flex;align-items:center;gap:12px;font-size:20px;font-weight:600;letter-spacing:-.04em;text-decoration:none;white-space:nowrap}
-.logo svg{width:28px;height:28px}
-header nav{display:flex;gap:24px;color:var(--muted);flex-wrap:wrap}header nav a{text-decoration:none;padding-block:8px}header nav a:hover{color:var(--focus-ring)}
-.intro{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:64px 0 40px}
-.intro h1{font-size:clamp(40px,6vw,76px);font-weight:500;letter-spacing:-.055em;line-height:1.02}
-.intro p{font-size:18px;margin-top:20px;max-width:46ch}
-.intro .as-haze{border-radius:50% 50% 20px 20px/40% 40% 20px 20px;min-height:300px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--border)}
-section{padding:40px 0;border-top:1px solid var(--border)}section>h2{font-size:clamp(26px,3.4vw,36px);font-weight:500;letter-spacing:-.03em}section>p{margin-top:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px;margin-top:24px}
-.tile{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:24px;background:var(--surface);overflow:hidden}
-.stage{min-height:210px;display:grid;place-items:center;padding:28px 20px;background:linear-gradient(160deg,var(--background),color-mix(in srgb,var(--primary-subtle) 45%,var(--background)))}
-.meta{display:flex;flex-direction:column;gap:4px;padding:16px 18px 18px;border-top:1px solid var(--border)}
-.meta h3{font-size:18px;font-weight:600;letter-spacing:-.02em}.meta p{font-size:14px}
-.meta .row{display:flex;gap:8px;margin-top:10px}
-.meta .row button{min-height:38px;padding:6px 14px;border-radius:100px;border:1px solid var(--border);background:var(--background);color:var(--text);cursor:pointer;font-size:14px}
-.meta .row button:hover{border-color:var(--focus-ring)}
-footer{padding:32px 0 48px;border-top:1px solid var(--border);color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* hero: a dark stage in every mode, the pixel field, the kinetic headline */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--background);color:var(--text);min-height:min(760px,92vh);display:flex;flex-direction:column}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:pan-y}
+.hero header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.logo{display:inline-flex;align-items:center;gap:12px;font-size:20px;font-weight:600;letter-spacing:-.04em;text-decoration:none;white-space:nowrap}.logo svg{width:28px;height:28px}
+.hero nav{display:flex;gap:24px;flex-wrap:wrap;color:var(--muted)}.hero nav a{text-decoration:none;padding-block:8px}.hero nav a:hover{color:var(--focus-ring)}
+.hero .copy{margin-top:auto;padding:0 0 64px;pointer-events:none}.hero .copy>*{max-width:600px}
+.hero .copy>*{pointer-events:auto}
+.kinetic{font-size:clamp(48px,7.6vw,104px);line-height:.92;letter-spacing:-.06em;font-weight:500}
+.kinetic .w{display:inline-block;white-space:nowrap}.kinetic .l{display:inline-block;font-variation-settings:'wght' var(--wg,500);transition:font-variation-settings .5s var(--ease)}
+.kinetic .soft{color:var(--focus-ring)}
+.hero .copy p{font-size:19px;margin-top:26px;max-width:44ch}
+.hero .row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:30px}
+.hint{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}.hint i{width:8px;height:8px;border-radius:2px;background:var(--accent);animation:as-bars 1s var(--ease) infinite alternate}
+
+/* curve lab */
+.lab{padding:96px 0 40px}
+.lab-head{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end}
+h2{font-size:clamp(34px,5vw,60px);font-weight:500;letter-spacing:-.05em;line-height:1}
+.lab-head p{font-size:17px;max-width:46ch}
+.curves{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.curve{border:1px solid var(--border);border-radius:28px;background:var(--surface);padding:22px;display:flex;flex-direction:column;gap:14px;cursor:pointer;text-align:start;color:inherit;transition:border-color .2s}
+.curve:hover{border-color:var(--focus-ring)}
+.curve svg{width:100%;aspect-ratio:1.25;overflow:visible}
+.curve .grid line{stroke:var(--border);stroke-width:1}.curve .path{fill:none;stroke:var(--primary);stroke-width:3;stroke-linecap:round}
+.curve .handle{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4}.curve .knob{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
+.curve .dot{fill:var(--accent)}
+.track{position:relative;height:34px;border-radius:100px;background:var(--primary-subtle)}
+.track b{position:absolute;top:5px;left:5px;width:24px;height:24px;border-radius:8px;background:var(--primary);transform:translateX(calc(var(--p,0)*(var(--tw,200px) - 34px)))}
+.curve h3{font-size:20px;font-weight:600;letter-spacing:-.02em}.curve code{font:13px ui-monospace,monospace;color:var(--muted)}
+
+/* library */
+.library{padding:56px 0 96px}
+.cat{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:72px}
+.cat-head{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:8px}
+.cat-head h2{font-size:clamp(30px,4vw,48px)}.cat-head p{max-width:40ch;text-align:end}
+.tile{grid-column:span var(--span,4);display:flex;flex-direction:column;border-radius:28px;overflow:hidden;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.stage{flex:1;min-height:250px;display:grid;place-items:center;padding:32px 22px;background:radial-gradient(120% 90% at 20% 0%,color-mix(in srgb,var(--primary-subtle) 70%,transparent),transparent 60%),var(--background);color:var(--text)}
+.tile[data-tone=ink]{border-color:transparent}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 14px 14px 20px;border-top:1px solid var(--border)}
+.meta h3{font-size:16px;font-weight:600;letter-spacing:-.01em}.meta p{font-size:13.5px;margin-top:2px}
+.meta .row{display:flex;gap:6px;flex:none}
+.meta .row button{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--background);color:var(--text);cursor:pointer;display:grid;place-items:center;transition:border-color .2s,transform .3s var(--ease-back)}
+.meta .row button:hover{border-color:var(--focus-ring);transform:rotate(-12deg)}.meta .row svg{width:17px;height:17px}
+footer{border-top:1px solid var(--border);padding:32px 0 48px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 #toast{position:fixed;bottom:24px;left:50%;translate:-50% 0;background:var(--text);color:var(--surface);border-radius:14px;padding:14px 22px;z-index:30;animation:as-drop .45s var(--ease-back)}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 /* demo content */
 .mini{padding:16px;border-radius:14px;height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;background:var(--background);color:var(--text)}
 .mini b{font-size:15px}.mini span{font-size:12px;color:var(--muted)}.mini em{font-style:normal;font-size:12px;font-weight:600;background:var(--primary);color:var(--on-primary);padding:6px 12px;border-radius:100px}
-.stage .as-cascade,.stage .as-scramble{font-size:28px;font-weight:600;letter-spacing:-.03em;text-align:center}
-.stage .as-highlight-wrap{font-size:22px;font-weight:500;line-height:1.5;text-align:center;max-width:22ch}
-.chart{width:100%;max-width:300px}
-@media(max-width:760px){.intro{grid-template-columns:1fr;padding:36px 0 24px}.controls{gap:8px}.controls output{display:none}header{flex-wrap:wrap;gap:8px}header nav{gap:6px 14px;font-size:14px;width:100%}}
+.stage .as-cascade,.stage .as-scramble{font-size:clamp(30px,4vw,48px);font-weight:600;letter-spacing:-.04em;text-align:center;line-height:1.05}
+.stage .hl{font-size:clamp(22px,3vw,34px);font-weight:500;letter-spacing:-.03em;line-height:1.35;text-align:center;max-width:24ch}
+.chart{width:100%;max-width:420px}
+.stage .as-compare{max-width:560px}
+@media(max-width:900px){.lab-head{grid-template-columns:1fr}.curves{grid-template-columns:1fr}.cat-head{flex-direction:column;align-items:start}.cat-head p{text-align:start}.tile{grid-column:1/-1}}
+@media(max-width:900px){.hero{min-height:auto}.hero .copy{margin-top:min(52vw,300px)}}
+@media(max-width:760px){.controls{gap:8px}.controls output{display:none}.hero header{flex-wrap:wrap;gap:8px}.hero nav{gap:6px 14px;font-size:14px;width:100%}.hero .copy{padding-bottom:40px}}
+@media(prefers-reduced-motion:reduce){.kinetic .l{transition:none}.hint i{animation:none}}
 </style>
 <body>
 <aside class="controls" aria-label="Theme"><label>Brand <input type="color" id="picker" value="#332d52"></label><output id="hex" for="picker"></output><div class="presets" role="group" aria-label="Brand presets"></div><button id="mode">Dark mode</button></aside>
-<header><a class="logo" href="https://aboodiqtr.github.io/AS-Design-UI-Preview/"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="var(--primary)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path fill="var(--accent)" d="M7 7h2v2H7Z"/></svg>AS Design UI</a>
-<nav aria-label="Categories"><a href="#buttons">Buttons</a><a href="#inputs">Inputs</a><a href="#text">Text</a><a href="#data">Data</a><a href="#cards">Cards</a><a href="#feedback">Feedback</a><a href="#brand">Brand</a></nav></header>
-<main>
-<div class="intro"><div><h1 class="as-cascade">Motion Library</h1><p>Original motion presets for AS Design UI. Each one takes its colours from your theme, answers an action or plays once when it comes into view, and stays still when the visitor prefers reduced motion.</p></div>
-<div class="as-haze" aria-hidden="true"><svg class="as-logo" viewBox="0 0 16 16"><path class="a" fill="var(--primary)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path class="b" fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path class="c" fill="var(--accent)" d="M7 7h2v2H7Z"/></svg></div></div>
-<div id="sections"></div>
+<section class="hero" id="hero" aria-labelledby="title">
+ <canvas id="field" aria-hidden="true"></canvas>
+ <div class="wrap"><header><a class="logo" href="https://aboodiqtr.github.io/AS-Design-UI-Preview/"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="var(--primary)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path fill="var(--accent)" d="M7 7h2v2H7Z"/></svg>AS Design UI</a>
+ <nav aria-label="Sections"><a href="#curves">Curves</a><a href="#buttons">Buttons</a><a href="#inputs">Inputs</a><a href="#text">Text</a><a href="#data">Data</a><a href="#cards">Cards</a><a href="#brand">Brand</a></nav></header></div>
+ <div class="wrap copy"><h1 id="title" class="kinetic" aria-label="Motion, in one colour.">Motion, <span class="soft">in one colour.</span></h1>
+ <p>Nineteen original motion presets for AS Design UI. Each one is drawn from your brand colour, follows light and dark mode, and rests when a visitor prefers less motion.</p>
+ <div class="row"><a class="as-glow" href="#curves" style="text-decoration:none">Explore the library ↓</a><span class="hint"><i></i>Move across the pixels, click for a ripple</span></div></div>
+</section>
+<main class="wrap">
+<section class="lab" id="curves" aria-labelledby="lab-title"><div class="lab-head"><h2 id="lab-title">Three curves move everything.</h2><p>Every preset, on the web and in the Figma prototypes, uses one of these. Select a curve to watch it again.</p></div>
+<div class="curves" id="curveList"></div></section>
+<div class="library" id="sections"></div>
 </main>
-<footer><span>AS Design UI · Motion Library</span><a href="https://aboodiqtr.github.io/">Abdulrahman’s portfolio ↗</a></footer>
+<footer class="wrap"><span>AS Design UI · Motion Library</span><a href="https://aboodiqtr.github.io/">Abdulrahman’s portfolio ↗</a></footer>
 <div role="status" aria-live="polite" id="toast" hidden></div>
 <script>
 const steps=[50,100,200,300,400,500,600,700,800,900,950]
@@ -331,62 +369,167 @@ const setVars=(el,o)=>{for(const [k,v] of Object.entries(o))el.style.setProperty
 function draw(){
  p=generatePalette($('picker').value)
  setVars(root,{...p.base,...(dark?p.dark:p.light)})
+ setVars($('hero'),p.dark)
+ all('.tile[data-tone=ink]').forEach(el=>setVars(el,dark?p.light:p.dark))
+ all('.as-compare .side.light').forEach(el=>setVars(el,p.light));all('.as-compare .side.dark').forEach(el=>setVars(el,p.dark))
  root.style.colorScheme=dark?'dark':'light';$('chromeColor').content=(dark?p.dark:p.light).background
  $('hex').textContent=p.base.brand.toUpperCase();$('mode').textContent=dark?'Light mode':'Dark mode'
- all('.as-compare .side.light').forEach(el=>setVars(el,p.light));all('.as-compare .side.dark').forEach(el=>setVars(el,p.dark))
  all('.presets button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hex===$('picker').value.toLowerCase())))
  try{localStorage.setItem('chroma.preview.v1',JSON.stringify({brand:p.base.brand,dark}))}catch{}
+ if(window.field)field.recolor()
 }
 function toast(s){clearTimeout(timer);$('toast').textContent=s;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,2200)}
 
+// ---------- curve lab ----------
+function bezier(x1,y1,x2,y2){
+ const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by
+ const X=t=>((ax*t+bx)*t+cx)*t,Y=t=>((ay*t+by)*t+cy)*t,dX=t=>(3*ax*t+2*bx)*t+cx
+ return x=>{let t=x;for(let i=0;i<8;i++){const e=X(t)-x,d=dX(t);if(Math.abs(e)<1e-5||!d)break;t-=e/d}t=Math.min(1,Math.max(0,t));return Y(t)}
+}
+const curves=[['Ease out','--ease',[.22,1,.36,1],'Everything by default: settles softly at the end.',900],['Overshoot','--ease-back',[.34,1.36,.64,1],'Indicators and swatches: lands slightly past, then back.',900],['Spring','--ease-spring',[.5,1.6,.4,.9],'Playful moments: a confident bounce.',1000]]
+const W=200,H=160,pad=18,yMin=-.15,yMax=1.45,sx=x=>pad+x*(W-2*pad),sy=y=>H-pad-(y-yMin)/(yMax-yMin)*(H-2*pad)
+for(const [name,token,[a,b,c,d],use,dur] of curves){
+ const el=document.createElement('button');el.className='curve';el.type='button';el.setAttribute('aria-label','Play the '+name+' curve')
+ el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><g class="grid"><line x1="'+sx(0)+'" y1="'+sy(0)+'" x2="'+sx(1)+'" y2="'+sy(0)+'"/><line x1="'+sx(0)+'" y1="'+sy(1)+'" x2="'+sx(1)+'" y2="'+sy(1)+'"/></g>'
+  +'<line class="handle" x1="'+sx(0)+'" y1="'+sy(0)+'" x2="'+sx(a)+'" y2="'+sy(b)+'"/><line class="handle" x1="'+sx(1)+'" y1="'+sy(1)+'" x2="'+sx(c)+'" y2="'+sy(d)+'"/>'
+  +'<circle class="knob" cx="'+sx(a)+'" cy="'+sy(b)+'" r="4"/><circle class="knob" cx="'+sx(c)+'" cy="'+sy(d)+'" r="4"/>'
+  +'<path class="path" d="M'+sx(0)+' '+sy(0)+' C'+sx(a)+' '+sy(b)+' '+sx(c)+' '+sy(d)+' '+sx(1)+' '+sy(1)+'"/><circle class="dot" r="6" cx="'+sx(0)+'" cy="'+sy(0)+'"/></svg>'
+  +'<div class="track"><b></b></div><div><h3></h3><code></code><p></p></div>'
+ el.querySelector('h3').textContent=name;el.querySelector('code').textContent=token+': cubic-bezier('+[a,b,c,d].join(', ')+')';el.querySelector('p').textContent=use
+ const f=bezier(a,b,c,d),dot=el.querySelector('.dot'),track=el.querySelector('.track')
+ el.play=()=>{if(reduceMotion){dot.setAttribute('cx',sx(1));dot.setAttribute('cy',sy(1));track.style.setProperty('--p',1);return}
+  track.style.setProperty('--tw',track.offsetWidth+'px');const t0=performance.now()
+  const tick=t=>{const x=Math.min(1,(t-t0)/dur),y=f(x);dot.setAttribute('cx',sx(x));dot.setAttribute('cy',sy(y));track.style.setProperty('--p',y);if(x<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+ el.onclick=el.play;$('curveList').append(el)
+}
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){all('.curve').forEach((c,i)=>setTimeout(c.play,i*220));o.disconnect()}}),{threshold:.4}).observe($('curveList'))
+
+// ---------- library ----------
 const check='<svg class="done" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 const S=[
  ['buttons','Buttons','Buttons that answer the pointer and show what happens after a click.',[
-  ['Glow button','A soft light follows the pointer across the button.','<button class="as-glow">Start a project</button>'],
-  ['Trace button','A light runs around the border while the button is hovered or focused.','<button class="as-trace">View the case study</button>'],
-  ['Confirm button','Shows that the action is working, then that it is done.','<button class="as-confirm" data-done="Saved"><span class="label">Save changes</span><span class="spin"></span>'+check+'</button>'],
-  ['Action menu','The plus turns into a close and the actions fan out above it.','<div class="as-fab"><a href="#" aria-label="Share">↗</a><a href="#" aria-label="Copy link">⧉</a><a href="#" aria-label="Download">↓</a><button aria-label="Actions">+</button></div>']]],
+  ['Glow button','A soft light follows the pointer across the button.','<button class="as-glow">Start a project</button>',0,5,'ink'],
+  ['Trace button','A light runs around the border while it is hovered or focused.','<button class="as-trace">View the case study</button>',0,7],
+  ['Confirm button','Shows the action working, then done.','<button class="as-confirm" data-done="Saved"><span class="label">Save changes</span><span class="spin"></span>'+check+'</button>',0,7],
+  ['Action menu','The plus turns into a close and the actions fan out.','<div class="as-fab"><a href="#" aria-label="Share">↗</a><a href="#" aria-label="Copy link">⧉</a><a href="#" aria-label="Download">↓</a><button aria-label="Actions">+</button></div>',0,5,'ink']]],
  ['inputs','Inputs','Controls that move with the person using them.',[
-  ['Switch','The knob stretches as it travels; the track fills with the brand.','<button class="as-switch" aria-label="Notifications"></button>'],
-  ['Search reveal','The icon opens into a search field.','<div class="as-search"><button aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><input type="search" placeholder="Search projects" aria-label="Search projects"></div>'],
-  ['Theme compare','Drag the divider to compare the light and dark theme of the same card.','<div class="as-compare"><div class="side light"><div class="mini"><div><b>Field Notes</b><br><span>Editorial website</span></div><em>Open project</em></div></div><div class="side dark"><div class="mini"><div><b>Field Notes</b><br><span>Editorial website</span></div><em>Open project</em></div></div><div class="handle"></div><input type="range" min="0" max="100" value="50" aria-label="Compare light and dark"></div>']]],
+  ['Switch','The knob stretches as it travels; the track fills with the brand.','<button class="as-switch" aria-label="Notifications"></button>',0,4],
+  ['Search reveal','The icon opens into a search field.','<div class="as-search"><button aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><input type="search" placeholder="Search projects" aria-label="Search projects"></div>',0,8,'ink'],
+  ['Theme compare','Drag the divider to compare the light and dark theme of the same card.','<div class="as-compare"><div class="side light"><div class="mini"><div><b>Field Notes</b><br><span>Editorial website</span></div><em>Open project</em></div></div><div class="side dark"><div class="mini"><div><b>Field Notes</b><br><span>Editorial website</span></div><em>Open project</em></div></div><div class="handle"></div><input type="range" min="0" max="100" value="50" aria-label="Compare light and dark"></div>',0,12]]],
  ['text','Text','Headlines that arrive once, when they come into view.',[
-  ['Cascade','Each letter rises out of a soft blur.','<div class="as-cascade">Ship it with style</div>',1],
-  ['Scramble','Letters decode into the words.','<div class="as-scramble">DESIGN SYSTEM</div>',1],
-  ['Highlight','A marker sweeps behind the key phrase.','<p class="as-highlight-wrap">One colour becomes <span class="as-highlight">a whole theme</span> in light and dark.</p>',1]]],
+  ['Cascade','Each letter rises out of a soft blur.','<div class="as-cascade">Ship it with style</div>',1,7,'ink'],
+  ['Scramble','Letters decode into the words.','<div class="as-scramble">DESIGN SYSTEM</div>',1,5],
+  ['Highlight','A marker sweeps behind the key phrase.','<p class="hl">One colour becomes <span class="as-highlight">a whole theme</span> in light and dark.</p>',1,12]]],
  ['data','Data','Numbers that build up instead of appearing at once.',[
-  ['Progress ring','The ring draws while the number counts up.','<div class="as-ring" style="--value:72"><svg viewBox="0 0 132 132" aria-hidden="true"><circle class="track" cx="66" cy="66" r="56"/><circle class="bar" cx="66" cy="66" r="56" pathLength="1"/></svg><strong data-count="72">0</strong></div>',1],
-  ['Bar chart','Bars grow one after another.','<div class="as-bars chart"><div><b style="--v:40;--i:0"></b>Mon</div><div><b style="--v:65;--i:1"></b>Tue</div><div><b style="--v:52;--i:2"></b>Wed</div><div><b style="--v:80;--i:3"></b>Thu</div><div><b style="--v:95;--i:4"></b>Fri</div></div>',1],
-  ['Line chart','The line draws itself, then the area fades in.','<svg class="as-line chart" viewBox="0 0 300 150" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="M10 120 C50 110 70 70 110 78 S170 40 200 52 S260 20 290 24 V150 H10Z"/><path class="stroke" pathLength="1" d="M10 120 C50 110 70 70 110 78 S170 40 200 52 S260 20 290 24"/><circle class="dot" cx="290" cy="24" r="6"/></svg>',1],
-  ['Loader','Three pills breathe in the brand scale while something loads.','<div class="as-loader" role="status" aria-label="Loading"><i></i><i></i><i></i></div>']]],
+  ['Progress ring','The ring draws while the number counts up.','<div class="as-ring" style="--value:72"><svg viewBox="0 0 132 132" aria-hidden="true"><circle class="track" cx="66" cy="66" r="56"/><circle class="bar" cx="66" cy="66" r="56" pathLength="1"/></svg><strong data-count="72">0</strong></div>',1,4],
+  ['Bar chart','Bars grow one after another.','<div class="as-bars chart"><div><b style="--v:40;--i:0"></b>Mon</div><div><b style="--v:65;--i:1"></b>Tue</div><div><b style="--v:52;--i:2"></b>Wed</div><div><b style="--v:80;--i:3"></b>Thu</div><div><b style="--v:95;--i:4"></b>Fri</div></div>',1,8,'ink'],
+  ['Line chart','The line draws itself, then the area fades in.','<svg class="as-line chart" viewBox="0 0 300 150" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="M10 120 C50 110 70 70 110 78 S170 40 200 52 S260 20 290 24 V150 H10Z"/><path class="stroke" pathLength="1" d="M10 120 C50 110 70 70 110 78 S170 40 200 52 S260 20 290 24"/><circle class="dot" cx="290" cy="24" r="6"/></svg>',1,8],
+  ['Loader','Three pills breathe in the brand scale.','<div class="as-loader" role="status" aria-label="Loading"><i></i><i></i><i></i></div>',0,4,'ink']]],
  ['cards','Cards','Cards that react to the pointer and to a click.',[
-  ['Card stack','Hover to fan the cards; click to send the top card to the back.','<div class="as-stack" role="button" tabindex="0" aria-label="Next card"><div style="background:linear-gradient(135deg,var(--brand-400),var(--brand-700))">Brand</div><div style="background:linear-gradient(135deg,var(--accent-300),var(--accent-700))">Accent</div><div style="background:linear-gradient(135deg,var(--gray-500),var(--gray-800))">Neutral</div></div>'],
-  ['Flip card','Turns over in 3D on hover, click or Enter.','<div class="as-flip" aria-label="Brand card, flip for details"><div><div class="front"><span>AS Design UI</span><span>Brand card</span></div><div class="back"><span>One colour, two themes</span><small style="color:var(--muted)">Light and dark from the same seed</small></div></div></div>']]],
- ['feedback','Feedback','Messages that arrive in place and get out of the way.',[
-  ['Notifications','New messages spring in on top; older ones sink back.','<div><div class="as-notify" id="notes"></div><button class="as-trace" id="addNote" style="margin-top:8px">Send a notification</button></div>']]],
+  ['Card stack','Hover to fan the cards; click to send the top one to the back.','<div class="as-stack" role="button" tabindex="0" aria-label="Next card"><div style="background:linear-gradient(135deg,var(--brand-400),var(--brand-700))">Brand</div><div style="background:linear-gradient(135deg,var(--accent-300),var(--accent-700))">Accent</div><div style="background:linear-gradient(135deg,var(--gray-500),var(--gray-800))">Neutral</div></div>',0,6,'ink'],
+  ['Flip card','Turns over in 3D on hover, click or Enter.','<div class="as-flip" aria-label="Brand card, flip for details"><div><div class="front"><span>AS Design UI</span><span>Brand card</span></div><div class="back"><span>One colour, two themes</span><small style="color:var(--muted)">Light and dark from the same seed</small></div></div></div>',0,6],
+  ['Notifications','New messages spring in on top; older ones sink back.','<div><div class="as-notify" id="notes"></div><button class="as-trace" id="addNote" style="margin-top:8px">Send a notification</button></div>',0,12]]],
  ['brand','Brand','Motion for the identity itself.',[
-  ['Logo build','The pixel mark assembles from its three parts.','<svg class="as-logo" viewBox="0 0 16 16" aria-label="AS logo"><path class="a" fill="var(--primary)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path class="b" fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path class="c" fill="var(--accent)" d="M7 7h2v2H7Z"/></svg>',1],
-  ['Haze','Slow brand-coloured light drifting behind content. Decorative; it stops for reduced motion.','<div class="as-haze" style="width:100%;height:150px;border-radius:18px;display:grid;place-items:center"><b>Haze background</b></div>']]]
+  ['Logo build','The pixel mark assembles from its three parts.','<svg class="as-logo" viewBox="0 0 16 16" aria-label="AS logo"><path class="a" fill="var(--primary)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path class="b" fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path class="c" fill="var(--accent)" d="M7 7h2v2H7Z"/></svg>',1,4,'ink'],
+  ['Haze','Slow brand-coloured light behind content. Decorative; it stops for reduced motion.','<div class="as-haze" style="width:100%;height:170px;border-radius:20px;display:grid;place-items:center"><b>Haze background</b></div>',0,8]]]
 ]
-const box=$('sections')
+const icon={replay:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>'}
 for(const [id,title,intro,items] of S){
- const sec=document.createElement('section');sec.id=id;sec.innerHTML='<h2></h2><p></p><div class="grid"></div>';sec.querySelector('h2').textContent=title;sec.querySelector('p').textContent=intro
- for(const [name,desc,html,replay] of items){
-  const t=document.createElement('article');t.className='tile'
-  t.innerHTML='<div class="stage">'+html+'</div><div class="meta"><h3></h3><p></p><div class="row"></div></div>'
+ const sec=document.createElement('section');sec.className='cat';sec.id=id
+ sec.innerHTML='<div class="cat-head"><h2></h2><p></p></div>';sec.querySelector('h2').textContent=title;sec.querySelector('p').textContent=intro
+ for(const [name,desc,html,replay,span,tone] of items){
+  const t=document.createElement('article');t.className='tile';t.style.setProperty('--span',span);if(tone)t.dataset.tone=tone
+  t.innerHTML='<div class="stage">'+html+'</div><div class="meta"><div><h3></h3><p></p></div><div class="row"></div></div>'
   t.querySelector('h3').textContent=name;t.querySelector('.meta p').textContent=desc
   const row=t.querySelector('.row')
-  if(replay){const b=document.createElement('button');b.textContent='Replay';b.onclick=()=>{const el=t.querySelector('.as-cascade,.as-scramble,.as-highlight,.as-ring,.as-bars,.as-line,.as-logo');ASMotion.replay(el)};row.append(b)}
-  const c=document.createElement('button');c.textContent='Copy HTML';c.onclick=async()=>{try{await navigator.clipboard.writeText(html);toast(name+' HTML copied')}catch{toast('Select the demo and copy it from the page source')}};row.append(c)
-  sec.querySelector('.grid').append(t)
+  if(replay){const b=document.createElement('button');b.innerHTML=icon.replay;b.setAttribute('aria-label','Replay '+name);b.title='Replay';b.onclick=()=>ASMotion.replay(t.querySelector('.as-cascade,.as-scramble,.as-highlight,.as-ring,.as-bars,.as-line,.as-logo'));row.append(b)}
+  const c=document.createElement('button');c.innerHTML=icon.copy;c.setAttribute('aria-label','Copy the HTML for '+name);c.title='Copy HTML';c.onclick=async()=>{try{await navigator.clipboard.writeText(html);toast(name+' HTML copied')}catch{toast('Copy the markup from the page source')}};row.append(c)
+  sec.append(t)
  }
- box.append(sec)
+ $('sections').append(sec)
 }
+
+// ---------- pixel field: the logo made of pixels, reacting to the pointer ----------
+window.field=(()=>{
+ const cv=$('field'),hero=$('hero'),ctx=cv.getContext('2d')
+ const A=new Path2D('M0 4h4v4h2v2.5h4V13h3v3H0Z'),B=new Path2D('M16 12h-4V8h-2V5.5H6V3H3V0h13Z'),C=new Path2D('M7 7h2v2H7Z')
+ let w,h,cell,dots=[],logo=[],colors={},pointer={x:-999,y:-999,t:0},ripples=[],t0=performance.now(),running=false,visible=true
+ const mix=(a,b,k)=>{const pa=a.match(/\w\w/g).map(x=>parseInt(x,16)),pb=b.match(/\w\w/g).map(x=>parseInt(x,16));return 'rgb('+pa.map((v,i)=>Math.round(v+(pb[i]-v)*k)).join(',')+')'}
+ function recolor(){colors={bg:p.dark.background,dot:p.gray[800],glow:p.brand[300],a:p.brand[400],b:p.gray[100],c:p.accent[400]};start()}
+ function layout(){
+  const r=hero.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);w=r.width;h=r.height
+  cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)
+  cell=w<700?12:16;dots=[];logo=[]
+  for(let y=cell/2;y<h;y+=cell)for(let x=cell/2;x<w;x+=cell)dots.push({x,y})
+  // logo: 16 units, each unit 2 cells; on the right on wide screens, top on narrow ones
+  const units=16,narrow=w<900,wrapRight=(w+Math.min(1180,w*.9))/2
+  const top=hero.querySelector('header').getBoundingClientRect().bottom-r.top,bottom=hero.querySelector('.copy').getBoundingClientRect().top-r.top
+  const size=narrow?Math.max(0,Math.min(w*.5,bottom-top-40)):Math.min(h*.58,w*.34),step=size/(units*2),ox=wrapRight-size,oy=narrow?top+(bottom-top-size)/2:(h-size)/2+10
+  const test=document.createElement('canvas').getContext('2d')
+  for(let gy=0;gy<units*2;gy++)for(let gx=0;gx<units*2;gx++){
+   const ux=(gx+.5)/2,uy=(gy+.5)/2,part=test.isPointInPath(C,ux,uy)?'c':test.isPointInPath(A,ux,uy)?'a':test.isPointInPath(B,ux,uy)?'b':null
+   if(!part)continue
+   const tx=ox+gx*step+step/2,ty=oy+gy*step+step/2,ang=Math.random()*Math.PI*2,dist=Math.max(w,h)*.6
+   logo.push({tx,ty,sx:tx+Math.cos(ang)*dist*.35,sy:ty+Math.sin(ang)*dist*.35,part,size:step*.82,delay:(gx+(units*2-gy))*14+Math.random()*120})
+  }
+  start()
+ }
+ const ease=x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)
+ function frame(now){
+  ctx.fillStyle=colors.bg;ctx.fillRect(0,0,w,h)
+  const since=now-pointer.t,active=since<1600,el=now-t0;let busy=active||ripples.length>0
+  ripples=ripples.filter(r=>now-r.t<1400)
+  for(const d of dots){
+   let k=active?Math.max(0,1-Math.hypot(d.x-pointer.x,d.y-pointer.y)/170)*(1-since/1600):0
+   for(const r of ripples){const rad=(now-r.t)*.55,dd=Math.abs(Math.hypot(d.x-r.x,d.y-r.y)-rad);if(dd<26)k=Math.max(k,(1-dd/26)*(1-(now-r.t)/1400))}
+   const s=2+k*(cell*.62)
+   ctx.fillStyle=k>.02?mix(colors.dot,colors.glow,Math.min(1,k*1.4)):colors.dot
+   ctx.fillRect(d.x-s/2,d.y-s/2,s,s)
+  }
+  let pending=false
+  for(const c of logo){
+   let q=reduceMotion?1:Math.min(1,Math.max(0,(el-c.delay)/900));if(q<1)pending=true
+   const e=reduceMotion?1:ease(q)
+   let x=c.sx+(c.tx-c.sx)*e,y=c.sy+(c.ty-c.sy)*e
+   if(active&&!reduceMotion){const dx=x-pointer.x,dy=y-pointer.y,dd=Math.hypot(dx,dy),k=Math.max(0,1-dd/120)*(1-since/1600);x+=dx/(dd||1)*k*14;y+=dy/(dd||1)*k*14}
+   const s=c.size*Math.min(1,q*1.6)
+   ctx.fillStyle=colors[c.part];ctx.globalAlpha=Math.min(1,q*2);ctx.fillRect(x-s/2,y-s/2,s,s);ctx.globalAlpha=1
+  }
+  busy=busy||pending
+  if(busy&&visible&&!reduceMotion)requestAnimationFrame(frame);else running=false
+ }
+ function start(){if(!w||running)return;running=true;requestAnimationFrame(frame)}
+ if(!reduceMotion){
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();pointer={x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()};start()})
+  hero.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;const r=hero.getBoundingClientRect();ripples.push({x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()});start()})
+ }
+ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start()}).observe(hero)
+ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,150)})
+ return {recolor,layout,start}
+})()
+
+// ---------- kinetic headline: letter weight follows the pointer ----------
+;(()=>{
+ const h1=$('title'),hero=$('hero')
+ for(const node of [...h1.childNodes]){
+  const text=node.textContent,wrap=document.createDocumentFragment()
+  text.split(/(\s+)/).forEach(part=>{if(!part)return;if(/^\s+$/.test(part)){wrap.append(document.createTextNode(' '));return}
+   const wd=document.createElement('span');wd.className='w';wd.setAttribute('aria-hidden','true');[...part].forEach(ch=>{const l=document.createElement('span');l.className='l';l.textContent=ch;wd.append(l)});wrap.append(wd)})
+  if(node.nodeType===1){node.textContent='';node.append(wrap)}else node.replaceWith(wrap)
+ }
+ const letters=all('.kinetic .l')
+ if(reduceMotion)return
+ letters.forEach((l,i)=>{l.style.setProperty('--wg',200);setTimeout(()=>l.style.setProperty('--wg',800),120+i*45);setTimeout(()=>l.style.setProperty('--wg',500),620+i*45)})
+ let raf
+ hero.addEventListener('pointermove',e=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>letters.forEach(l=>{const r=l.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY);l.style.setProperty('--wg',Math.round(300+600*Math.max(0,1-d/320)))}))})
+ hero.addEventListener('pointerleave',()=>letters.forEach(l=>l.style.setProperty('--wg',500)))
+})()
+
 const presets=[['AS Design UI','#332d52'],['Ocean Depths','#2d8b8b'],['Sunset Boulevard','#e76f51'],['Forest Canopy','#2d4a2b'],['Modern Minimalist','#36454f'],['Golden Hour','#c1666b'],['Arctic Frost','#4a6fa5'],['Desert Rose','#b87d6d'],['Tech Innovation','#0066ff'],['Botanical Garden','#4a7c59'],['Midnight Galaxy','#4a4e8f']]
 for(const [name,hex] of presets){const b=document.createElement('button');b.type='button';b.dataset.hex=hex;b.style.setProperty('--c',hex);b.title=name;b.setAttribute('aria-label',name+' preset');b.onclick=()=>vt(()=>{$('picker').value=hex;draw()});document.querySelector('.presets').append(b)}
 $('picker').oninput=draw
 $('mode').onclick=e=>{const go=()=>{dark=!dark;draw()};if(reduceMotion||!document.startViewTransition)return go();const r=e.currentTarget.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));document.startViewTransition(go).ready.then(()=>root.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},{duration:650,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)'}))}
-draw()
+draw();field.layout()
 </script>
 <script>
 // AS Design UI · Motion extras (behaviour for as-motion.css)
