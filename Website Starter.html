@@ -182,9 +182,31 @@ footer{border-top:1px solid var(--border)}
 @media(max-width:360px){header .cta:after{display:none}.controls button{padding-inline:4px}}
 @media(prefers-reduced-motion:reduce){article:hover i{transform:var(--pose)}}
 @media(max-width:400px){.logo svg{width:21px;height:21px}.logo{font-size:17px}header .cta{font-size:13px;padding-inline:9px}.hero small{letter-spacing:.08em}}
+/* AS Design UI motion. One orchestrated entrance, then motion only in answer to an action.
+   Tokens: --ease (ease-out), --ease-back (small overshoot), --dur-fast/--dur/--dur-slow. */
+:root{--ease-back:cubic-bezier(.34,1.36,.64,1);--dur-fast:.18s;--dur:.32s;--dur-slow:.9s}
+@keyframes rise{from{opacity:0;transform:translateY(.45em);filter:blur(6px)}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.hero>div>*{animation:rise .8s var(--ease) backwards;animation-delay:calc(var(--n,0)*90ms + 120ms)}
+.hero>div>:nth-child(2){--n:1}.hero>div>:nth-child(3){--n:2}.hero>div>:nth-child(4){--n:3}
+h1 span{display:inline-block;animation:rise .8s var(--ease) .32s backwards}
+.art i{transition:transform .7s var(--ease),opacity .5s var(--ease)}
+.hero .art i{transform:translate3d(calc(var(--mx,0)*var(--d,0px)),calc(var(--my,0)*var(--d,0px)),0) var(--pose);transition-delay:calc(var(--j,0)*45ms)}
+.hero .art.moving i{transition:transform .9s var(--ease)}
+html.intro .hero .art i{transform:rotate(0deg) scale(.5);opacity:0}
+#slider{transition:transform .42s var(--ease-back),width .42s var(--ease)}
+details{interpolate-size:allow-keywords}
+details::details-content{height:0;overflow:clip;transition:height var(--dur) var(--ease),content-visibility var(--dur) allow-discrete}
+details[open]::details-content{height:auto}
+dialog[open]{animation:pop .36s var(--ease)}
+.presets{display:flex;gap:6px;align-items:center}.presets button{width:26px;min-width:26px;height:26px;min-height:26px;padding:0;border-radius:50%;background:var(--c);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--border);transition:transform var(--dur-fast) var(--ease-back)}
+.presets button:hover{transform:scale(1.15);background:var(--c)}.presets button[aria-pressed=true]{box-shadow:0 0 0 2px var(--focus-ring)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media(max-width:520px){.presets{grid-column:1/-1;justify-content:center;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html.intro .hero .art i{transform:var(--pose);opacity:1}.hero .art i{transform:var(--pose)}}
 </style>
-<body id=top>
-<a class=skip href="#main">Skip to content</a><aside class=controls aria-label="Theme preview"><label>Brand <input type=color id=picker name=brand autocomplete=off value="#332d52"></label><output id=hex for=picker translate=no></output><button id=theme>Dark mode</button><button id=export>Export CSS</button></aside>
+<body id=top><script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("intro")</script>
+<a class=skip href="#main">Skip to content</a><aside class=controls aria-label="Theme preview"><label>Brand <input type=color id=picker name=brand autocomplete=off value="#332d52"></label><output id=hex for=picker translate=no></output><div class=presets role=group aria-label="Brand presets"></div><button id=theme>Dark mode</button><button id=export>Export CSS</button></aside>
 <header class=flex><a class=logo translate=no href="https://aboodiqtr.github.io/" aria-label="AS Design UI — Abdulrahman’s portfolio"><svg width="30" height="30" style="flex:none;vertical-align:middle" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="var(--primary,#1016da)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path fill="var(--focus-ring,#005aff)" d="M7 7h2v2H7Z"/></svg>AS Design UI</a><nav><a href="#work">Work</a><a href="#services">Process</a><a href="https://aboodiqtr.github.io/">Portfolio ↗</a></nav><a href="#contact" class=cta>Start a project</a></header>
 <main id=main tabindex=-1>
 <section class=hero><div><small>DESIGN SYSTEM BY ABDULRAHMAN</small><h1>From first idea<br><span>to finished site.</span></h1><p>Choose one brand color to preview a complete website in light and dark modes. Export the CSS for your next project.</p><a class=cta href="#work">Explore our work</a></div><div class=art aria-hidden=true></div></section>
@@ -282,4 +304,32 @@ all('article').forEach((a,i)=>{a.style.setProperty('--order',i);a.onpointermove=
 $('openBrief').onclick=()=>{$('result').textContent='';$('brief').showModal()}
 $('close').onclick=()=>$('brief').close()
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(document.querySelector('dialog p').textContent);$('result').textContent='Questions copied.'}catch{$('result').textContent='Select the questions above and press Ctrl + C.'}}
+// ---- AS Design UI motion ----
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+const vt=fn=>reduce||!document.startViewTransition?fn():document.startViewTransition(fn)
+// 1. one entrance: the hero shapes gather, then fan out into their pose
+all('.hero .art i').forEach((n,j)=>{n.style.setProperty('--j',j);n.style.setProperty('--d',((j-6)*2.2)+'px')})
+requestAnimationFrame(()=>requestAnimationFrame(()=>{document.documentElement.classList.remove('intro');setTimeout(()=>all('.hero .art i').forEach(n=>n.style.transitionDelay='0s'),1400)}))
+// 2. the hero shapes follow the pointer by depth
+const heroArt=document.querySelector('.hero .art')
+if(heroArt&&!reduce&&matchMedia('(pointer: fine)').matches){
+ heroArt.parentElement.addEventListener('pointermove',e=>{const r=heroArt.getBoundingClientRect();heroArt.classList.add('moving');heroArt.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*2);heroArt.style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*2)})
+ heroArt.parentElement.addEventListener('pointerleave',()=>{heroArt.style.setProperty('--mx',0);heroArt.style.setProperty('--my',0)})
+}
+// 3. switching the mode wipes the new theme in from the button
+$('theme').onclick=e=>{
+ const go=()=>{dark=!dark;draw()}
+ if(reduce||!document.startViewTransition)return go()
+ const r=e.currentTarget.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))
+ document.startViewTransition(go).ready.then(()=>document.documentElement.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},{duration:650,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)'}))
+}
+// 4. filtering moves the cards to their new places instead of jumping
+all('article').forEach((a,i)=>a.style.viewTransitionName='card-'+i)
+all('.tabs button').forEach(b=>{const run=b.onclick;b.onclick=()=>vt(run)})
+// 5. brand presets (palette seeds after the theme-factory themes) cross-fade the whole theme
+const presets=[['AS Design UI','#332d52'],['Ocean Depths','#2d8b8b'],['Sunset Boulevard','#e76f51'],['Forest Canopy','#2d4a2b'],['Modern Minimalist','#36454f'],['Golden Hour','#c1666b'],['Arctic Frost','#4a6fa5'],['Desert Rose','#b87d6d'],['Tech Innovation','#0066ff'],['Botanical Garden','#4a7c59'],['Midnight Galaxy','#4a4e8f']]
+const presetBox=document.querySelector('.presets')
+function markPreset(){all('.presets button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hex===$('picker').value.toLowerCase())))}
+for(const [name,hex] of presets){const b=document.createElement('button');b.type='button';b.dataset.hex=hex;b.style.setProperty('--c',hex);b.title=name;b.setAttribute('aria-label',name+' preset');b.onclick=()=>vt(()=>{$('picker').value=hex;draw();markPreset()});presetBox.append(b)}
+$('picker').addEventListener('input',markPreset);markPreset()
 </script></body></html>

@@ -604,16 +604,24 @@ async function prototypeSites(pair,refs,group,dark,light){
  const font=style=>({family:'Geist',style})
  await Promise.all(['Regular','Medium','SemiBold'].map(s=>figma.loadFontAsync(font(s))))
  let count=0
- async function wire(source,target,type='ON_CLICK',kind='CHANGE_TO',duration=.28){
-   const trigger=type==='AFTER_DELAY'?{type,delay:2.4}:{type}
-   const transition={type:kind==='SCROLL_TO'?'SCROLL_ANIMATE':kind==='NAVIGATE'?'DISSOLVE':'SMART_ANIMATE',duration,easing:{type:'EASE_OUT'}}
-   if(typeof source.createInteractionAsync==='function'){
-    await source.createInteractionAsync({trigger,actions:[{type:kind,destinationId:target.id,transition}]})
-   }else{
-    const action={type:'NODE',destinationId:target.id,navigation:kind,transition,preserveScrollPosition:kind==='NAVIGATE'}
-    const list=source.reactions.slice();list.push({trigger:type==='AFTER_DELAY'?{type:'AFTER_TIMEOUT',timeout:2.4}:trigger,actions:[action]})
-    await source.setReactionsAsync(list)
+ // AS Design UI motion: the same curve as the web (--ease: cubic-bezier(.22,1,.36,1)).
+ const EASE={type:'CUSTOM_CUBIC_BEZIER',easingFunctionCubicBezier:{x1:.22,y1:1,x2:.36,y2:1}}
+ async function wire(source,target,type='ON_CLICK',kind='CHANGE_TO',duration=.28,opts={}){
+   const delay=opts.delay||2.4
+   const trigger=type==='AFTER_DELAY'?{type,delay}:{type}
+   const transitionType=opts.transition||(kind==='SCROLL_TO'?'SCROLL_ANIMATE':kind==='NAVIGATE'?'DISSOLVE':'SMART_ANIMATE')
+   async function add(easing){
+    const transition={type:transitionType,duration,easing}
+    if(typeof source.createInteractionAsync==='function'){
+     await source.createInteractionAsync({trigger,actions:[{type:kind,destinationId:target.id,transition}]})
+    }else{
+     const action={type:'NODE',destinationId:target.id,navigation:kind,transition,preserveScrollPosition:kind==='NAVIGATE'}
+     const list=source.reactions.slice();list.push({trigger:type==='AFTER_DELAY'?{type:'AFTER_TIMEOUT',timeout:delay}:trigger,actions:[action]})
+     await source.setReactionsAsync(list)
+    }
    }
+   // Older Figma builds may refuse a custom curve: fall back to the built-in ease-out.
+   try{await add(EASE)}catch(e){await add({type:'EASE_OUT'})}
    count++
  }
  const baseY=Math.max(...page.children.map(n=>n.y+n.height))+320
@@ -648,7 +656,7 @@ async function prototypeSites(pair,refs,group,dark,light){
    if(card){
     b.strokes=[color('focus-ring')];b.strokeWeight=2
     const art=find(b,'Artwork')
-    art.children.forEach((r,i)=>{r.rotation+=5;r.y-=8+i*.6})
+    art.children.forEach((r,i)=>{r.rotation+=3+i*.45;r.y-=5+i*1.1})
    }else{
     b.fills=[color('primary-hover')]
     b.children[0].fills=[color('on-primary-hover')]
@@ -663,8 +671,19 @@ async function prototypeSites(pair,refs,group,dark,light){
   const stage=root.clone();created.push(stage);stage.x=root.x;stage.y=baseY-16;mark(stage,'staging')
   try{
    const nav=find(stage,'Navigation'),hero=find(stage,'Hero'),portfolio=find(stage,'Portfolio'),services=find(stage,'Services'),contact=find(stage,'Contact'),footer=find(stage,'Footer')
-   await wire(find(stage,'Switch theme'),pair.find(n=>n.width===root.width&&n.id!==root.id),'ON_CLICK','NAVIGATE',.2)
+   await wire(find(stage,'Switch theme'),pair.find(n=>n.width===root.width&&n.id!==root.id),'ON_CLICK','NAVIGATE',.45,{transition:'SMART_ANIMATE'})
    await find(stage,'Open website').setReactionsAsync([{trigger:{type:'ON_CLICK'},actions:[{type:'URL',url:'https://aboodiqtr.github.io/Chroma-Theme-Preview/'}]}]);count++
+   const introStart=created.length
+   try{
+    const heroArt=find(hero,'Artwork'),gathered=variant(heroArt,'Gathered'),fanned=variant(heroArt,'Fanned')
+    gathered.children.forEach((n,j)=>{const k=j-6;n.rotation=0;n.x=(gathered.width-n.width)/2+k*2;n.y=(gathered.height-n.height)/2+k*1.5;n.opacity=j<6?.35+j*.1:1})
+    combine([gathered,fanned],'Hero intro')
+    await wire(gathered,fanned,'AFTER_DELAY','CHANGE_TO',1.1,{delay:.15})
+    swap(heroArt,gathered)
+   }catch(e){
+    // The intro is optional: remove what it made and keep building the prototype.
+    for(const n of created.splice(introStart).reverse())try{if(!n.removed)n.remove()}catch(ignore){}
+   }
    const topCTA=await hover(find(nav,'Primary button'))
    const workCTA=await hover(find(hero,'Primary button'))
    await wire(topCTA,contact,'ON_CLICK','SCROLL_TO',.45)

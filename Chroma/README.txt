@@ -25,3 +25,9 @@ The separate Website Starter.html is a self-contained front-end template. Edit t
 
 FORMA
 Website Starter generates editable gradient artwork, pill controls, a brand hex readout and interactive project brief in four Website Starter / Forma frames. The prototype's Live site button opens the public Chroma demo. The browser keeps its own color. Use Copy CSS in Chroma to copy variables for both modes. The project brief expands in place in Figma. Use the browser version to copy its questions.
+
+MOTION
+Prototypes use one motion curve, the same as the website: cubic-bezier(.22, 1, .36, 1) (ease-out). Older Figma builds that refuse a custom curve fall back to Ease out.
+- Hero intro: the artwork starts gathered in a stack and fans out into its pose 0.15 s after the prototype opens (Smart Animate, 1.1 s). The variants are in the "Hero intro" component set.
+- Theme switch: the mode button Smart Animates between the Light and Dark frames (0.45 s), so colours morph instead of cutting.
+- Card hover: the artwork fans out shape by shape.
