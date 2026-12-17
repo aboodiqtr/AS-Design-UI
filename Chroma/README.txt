@@ -1,0 +1,24 @@
+CHROMA / ONE COLOR
+In Figma Desktop open an editable Design file. Under Plugins > Development choose Import plugin from manifest and select manifest.json in this folder. Run Chroma — One Color.
+
+Choose a color or enter six hex digits. Generate / update theme writes to the current file. Live sync also writes the current preview when enabled and subsequent valid changes after 400 ms. The last applied seed is saved per document. Change the seed through the plugin. Editing Source/Brand directly does not recalculate other variables.
+
+Bind layers to Chroma • Theme > Semantic variables and apply Chroma paint styles. Set the collection mode on the parent frame to Light or Dark. Unbound fills are untouched. Glass provides tint only, add background blur separately. The original source is preserved while the derived scales normalize lightness. For achromatic seeds, accent uses a fallback hue.
+
+Keep the Light and Dark names. If only one mode is allowed, bind Light/Semantic or Dark/Semantic and use Chroma or Chroma/Dark paint styles. Both groups update together. Use Undo after a failed write if needed. Re-running updates plugin-owned tokens and styles, including manual changes to those values.
+
+No build tools or network requests required. This is a local development plugin, not a published Community listing.
+Generate Showcase enables Live sync and creates an editable board on the current page. Press it again to focus the same board. Re-enable Live sync after reopening Chroma.
+Studio edition. New files start with #332D52. Generate Showcase builds an editable Geist and Auto Layout board with local spacing and radius tokens. Existing showcase frames are preserved. For a second board use a blank page. Desktop preview settings and Figma file settings are saved independently.
+
+APPLY THEME
+Select one or more frames, groups or layers in an editable Figma Design file. Open Chroma and choose the brand color. Leave Live sync off until the first review if the file already uses Chroma. Choose Auto mode, Light or Dark. Auto estimates the theme per selected root from its name or a neutral container fill. Select separate Light and Dark frames directly when working with both.
+
+Click Apply Theme to review counts by suggested role. Connect Selection writes the file palette, binds eligible solid fills, strokes and opaque gradient stops, and enables Live sync. Changing the brand then affects all existing Chroma bindings in this file. Use Ctrl+Z immediately to undo. Live sync writes can create additional undo steps.
+
+Mapping uses layer names, color and parent context. Check readability, icons and decorative artwork afterwards. Existing styles and variable links are preserved by default. Replace linked colors opts into detaching applicable paint styles and replacing bindings. Master component changes can affect instances. Images, hidden and locked subtrees, masks, mixed paints, transparent gradient stops, effects and generated showcase boards are skipped. Restricted instance overrides may fail. The summary reports paint sets (fills or strokes), not individual pixels.
+
+WEBSITE STARTER
+Website Starter creates linked Prototype / Light and Prototype / Dark frames on the current page. It reuses matching Website sections when available and leaves the source frames in place. Select either prototype and press Shift+Space to preview scroll links, hover effects, work filters, expandable services and simulated brief confirmation. The component sets below the prototypes control the interactive states. Change the brand with Live sync enabled. Running Website Starter again selects the existing pair.
+
+The separate Website Starter.html is a self-contained front-end template. Edit the navigation, hero, portfolio cards, service rows, contact block and footer to fit the project. Category tabs, card highlights, button transitions, dialog and toast feedback run in the browser. Reduced motion follows the OS preference. No email service, CMS, checkout, or server is included. The browser and Figma keep independent colors. Export CSS generates both themes from the browser picker.
