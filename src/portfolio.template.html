@@ -177,6 +177,16 @@ footer{padding:32px 0;color:var(--muted);font-size:15px}footer nav{gap:24px}
  summary{grid-template-columns:1fr auto;gap:6px 16px}summary time{grid-column:1/-1}details .body{margin-inline-start:0}
 }
 @media(max-width:720px){nav.primary{display:none}section{margin:64px 0}.head{align-items:start}#contact form{grid-template-columns:1fr}.window pre{font-size:12px}.browser{width:94%}.phone{width:44%}}
+/* from the Chroma library's Website Starter: pressed state, 44px touch targets, small-screen layout */
+.cta:active{background:var(--primary-pressed);color:var(--on-primary-pressed)}.cta:active:before{background:var(--primary-pressed)}
+.socials a{width:44px;height:44px}
+@media(max-width:520px){
+ .tabs{width:100%;flex-wrap:nowrap}.tabs button{flex:1;padding:10px 2px;white-space:nowrap;min-height:44px}
+ .logo,.links a{min-height:44px}.links a{display:inline-flex;align-items:center}
+ .hero .actions{flex-wrap:wrap}.hero .actions .btn,#contact .btn.wa{width:100%}
+ footer nav{gap:12px}footer nav a{display:flex;align-items:center;min-height:44px}
+}
+@media(max-width:365px){header.flex{gap:8px}header .cta{font-size:14px;padding:11px 10px}h1{font-size:12vw}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 <body id="top">
