@@ -1,7 +1,8 @@
 """Builds Portfolio.html from src/portfolio.template.html.
 
 Inlines Theme.css (your Chroma tokens), the Geist font from Website Starter.html,
-the project images in assets/projects/ and the CV in assets/, so the result is one
+the Arabic font in assets/fonts/, the project images in assets/projects/
+and the CV in assets/, so the result is one
 self-contained file you can open or host anywhere. Run: python3 src/build.py
 """
 import base64, mimetypes, pathlib, re
@@ -21,7 +22,14 @@ def image(m):
     return data_uri(here / 'assets/projects' / (m.group(1) + '.webp'), 'image/webp')
 
 files = {'cv': here / 'assets/Abdulrahman_Sharaf_CV.docx'}
-out = tpl.replace('/*@@FONT@@*/', license + '\n' + face).replace('/*@@THEME@@*/', theme)
+# IBM Plex Sans Arabic (SIL OFL 1.1, see assets/fonts/OFL-IBM-Plex-Sans-Arabic.txt).
+# Geist has no Arabic letters, so the browser uses Plex for them.
+arabic = '/* IBM Plex Sans Arabic, Copyright 2019 IBM Corp. Licensed under the SIL Open Font License 1.1 */\n' + ''.join(
+    '@font-face{font-family:"Plex Arabic";src:url(%s) format("woff2");font-weight:%d;font-display:swap}\n'
+    % (data_uri(here / f'assets/fonts/plex-arabic-{w}.woff2', 'font/woff2'), w) for w in (400, 500, 600))
+out = (tpl.replace('/*@@FONT@@*/', license + '\n' + face)
+          .replace('/*@@THEME@@*/', theme)
+          .replace('/*@@ARABIC_FONT@@*/', arabic))
 out = re.sub(r'@@IMG:([\w-]+)@@', image, out)
 out = re.sub(r'@@FILE:(\w+)@@', lambda m: data_uri(files[m.group(1)]), out)
 missing = re.findall(r'@@[\w:-]+@@', out)
