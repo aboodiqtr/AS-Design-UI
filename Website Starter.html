@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Preview the Chroma website starter in light and dark modes, choose a brand color and export your CSS."><meta name="theme-color" id="chromeColor"><title>Forma Studio · Chroma website starter</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Preview the AS Design UI website starter in light and dark modes, choose a brand color and export your CSS."><meta name="theme-color" id="chromeColor"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20fill%3D%22%231016da%22%20d%3D%22M0%204h4v4h2v2.5h4V13h3v3H0Z%22%2F%3E%3Cpath%20fill%3D%22%23090f30%22%20d%3D%22M16%2012h-4V8h-2V5.5H6V3H3V0h13Z%22%2F%3E%3Cpath%20fill%3D%22%23005aff%22%20d%3D%22M7%207h2v2H7Z%22%2F%3E%3C%2Fsvg%3E"><title>AS Design UI · Website Starter</title>
 <style>
 /* Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font) Geist-Italic[wght].ttf: Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
 
@@ -147,7 +147,7 @@ dialog button{width:100%;margin-top:8px}
 #theme:before,#export:before,.cta[href]:after{display:inline-block;margin-right:8px;font-size:1.1em}
 #theme:before{content:"◐"}#export:before{content:"↓"}
 .logo{display:inline-flex;gap:12px;align-items:center;letter-spacing:-.045em}
-.logo:before{content:"";width:1.18em;height:1.18em;background:repeating-linear-gradient(115deg,var(--primary) 0 19%,transparent 19% 26%);border-radius:50%}
+
 header{border-bottom:1px solid var(--border);padding-block:22px}
 nav a{padding-block:8px}
 nav a:hover,footer a:hover{color:var(--focus-ring)}
@@ -181,12 +181,13 @@ footer{border-top:1px solid var(--border)}
 @media(max-width:520px){.controls label{justify-content:space-between}.controls output{text-align:center}.tabs button{width:auto;min-width:0;flex:1}.hero p{font-size:16px}.logo{font-size:18px;gap:6px}header .cta{font-size:14px;padding-inline:12px}.cta[href]:after{margin-left:6px}#contact{padding:22px}#contact .cta{width:100%}}
 @media(max-width:360px){header .cta:after{display:none}.controls button{padding-inline:4px}}
 @media(prefers-reduced-motion:reduce){article:hover i{transform:var(--pose)}}
+@media(max-width:400px){.logo svg{width:21px;height:21px}.logo{font-size:17px}header .cta{font-size:13px;padding-inline:9px}.hero small{letter-spacing:.08em}}
 </style>
 <body id=top>
 <a class=skip href="#main">Skip to content</a><aside class=controls aria-label="Theme preview"><label>Brand <input type=color id=picker name=brand autocomplete=off value="#332d52"></label><output id=hex for=picker translate=no></output><button id=theme>Dark mode</button><button id=export>Export CSS</button></aside>
-<header class=flex><a class=logo translate=no href="#top">Forma Studio</a><nav><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav><a href="#contact" class=cta>Start a project</a></header>
+<header class=flex><a class=logo translate=no href="https://aboodiqtr.github.io/" aria-label="AS Design UI — Abdulrahman’s portfolio"><svg width="30" height="30" style="flex:none;vertical-align:middle" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="var(--primary,#1016da)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path fill="var(--focus-ring,#005aff)" d="M7 7h2v2H7Z"/></svg>AS Design UI</a><nav><a href="#work">Work</a><a href="#services">Process</a><a href="https://aboodiqtr.github.io/">Portfolio ↗</a></nav><a href="#contact" class=cta>Start a project</a></header>
 <main id=main tabindex=-1>
-<section class=hero><div><small>INDEPENDENT DESIGN STUDIO</small><h1>From first idea<br><span>to finished site.</span></h1><p>Forma Studio designs brand identities and builds websites for product launches and rebrands.</p><a class=cta href="#work">Explore our work</a></div><div class=art aria-hidden=true></div></section>
+<section class=hero><div><small>DESIGN SYSTEM BY ABDULRAHMAN</small><h1>From first idea<br><span>to finished site.</span></h1><p>Choose one brand color to preview a complete website in light and dark modes. Export the CSS for your next project.</p><a class=cta href="#work">Explore our work</a></div><div class=art aria-hidden=true></div></section>
 <section id=work><div class=flex><h2>Selected work</h2><div class=tabs role=group aria-label="Filter work"><span id=slider></span><button aria-pressed=true>All work</button><button aria-pressed=false>Branding</button><button aria-pressed=false>Websites</button></div></div>
 <div class=grid>
 <article data-kind=Websites><div class=art aria-hidden=true></div><h3>Field Notes</h3><p>Editorial website</p></article>
@@ -199,7 +200,7 @@ footer{border-top:1px solid var(--border)}
 <details><summary><small>03</small>Build and launch</summary><p>Check keyboard access and mobile layouts, then document how to edit each section.</p></details></section>
 <section id=contact class=flex><div><h2>Plan your project</h2><p>Use three questions to define your audience, goals and launch plans.</p></div><button class=cta id=openBrief>Preview the brief</button></section>
 </main>
-<footer class=flex><span class=logo translate=no>Forma Studio</span><nav><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav><a href="#top">Back to top</a></footer>
+<footer class=flex><a href="https://aboodiqtr.github.io/" target="_blank" rel="noopener" style="color:inherit;text-underline-offset:4px;text-decoration:underline">Abdulrahman’s portfolio ↗</a><nav><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Project brief</a></nav><a href="#top">Back to top</a></footer>
 <dialog id=brief aria-labelledby=briefTitle><h2 id=briefTitle>Project brief</h2><p>Who should visit the site? What should they be able to do? Which pages, content and integrations do you need on launch day?</p><button class=cta id=copy>Copy questions</button> <button id=close>Close</button><p role=status aria-live=polite id=result></p></dialog><div role=status aria-live=polite id=toast hidden></div>
 <script>
 const steps=[50,100,200,300,400,500,600,700,800,900,950]
@@ -265,7 +266,7 @@ $('picker').oninput=draw;$('theme').onclick=()=>{dark=!dark;draw()};draw()
 function toast(s){clearTimeout(timer);$('toast').textContent=s;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,2400)}
 $('export').onclick=()=>{
  const vars=o=>Object.entries(o).map(([k,v])=>'  --'+k+': '+v+';').join('\n')
- const a=document.createElement('a');a.download='Chroma.css';a.href=URL.createObjectURL(new Blob([':root {\n'+vars({...p.base,...p.light})+'\n}\n[data-theme="dark"] {\n'+vars(p.dark)+'\n}'],{type:'text/css'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('CSS prepared for both themes')
+ const a=document.createElement('a');a.download='AS-Design-UI.css';a.href=URL.createObjectURL(new Blob([':root {\n'+vars({...p.base,...p.light})+'\n}\n[data-theme="dark"] {\n'+vars(p.dark)+'\n}'],{type:'text/css'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('CSS prepared for both themes')
 }
 all('.art').forEach((a,i)=>{
  for(let j=0;j<13;j++){

@@ -1,6 +1,6 @@
 """Builds Portfolio.html from src/portfolio.template.html.
 
-Inlines Theme.css (your Chroma tokens), the Geist font from Website Starter.html,
+Inlines Theme.css (your AS Design UI tokens), the Geist font from Website Starter.html,
 the Arabic font in assets/fonts/, and the project images in assets/projects/, so the result is one
 self-contained file you can open or host anywhere. Run: python3 src/build.py
 """
