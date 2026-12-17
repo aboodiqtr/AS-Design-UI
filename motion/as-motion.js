@@ -88,5 +88,38 @@ all('.as-fab').forEach(f=>{const b=f.querySelector('button'),items=all('a',f);co
 // Compare slider
 all('.as-compare input').forEach(r=>{const set=()=>r.parentElement.style.setProperty('--split',r.value+'%');r.addEventListener('input',set);set()})
 
-window.ASMotion={play,replay,push,scramble}
+
+// Code tree: folders open and close, a bar slides to the selected file, its code fades in
+function hl(code){
+ const esc=code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+ return esc.replace(/(\/\/[^\n]*)|('[^'\n]*'|"[^"\n]*"|`[^`]*`)|\b(import|from|export|default|function|const|let|return|type|interface|async|await|new|if|else)\b|\b(\d+)\b/g,(m,c,str,k,n)=>c?'<span class="c">'+c+'</span>':str?'<span class="s">'+str+'</span>':k?'<span class="k">'+k+'</span>':'<span class="n">'+n+'</span>')
+}
+all('.as-code').forEach(box=>{
+ const tree=box.querySelector('.as-tree'),bar=document.createElement('i'),tab=box.querySelector('.tab span')
+ bar.className='bar';tree.prepend(bar)
+ all('pre',box).forEach(pre=>{pre.innerHTML=hl(pre.textContent)})
+ const place=()=>{const sel=tree.querySelector('[aria-selected=true]>button');if(!sel)return;const t=tree.getBoundingClientRect(),r=sel.getBoundingClientRect();bar.style.setProperty('--y',(r.top-t.top)+'px');bar.style.setProperty('--h',r.height+'px')}
+ const show=li=>{all('[aria-selected]',tree).forEach(x=>x.setAttribute('aria-selected','false'));li.setAttribute('aria-selected','true')
+  const id=li.dataset.file;all('pre',box).forEach(pre=>{const on=pre.dataset.file===id;pre.hidden=!on;if(on&&!reduce){pre.classList.remove('in');void pre.offsetWidth;pre.classList.add('in')}})
+  if(tab)tab.textContent=li.querySelector('button').textContent.trim();place()}
+ all('li',tree).forEach(li=>{li.setAttribute('role','treeitem');const b=li.querySelector(':scope>button')
+  b.addEventListener('click',()=>{if(li.hasAttribute('aria-expanded')){li.setAttribute('aria-expanded',String(li.getAttribute('aria-expanded')!=='true'));const t0=performance.now();const follow=()=>{place();if(performance.now()-t0<450)requestAnimationFrame(follow)};follow()}else show(li)})})
+ tree.setAttribute('role','tree')
+ const first=tree.querySelector('[aria-selected=true]')||tree.querySelector('li[data-file]');if(first)show(first)
+ addEventListener('resize',place)
+})
+
+// Pricing plans: prices roll digit by digit when the billing period changes
+function roll(el,value){
+ const text=String(value);el.setAttribute('aria-label',(el.dataset.prefix||'')+text)
+ if(el.children.length!==text.length){el.innerHTML='';[...text].forEach((_,i)=>{const d=document.createElement('span');d.className='dg';d.setAttribute('aria-hidden','true');d.innerHTML='<span style="--i:'+i+'">'+'0123456789'.split('').map(n=>'<i>'+n+'</i>').join('')+'</span>';el.append(d)})}
+ ;[...el.children].forEach((d,i)=>d.firstChild.style.transform='translateY('+(-Number(text[i])*10)+'%)')
+}
+all('.as-plans').forEach(box=>{
+ const sw=box.querySelector('.as-switch'),labels=all('.billing [data-period]',box)
+ const set=yearly=>{labels.forEach(l=>l.classList.toggle('on',(l.dataset.period==='yearly')===yearly));all('.as-roll',box).forEach(r=>roll(r,yearly?r.dataset.yearly:r.dataset.monthly))}
+ set(sw.getAttribute('aria-checked')==='true')
+ sw.addEventListener('click',()=>requestAnimationFrame(()=>set(sw.getAttribute('aria-checked')==='true')))
+})
+window.ASMotion={play,replay,push,scramble,roll,highlight:hl}
 })()
