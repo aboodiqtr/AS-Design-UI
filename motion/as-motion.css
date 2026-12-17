@@ -1,0 +1,130 @@
+/* AS Design UI · Motion extras
+   Original motion presets for AS Design UI. Every colour comes from the theme tokens,
+   so each preset follows the brand colour and light/dark mode.
+   Add the class to an element, include as-motion.js, and the preset plays when it
+   scrolls into view (or on the action it answers). Reduced motion shows the end state. */
+:root{--ease:cubic-bezier(.22,1,.36,1);--ease-back:cubic-bezier(.34,1.36,.64,1);--ease-spring:cubic-bezier(.5,1.6,.4,.9)}
+@property --as-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
+
+/* 1. Glow button: a soft light follows the pointer across the button */
+.as-glow{position:relative;isolation:isolate;overflow:hidden;background:var(--primary);color:var(--on-primary);border:0;border-radius:100px;padding:14px 26px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 10px 30px -12px var(--primary);transition:box-shadow .4s var(--ease),transform .3s var(--ease)}
+.as-glow:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120px circle at var(--gx,50%) var(--gy,50%),color-mix(in srgb,var(--brand-200) 70%,transparent),transparent 70%);opacity:0;transition:opacity .3s}
+.as-glow:hover{box-shadow:0 14px 40px -10px var(--primary)}.as-glow:hover:before{opacity:1}.as-glow:active{transform:scale(.97)}
+
+/* 2. Trace button: a light runs around the border on hover */
+.as-trace{position:relative;border:0;border-radius:100px;padding:14px 26px;font:inherit;font-weight:600;color:var(--text);cursor:pointer;background:linear-gradient(var(--surface),var(--surface)) padding-box,conic-gradient(from var(--as-angle),var(--border) 0 70%,var(--focus-ring) 82%,var(--accent) 90%,var(--border) 100%) border-box;border:2px solid transparent}
+.as-trace:hover,.as-trace:focus-visible{animation:as-trace 1.6s linear infinite}
+@keyframes as-trace{to{--as-angle:360deg}}
+
+/* 3. Confirm button: idle → working → done, then back */
+.as-confirm{position:relative;display:inline-grid;place-items:center;min-width:180px;height:50px;border:0;border-radius:100px;background:var(--primary);color:var(--on-primary);font:inherit;font-weight:600;cursor:pointer;transition:min-width .45s var(--ease),background .3s}
+.as-confirm>*{grid-area:1/1;transition:opacity .25s,transform .35s var(--ease-back)}
+.as-confirm .spin,.as-confirm .done{opacity:0;transform:scale(.6)}
+.as-confirm .spin{width:20px;height:20px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--on-primary) 30%,transparent);border-top-color:var(--on-primary);animation:as-spin .7s linear infinite}
+.as-confirm .done{width:24px;height:24px}.as-confirm .done path{stroke:var(--on-primary);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .45s var(--ease) .1s}
+.as-confirm[data-state=busy],.as-confirm[data-state=done]{min-width:50px}
+.as-confirm[data-state=busy] .label,.as-confirm[data-state=done] .label{opacity:0;transform:scale(.8)}
+.as-confirm[data-state=busy] .spin{opacity:1;transform:none}
+.as-confirm[data-state=done]{background:var(--success);color:var(--on-success)}.as-confirm[data-state=done] .done{opacity:1;transform:none}.as-confirm[data-state=done] .done path{stroke:var(--on-success);stroke-dashoffset:0}
+@keyframes as-spin{to{rotate:360deg}}
+
+/* 4. Switch: the knob stretches as it travels, the track fills with the brand */
+.as-switch{position:relative;width:64px;height:36px;border-radius:100px;border:0;padding:0;background:var(--border);cursor:pointer;transition:background .35s var(--ease)}
+.as-switch:after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:100px;background:var(--surface);box-shadow:0 2px 6px color-mix(in srgb,var(--gray-950) 25%,transparent);transition:transform .45s var(--ease-back),width .2s var(--ease)}
+.as-switch:active:after{width:36px}
+.as-switch[aria-checked=true]{background:var(--primary)}.as-switch[aria-checked=true]:after{transform:translateX(28px)}
+.as-switch[aria-checked=true]:active:after{transform:translateX(20px)}
+html[dir=rtl] .as-switch:after{left:auto;right:4px}html[dir=rtl] .as-switch[aria-checked=true]:after{transform:translateX(-28px)}
+
+/* 5. Scramble: letters decode into the text (as-motion.js) */
+.as-scramble{font-variant-numeric:tabular-nums}.as-scramble .glyph{color:var(--focus-ring);opacity:.7}
+
+/* 6. Cascade: each letter rises out of a soft blur (as-motion.js splits the text) */
+.as-cascade .ch{display:inline-block;white-space:pre}
+.as-cascade.play .ch{animation:as-rise .7s var(--ease) backwards;animation-delay:calc(var(--i)*28ms)}
+@keyframes as-rise{from{opacity:0;transform:translateY(.5em) rotate(6deg);filter:blur(6px)}}
+
+/* 7. Highlight: a marker sweeps behind the words */
+.as-highlight{background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 38%,transparent),color-mix(in srgb,var(--primary) 30%,transparent)) no-repeat 0 88%/0% 42%;transition:background-size .9s var(--ease) .15s;padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.as-highlight.play{background-size:100% 42%}
+
+/* 8. Progress ring: the ring draws while the number counts up */
+.as-ring{position:relative;width:132px;aspect-ratio:1;display:grid;place-items:center}
+.as-ring svg{position:absolute;inset:0;rotate:-90deg}.as-ring circle{fill:none;stroke-width:10;stroke-linecap:round}
+.as-ring .track{stroke:var(--primary-subtle)}.as-ring .bar{stroke:var(--primary);stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s var(--ease)}
+.as-ring.play .bar{stroke-dashoffset:calc(1 - var(--value)/100)}
+.as-ring strong{font-size:30px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+/* 9. Loader: three pills breathe in the brand scale */
+.as-loader{display:inline-flex;gap:6px;align-items:end;height:36px}
+.as-loader i{width:10px;height:100%;border-radius:10px;background:var(--brand-400);animation:as-bars 1s var(--ease) infinite alternate}
+.as-loader i:nth-child(2){background:var(--brand-600);animation-delay:.15s}.as-loader i:nth-child(3){background:var(--accent);animation-delay:.3s}
+@keyframes as-bars{from{transform:scaleY(.3)}}
+
+/* 10. Bar chart: bars grow one after another, values count with them */
+.as-bars{display:flex;align-items:end;gap:10px;height:150px}
+.as-bars div{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;height:100%;font-size:12px;color:var(--muted)}
+.as-bars b{width:100%;height:calc(var(--v)*1%);border-radius:10px 10px 4px 4px;background:linear-gradient(var(--brand-300),var(--primary));transform-origin:bottom;transform:scaleY(0);transition:transform .9s var(--ease-back);transition-delay:calc(var(--i)*90ms)}
+.as-bars div:last-child b{background:linear-gradient(var(--accent-200),var(--accent))}
+.as-bars.play b{transform:none}
+
+/* 11. Line chart: the line draws itself, then the area fades in */
+.as-line{width:100%;height:150px}.as-line .stroke{fill:none;stroke:var(--primary);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease)}
+.as-line .area{fill:var(--primary-subtle);opacity:0;transition:opacity .8s var(--ease) 1s}.as-line .dot{fill:var(--surface);stroke:var(--accent);stroke-width:3;opacity:0;transition:opacity .3s 1.5s}
+.as-line.play .stroke{stroke-dashoffset:0}.as-line.play .area{opacity:.8}.as-line.play .dot{opacity:1}
+
+/* 12. Card stack: cards fan on hover; a click sends the top card to the back */
+.as-stack{position:relative;width:200px;height:130px;cursor:pointer;perspective:800px}
+.as-stack>*{position:absolute;inset:0;border-radius:18px;border:1px solid color-mix(in srgb,#fff 25%,transparent);padding:16px;color:var(--on-primary);font-weight:600;box-shadow:0 14px 30px -14px var(--brand-950);transform:translateY(calc(var(--d)*-10px)) scale(calc(1 - var(--d)*.06));z-index:calc(10 - var(--d));transition:transform .55s var(--ease-back),opacity .3s}
+.as-stack:hover>*{transform:translateY(calc(var(--d)*-18px)) rotate(calc(var(--d)*-4deg)) scale(calc(1 - var(--d)*.05))}
+.as-stack>.out{transform:translateY(60px) rotate(8deg) scale(.9);opacity:0}
+
+/* 13. Flip card: turns over in 3D on hover or focus */
+.as-flip{width:200px;height:130px;perspective:900px;cursor:pointer}
+.as-flip>div{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s var(--ease-back)}
+.as-flip:hover>div,.as-flip:focus-visible>div,.as-flip.on>div{transform:rotateY(180deg)}
+.as-flip>div>*{position:absolute;inset:0;border-radius:18px;padding:16px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between;font-weight:600}
+.as-flip .front{background:linear-gradient(135deg,var(--brand-500),var(--brand-800));color:#fff}.as-flip .back{background:var(--surface);border:1px solid var(--border);color:var(--text);transform:rotateY(180deg)}
+
+/* 14. Notifications: new ones spring in on top, older ones sink back */
+.as-notify{position:relative;width:min(300px,100%);height:150px}
+.as-notify .note{position:absolute;inset:0 0 auto;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px);border:1px solid var(--border);box-shadow:0 12px 30px -16px var(--gray-950);transform:translateY(calc(var(--d)*14px)) scale(calc(1 - var(--d)*.06));opacity:calc(1 - var(--d)*.3);z-index:calc(10 - var(--d));transition:transform .5s var(--ease-back),opacity .4s;animation:as-drop .6s var(--ease-back) backwards}
+.as-notify .note i{width:34px;height:34px;border-radius:10px;background:var(--gradient-vivid);flex:none}.as-notify .note small{display:block;color:var(--muted);font-size:13px}
+@keyframes as-drop{from{transform:translateY(-40px) scale(.9);opacity:0}}
+
+/* 15. Search reveal: the icon opens into a field */
+.as-search{display:inline-flex;align-items:center;height:48px;width:48px;border-radius:100px;border:1px solid var(--border);background:var(--surface);overflow:hidden;transition:width .55s var(--ease-back),border-color .3s}
+.as-search button{flex:none;width:46px;height:46px;border:0;background:none;color:var(--text);cursor:pointer;display:grid;place-items:center}
+.as-search input{flex:1;min-width:0;border:0;background:none;font:inherit;color:var(--text);outline:none;opacity:0;transition:opacity .3s .15s}
+.as-search.open{width:260px;border-color:var(--focus-ring)}.as-search.open input{opacity:1}
+
+/* 16. Action menu: the plus turns into a close and the actions fly out */
+.as-fab{position:relative;width:56px;height:56px}
+.as-fab>button{position:absolute;inset:0;border-radius:50%;border:0;background:var(--primary);color:var(--on-primary);font-size:26px;cursor:pointer;z-index:2;transition:rotate .45s var(--ease-back);box-shadow:0 10px 24px -10px var(--primary)}
+.as-fab a{position:absolute;inset:8px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--border);color:var(--text);text-decoration:none;font-size:16px;transform:none;opacity:0;transition:transform .5s var(--ease-back),opacity .25s;transition-delay:calc(var(--i)*50ms)}
+.as-fab.open>button{rotate:135deg}.as-fab.open a{opacity:1;transform:rotate(var(--r)) translateY(-78px) rotate(calc(var(--r)*-1))}
+
+/* 17. Compare: drag the divider to compare the light and dark theme */
+.as-compare{position:relative;width:100%;max-width:340px;aspect-ratio:1.6;border-radius:18px;overflow:hidden;border:1px solid var(--border);--split:50%}
+.as-compare>.side{position:absolute;inset:0}.as-compare>.side.dark{clip-path:inset(0 0 0 var(--split))}
+.as-compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:3}
+.as-compare .handle{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:var(--focus-ring);z-index:2;pointer-events:none}
+.as-compare .handle:after{content:"⇆";position:absolute;top:50%;left:50%;translate:-50% -50%;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--on-primary);font-size:15px}
+
+/* 18. Logo build: the pixel mark assembles from its three parts */
+.as-logo{width:96px;height:96px;overflow:visible}
+.as-logo path{transition:transform .9s var(--ease-back),opacity .4s}
+.as-logo .a{transform:translate(-6px,6px);opacity:0}.as-logo .b{transform:translate(6px,-6px);opacity:0;transition-delay:.12s}.as-logo .c{transform:scale(0);transform-origin:8px 8px;transform-box:view-box;opacity:0;transition-delay:.5s}
+.as-logo.play path{transform:none;opacity:1}
+
+/* 19. Haze: slow brand-coloured light drifting behind content (decorative) */
+.as-haze{position:relative;isolation:isolate;overflow:hidden}
+.as-haze:before,.as-haze:after{content:"";position:absolute;z-index:-1;width:60%;aspect-ratio:1;border-radius:50%;filter:blur(40px);opacity:.55;animation:as-drift 14s ease-in-out infinite alternate}
+.as-haze:before{background:var(--brand-300);top:-20%;left:-10%}.as-haze:after{background:var(--accent-300);bottom:-25%;right:-10%;animation-delay:-7s}
+@keyframes as-drift{50%{transform:translate(30%,20%) scale(1.15)}to{transform:translate(10%,-10%) scale(.9)}}
+
+@media(prefers-reduced-motion:reduce){
+ .as-glow,.as-glow:before,.as-trace,.as-switch:after,.as-bars b,.as-line *,.as-ring .bar,.as-highlight,.as-stack>*,.as-flip>div,.as-notify .note,.as-search,.as-fab a,.as-fab>button,.as-logo path,.as-confirm,.as-confirm>*{transition:none!important;animation:none!important}
+ .as-cascade.play .ch,.as-trace:hover,.as-haze:before,.as-haze:after{animation:none!important}
+ .as-loader i{animation-duration:2.4s}
+}

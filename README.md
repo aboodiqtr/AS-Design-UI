@@ -20,3 +20,9 @@ See the [plugin guide](Chroma/README.txt) for variable modes, theme updates and 
 Open [Open Theme.html](Open%20Theme.html) or [Website Starter.html](Website%20Starter.html) locally in a browser. Each works offline. Browser and Figma settings are independent.
 
 [Theme.css](Theme.css) and the [Light](light.tokens.json) and [Dark](dark.tokens.json) token files are exported snapshots. [palette.js](palette.js) contains the palette generator.
+
+## Motion Library
+
+Open [Motion Library.html](Motion%20Library.html) to try 19 original motion presets: buttons (glow, trace, confirm, action menu), inputs (switch, search reveal, light and dark compare), text (cascade, scramble, highlight), data (progress ring, bar and line charts, loader), cards (stack, flip), notifications, and brand (logo build, haze). Each preset follows the brand colour and light or dark mode, and shows its end state when the visitor prefers reduced motion. **Copy HTML** copies a preset's markup.
+
+To use them on a page, add [motion/as-motion.css](motion/as-motion.css) and [motion/as-motion.js](motion/as-motion.js) to a page that has the AS Design UI tokens, then paste the markup. After editing either file or `src/motion-library.template.html`, rebuild the page with `python3 src/build_motion.py`.
