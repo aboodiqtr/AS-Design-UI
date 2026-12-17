@@ -15,7 +15,7 @@ See the [plugin guide](Chroma/README.txt) for variable modes, theme updates and 
 
 ## Web
 
-[Try the interactive preview](https://aboodiqtr.github.io/Chroma-Theme-Preview/). Change the brand color, switch modes or export CSS. The website saves your color and mode in this browser.
+[Try the interactive preview](https://aboodiqtr.github.io/AS-Design-UI-Preview/). Change the brand color, switch modes or export CSS. The website saves your color and mode in this browser.
 
 Open [Open Theme.html](Open%20Theme.html) or [Website Starter.html](Website%20Starter.html) locally in a browser. Each works offline. Browser and Figma settings are independent.
 

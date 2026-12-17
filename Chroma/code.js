@@ -672,7 +672,7 @@ async function prototypeSites(pair,refs,group,dark,light){
   try{
    const nav=find(stage,'Navigation'),hero=find(stage,'Hero'),portfolio=find(stage,'Portfolio'),services=find(stage,'Services'),contact=find(stage,'Contact'),footer=find(stage,'Footer')
    await wire(find(stage,'Switch theme'),pair.find(n=>n.width===root.width&&n.id!==root.id),'ON_CLICK','NAVIGATE',.45,{transition:'SMART_ANIMATE'})
-   await find(stage,'Open website').setReactionsAsync([{trigger:{type:'ON_CLICK'},actions:[{type:'URL',url:'https://aboodiqtr.github.io/Chroma-Theme-Preview/'}]}]);count++
+   await find(stage,'Open website').setReactionsAsync([{trigger:{type:'ON_CLICK'},actions:[{type:'URL',url:'https://aboodiqtr.github.io/AS-Design-UI-Preview/'}]}]);count++
    const introStart=created.length
    try{
     const heroArt=find(hero,'Artwork'),gathered=variant(heroArt,'Gathered'),fanned=variant(heroArt,'Fanned')
