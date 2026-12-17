@@ -2,7 +2,7 @@ name: Publish AS Design UI preview
 on:
   push:
     branches: [main]
-    paths: ['Website Starter.html']
+    paths: ['Website Starter.html', 'Motion Library.html', '.github/workflows/preview.yml']
   workflow_dispatch:
 
 permissions:
@@ -17,17 +17,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Read only the standalone page from current main
+      - name: Read only the standalone pages from current main
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           api="repos/$GITHUB_REPOSITORY/git"
-          blob=$(gh api "$api/trees/main" --jq '.tree[] | select(.path == "Website Starter.html" and .type == "blob" and .mode == "100644") | .sha')
-          [[ "$blob" =~ ^[0-9a-f]{40}$ ]]
-          gh api "$api/blobs/$blob" --jq .content | base64 --decode > "$RUNNER_TEMP/preview.html"
-          test -s "$RUNNER_TEMP/preview.html"
-          test "$(git hash-object "$RUNNER_TEMP/preview.html")" = "$blob"
+          read_page() {
+            blob=$(gh api "$api/trees/main" --jq ".tree[] | select(.path == \"$1\" and .type == \"blob\" and .mode == \"100644\") | .sha")
+            [[ "$blob" =~ ^[0-9a-f]{40}$ ]]
+            gh api "$api/blobs/$blob" --jq .content | base64 --decode > "$2"
+            test -s "$2"
+            test "$(git hash-object "$2")" = "$blob"
+          }
+          read_page "Website Starter.html" "$RUNNER_TEMP/preview.html"
+          read_page "Motion Library.html" "$RUNNER_TEMP/motion.html"
 
       - name: Publish index.html to the isolated Pages repository
         env:
@@ -36,18 +40,24 @@ jobs:
           set -euo pipefail
           umask 077
           key="$RUNNER_TEMP/preview_key"
-          trap 'rm -f "$key" "$RUNNER_TEMP/preview.html"' EXIT
+          trap 'rm -f "$key" "$RUNNER_TEMP/preview.html" "$RUNNER_TEMP/motion.html"' EXIT
           printf '%s\n' "$DEPLOY_KEY" > "$key"
           unset DEPLOY_KEY
           echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$RUNNER_TEMP/hosts"
           export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/hosts"
           git clone --quiet --depth 1 --single-branch --branch main git@github.com:aboodiqtr/AS-Design-UI-Preview.git public
           cd public
-          test "$(git ls-files)" = index.html
+          # The Pages repository holds only these two pages.
+          files="$(git ls-files | tr '\n' ' ')"
+          [[ "$files" == "index.html " || "$files" == "index.html motion/index.html " ]]
           test -f index.html && test ! -L index.html
+          test ! -L motion && test ! -L motion/index.html
+          mkdir -p motion
           cp "$RUNNER_TEMP/preview.html" index.html
-          git add -- index.html
+          cp "$RUNNER_TEMP/motion.html" motion/index.html
+          git add -- index.html motion/index.html
           test "$(git rev-parse :index.html)" = "$(git hash-object "$RUNNER_TEMP/preview.html")"
+          test "$(git rev-parse :motion/index.html)" = "$(git hash-object "$RUNNER_TEMP/motion.html")"
           if git diff --cached --quiet && [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then
             echo "Preview is current."
             exit 0
