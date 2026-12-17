@@ -81,15 +81,10 @@ async function apply(msg){
  }
  figma.root.setSharedPluginData('chroma.one.v1',tag,p.base.brand)
  if(msg.type==='site'){
-  const pair=await website()
-  const pendingSites=pair.filter(n=>n.getSharedPluginData('chroma.one.v1','prototype')!=='1')
-  if(pendingSites.length){
-   figma.currentPage.selection=pendingSites
-   try{const job=inspectSelection({mode:'auto'});await connect(job,refs,group,dark,light)}catch(e){if(!String(e.message).includes('No eligible paints'))throw e}
-  }
+  const pair=await website(refs,group,dark,light)
   const total=await prototypeSites(pair,refs,group,dark,light)
   figma.currentPage.selection=[pair[0]];figma.viewport.scrollAndZoomIntoView(pair)
-  figma.commitUndo();send({done:true,connected:true,message:'Prototypes ready. '+total+' new interactions. Select either website and press Shift + Space to preview.'});return
+  figma.commitUndo();send({done:true,connected:true,message:'Prototypes ready. '+total+' new interactions. Select a desktop or mobile frame and click Present.'});return
  }
  if(msg.showcase)await showcase(refs,group,dark,light)
  if(plan){
@@ -417,16 +412,19 @@ async function connect(plan,refs,group,dark,light){
 }
 
 
-async function website(){
+async function website(refs,group,nightMode,lightMode){
  const page=figma.currentPage
- let pair=page.children.filter(n=>key(n)==='interactiveSite')
- if(pair.length<2){
+ let pair=page.children.filter(n=>key(n)==='responsiveSite')
+ if(pair.length<4){
  await Promise.all(['Regular','Medium','SemiBold'].map(style=>figma.loadFontAsync({family:'Geist',style})))
  const x=page.children.reduce((v,n)=>Math.max(v,n.x+n.width+160),0)
- for(const dark of [false,true]){
- if(pair.some(n=>n.name.endsWith(dark?'Dark':'Light')))continue
+ for(const mobile of [false,true])for(const dark of [false,true]){
+ const title='Website Starter / '+(mobile?'Mobile':'Desktop')+' / '+(dark?'Dark':'Light')
+ if(pair.some(n=>n.name===title))continue
  const paper=dark?'#101114':'#f7f7fa',card=dark?'#202124':'#ffffff',ink=dark?'#fafafa':'#17171a',muted=dark?'#aaaab0':'#56565b',edge=dark?'#414146':'#dddddf',brand='#275ade'
- function paint(h){const c=rgba(h);return {type:'SOLID',color:{r:c.r,g:c.g,b:c.b}}}
+ function target(k){return refs[dark&&!nightMode&&refs['Dark/'+k]?'Dark/'+k:k]}
+ const roles={[paper]:'background',[card]:'surface',[ink]:'text',[muted]:'muted',[edge]:'border',[brand]:'primary','#95dafa':'brand-300','#4565d7':'brand-500','#142080':'brand-700'}
+ function paint(h){return V.setBoundVariableForPaint({type:'SOLID',color:{r:0,g:0,b:0}},'color',target(roles[h]||h))}
  function frame(p,name,w,h,color,r=0,border=false){
  const n=figma.createFrame();p.appendChild(n);n.name=name;n.resize(w,h);n.fills=color?[paint(color)]:[];n.cornerRadius=r
  if(border)n.strokes=[paint(edge)]
@@ -439,7 +437,7 @@ async function website(){
  return n
  }
  function txt(p,s,size=16,c=ink,style='Regular',name=s){
- const t=figma.createText();p.appendChild(t);t.name=name;t.fontName={family:'Geist',style};t.fontSize=size;t.lineHeight={unit:'PIXELS',value:Math.round(size*(size>38?1.06:1.4))};t.characters=s;t.fills=[paint(c)];return t
+ const t=figma.createText();p.appendChild(t);t.name=name;t.fontName={family:'Geist',style};t.fontSize=size;t.lineHeight={unit:'PIXELS',value:Math.round(size*(size>38?1.06:1.4))};t.characters=s;t.fills=[paint(name==='Label'?'on-primary':name==='Link'?'focus-ring':c)];return t
  }
  const row=(p,name,w)=>stack(frame(p,name,w,48),8,0,true)
  function btn(p,s,w,alt=false){
@@ -447,16 +445,23 @@ async function website(){
  }
  function art(p,w,h,idx){
  const a=frame(p,'Artwork',w,h,null,16)
- a.fills=[{type:'GRADIENT_LINEAR',gradientTransform:transform(125),gradientStops:[{position:0,color:rgba('#9bdfff')},{position:1,color:rgba('#182286')}]}]
+ a.fills=[{type:'GRADIENT_LINEAR',gradientTransform:transform(125),gradientStops:['brand-300','brand-700'].map((k,position)=>({position,color:rgba('#000000'),boundVariables:{color:V.createVariableAlias(target(k))}}))}]
  for(let j=0;j<13;j++){
  const n=frame(a,'Ribbon',w*.28,h*1.14,j%3===0?'#95dafa':j%3===1?'#4565d7':'#142080',w*.14)
  n.rotation=idx%2?20-j*5:4+j*4;n.x=w*(.04+j*.071);n.y=h*(.12+Math.sin(j*.44+idx)*.23)
  }
  }
- const root=stack(frame(page,'Prototype / '+(dark?'Dark':'Light'),1200,100,paper),64,64)
- root.x=x+(dark?1328:0);root.y=0;mark(root,'interactiveSite');pair.push(root)
+ const root=stack(frame(page,title,mobile?390:1200,100,paper),64,64)
+ root.x=x+(mobile?2656:0)+(dark?(mobile?560:1328):0);root.y=0;pair.push(root)
+ if(nightMode)root.setExplicitVariableModeForCollection(group,dark?nightMode.modeId:lightMode.modeId)
+ root.paddingTop=16
+ if(mobile){root.paddingLeft=root.paddingRight=20;root.paddingBottom=40;root.itemSpacing=40}
+ const bar=stack(frame(root,'Theme preview',mobile?350:1072,1,card,12,true),8,10,true)
+ const swatch=row(bar,'Brand color',110);txt(swatch,'Brand',14);frame(swatch,'Brand swatch',44,32,'brand',8,true)
+ const toggle=stack(frame(bar,'Switch theme',128,44,paper,10,true),0,12,true);toggle.primaryAxisAlignItems='CENTER'
+ txt(toggle,dark?'Light mode':'Dark mode',14,ink,'Medium')
  const nav=row(root,'Navigation',1072);txt(nav,'Forma Studio',24,ink,'SemiBold')
- txt(nav,'Work          Services          Process',16,muted,'Medium','Muted navigation');btn(nav,'Start a project',168)
+ txt(nav,'Work          Services          Contact',16,muted,'Medium','Muted navigation');btn(nav,'Start a project',168)
  const hero=row(root,'Hero',1072),lead=stack(frame(hero,'Introduction',520,1),24)
  txt(lead,'INDEPENDENT DESIGN STUDIO',14,brand,'SemiBold','Link')
  txt(lead,'From first idea\nto finished site',64,ink,'Medium')
@@ -490,10 +495,25 @@ async function website(){
  const foot=row(root,'Footer',1072)
  txt(foot,'Forma Studio',18,ink,'SemiBold');txt(foot,'Work         Services         Contact',16,muted,'Regular','Muted links');txt(foot,'Back to top',16,brand,'Medium','Link')
 
- const source=page.children.find(n=>n.type==='FRAME'&&n.name==='Website / '+(dark?'Dark':'Light'))
- if(source&&root.children.every(c=>source.children.some(s=>s.name===c.name&&s.type===c.type))){
-   for(const c of root.children.slice()){root.appendChild(source.children.find(s=>s.name===c.name).clone());c.remove()}
+ /* responsive layout */
+ if(mobile){
+  function column(n,w=350,gap=16){n.layoutMode='VERTICAL';n.primaryAxisSizingMode='AUTO';n.counterAxisSizingMode='FIXED';n.resize(w,n.height);n.primaryAxisSizingMode='AUTO';n.itemSpacing=gap;n.primaryAxisAlignItems='MIN';n.counterAxisAlignItems='MIN'}
+  function type(t,size,w){t.fontSize=size;t.lineHeight={unit:'PIXELS',value:Math.round(size*(size>36?1.06:1.4))};if(w){t.resize(w,t.height);t.textAutoResize='HEIGHT'}}
+  nav.resize(350,48);nav.counterAxisSizingMode='AUTO';type(nav.children[0],20)
+  column(hero,350,32);column(lead,350,22);type(lead.children[1],42,350)
+  lead.children[2].characters=lead.children[2].characters.replace('\n',' ');type(lead.children[2],18,350)
+  const image=hero.children[1];image.resize(350,294)
+  image.children.forEach((r,j)=>{r.resize(98,335);r.cornerRadius=49;r.x=350*(.04+j*.071);r.y=294*(.12+Math.sin(j*.44)*.23)})
+  column(work,350,24);column(head);type(head.children[0],28);column(cards,350,20)
+  for(const c of cards.children)c.resize(350,c.height)
+  column(svc);type(svc.children[0],28)
+  for(const line of svc.children.slice(1)){line.resize(350,56);line.counterAxisSizingMode='AUTO';line.paddingLeft=line.paddingRight=line.paddingTop=line.paddingBottom=16;type(line.children[1],18)}
+  column(contact,350,24);contact.paddingLeft=contact.paddingRight=contact.paddingTop=contact.paddingBottom=24
+  column(copy,302,8);type(copy.children[0],27,302);type(copy.children[1],16,302)
+  column(form,302,12);input.resize(302,48);form.children[1].resize(302,48)
+  column(foot);type(foot.children[0],20)
  }
+ mark(root,'responsiveSite')
  }
  }
  return pair
@@ -501,7 +521,7 @@ async function website(){
 function auditSite(refs,p,dark){
  if(!figma.currentPage||!figma.currentPage.children)return ''
  const report=[]
- for(const root of figma.currentPage.children.filter(x=>['interactiveSite','site'].includes(key(x))&&x.type==='FRAME'&&x.visible)){
+ for(const root of figma.currentPage.children.filter(x=>['responsiveSite','interactiveSite','site'].includes(key(x))&&x.type==='FRAME'&&x.visible)){
  const d=root.name.endsWith('Dark'),t=d?p.dark:p.light
  let total=0,bound=0,bad=0,stops=0,low=0,clip=0
  const lookup=new Map(Object.keys(refs).map(k=>[refs[k].id,k]))
@@ -526,6 +546,10 @@ function auditSite(refs,p,dark){
  }
  if(n.type==='TEXT'&&Array.isArray(n.fills)&&n.fills[0]&&n.fills[0].color){
  let parent=n.parent
+ if(parent.parent&&parent.parent.name==='Category tabs'){
+  const indicator=parent.parent.children.find(c=>c.name==='Sliding indicator'&&c.visible)
+  if(indicator&&parent.x+n.x>=indicator.x-.5&&parent.x+n.x+n.width<=indicator.x+indicator.width+.5)parent=indicator
+ }
  while(parent&&parent.type!=='PAGE'&&!parent.fills.length)parent=parent.parent
  if(parent&&parent.fills&&Array.isArray(parent.fills)&&parent.fills[0]&&parent.fills[0].color){
  const a=measure(n.fills[0].color),b=measure(parent.fills[0].color)
@@ -534,7 +558,7 @@ function auditSite(refs,p,dark){
  if(n.x<-.5||n.x+n.width>n.parent.width+.5)clip++
  }
  }
- report.push((d?'Dark':'Light')+' '+bound+'/'+total+' linked, '+stops+' stops, '+bad+' mismatches, '+low+' low contrast, '+clip+' overflows')
+ report.push((key(root)==='responsiveSite'?(root.width===390?'Mobile ':'Desktop '):'')+(d?'Dark':'Light')+' '+bound+'/'+total+' linked, '+stops+' stops, '+bad+' mismatches, '+low+' low contrast, '+clip+' overflows')
  }
  return report.join(' | ')
 }
@@ -547,11 +571,11 @@ async function prototypeSites(pair,refs,group,dark,light){
  let count=0
  async function wire(source,target,type='ON_CLICK',kind='CHANGE_TO',duration=.28){
    const trigger=type==='AFTER_DELAY'?{type,delay:2.4}:{type}
-   const transition={type:kind==='SCROLL_TO'?'SCROLL_ANIMATE':'SMART_ANIMATE',duration,easing:{type:'EASE_OUT'}}
+   const transition={type:kind==='SCROLL_TO'?'SCROLL_ANIMATE':kind==='NAVIGATE'?'DISSOLVE':'SMART_ANIMATE',duration,easing:{type:'EASE_OUT'}}
    if(typeof source.createInteractionAsync==='function'){
     await source.createInteractionAsync({trigger,actions:[{type:kind,destinationId:target.id,transition}]})
    }else{
-    const action={type:'NODE',destinationId:target.id,navigation:kind,transition,preserveScrollPosition:false}
+    const action={type:'NODE',destinationId:target.id,navigation:kind,transition,preserveScrollPosition:kind==='NAVIGATE'}
     const list=source.reactions.slice();list.push({trigger:type==='AFTER_DELAY'?{type:'AFTER_TIMEOUT',timeout:2.4}:trigger,actions:[action]})
     await source.setReactionsAsync(list)
    }
@@ -560,7 +584,7 @@ async function prototypeSites(pair,refs,group,dark,light){
  const baseY=Math.max(...page.children.map(n=>n.y+n.height))+320
  for(const root of pair){
   if(root.getSharedPluginData('chroma.one.v1','prototype')==='1')continue
-  const night=root.name.endsWith('Dark'),mode=night?'Dark':'Light'
+  const mobile=root.width===390,night=root.name.endsWith('Dark'),mode=(mobile?'Mobile / ':'Desktop / ')+(night?'Dark':'Light')
   const created=[]
   const find=(n,name)=>{let x=n.findOne(k=>k.name===name);if(!x)throw Error('Missing '+name+' in '+mode);return x}
   const color=k=>V.setBoundVariableForPaint({type:'SOLID',color:{r:0,g:0,b:0}},'color',refs[night&&!dark&&refs['Dark/'+k]?'Dark/'+k:k])
@@ -604,12 +628,13 @@ async function prototypeSites(pair,refs,group,dark,light){
   const stage=root.clone();created.push(stage);stage.x=root.x;stage.y=baseY-16;mark(stage,'staging')
   try{
    const nav=find(stage,'Navigation'),hero=find(stage,'Hero'),portfolio=find(stage,'Portfolio'),services=find(stage,'Services'),contact=find(stage,'Contact'),footer=find(stage,'Footer')
+   await wire(find(stage,'Switch theme'),pair.find(n=>n.width===root.width&&n.id!==root.id),'ON_CLICK','NAVIGATE',.2)
    const topCTA=await hover(find(nav,'Primary button'))
    const workCTA=await hover(find(hero,'Primary button'))
    await wire(topCTA,contact,'ON_CLICK','SCROLL_TO',.45)
    async function links(container,items){
     const n=container.children[1]
-    const wrap=figma.createFrame();container.insertChild(1,wrap);wrap.name='Section links';wrap.fills=[];wrap.layoutMode='HORIZONTAL';wrap.primaryAxisSizingMode='AUTO';wrap.counterAxisSizingMode='AUTO';wrap.itemSpacing=32;n.remove()
+    const wrap=figma.createFrame();container.insertChild(1,wrap);wrap.name='Section links';wrap.fills=[];wrap.layoutMode='HORIZONTAL';wrap.primaryAxisSizingMode='AUTO';wrap.counterAxisSizingMode='AUTO';wrap.itemSpacing=32;n.remove();if(mobile&&container===nav){stage.insertChild(2,wrap);wrap.primaryAxisSizingMode='FIXED';wrap.resize(350,24);wrap.primaryAxisAlignItems='SPACE_BETWEEN'}
     for(const [s,dest] of items){const t=text(wrap,s,'muted');if(dest!==portfolio)await wire(t,dest,'ON_CLICK','SCROLL_TO',.4)}
    }
    await links(nav,[['Work',portfolio],['Services',services],['Contact',contact]])
@@ -621,41 +646,47 @@ async function prototypeSites(pair,refs,group,dark,light){
    const variants=labels.map((name,i)=>{
     const v=variant(portfolio,name),tabs=find(v,'Category tabs')
     for(const child of tabs.children.slice())child.remove()
-    tabs.layoutMode='NONE';tabs.resize(324,48)
-    const pill=figma.createRectangle();tabs.appendChild(pill);pill.name='Sliding indicator';pill.resize(108,44);pill.cornerRadius=12;pill.x=108*i;pill.y=2;pill.fills=[color('primary')]
+    tabs.layoutMode='NONE';tabs.resize(mobile?350:324,48);const tw=tabs.width/3
+    const pill=figma.createRectangle();tabs.appendChild(pill);pill.name='Sliding indicator';pill.resize(tw,44);pill.cornerRadius=12;pill.x=tw*i;pill.y=2;pill.fills=[color('primary')]
     labels.forEach((s,j)=>{
-     const hit=figma.createFrame();tabs.appendChild(hit);hit.name=s;hit.fills=[];hit.resize(108,48);hit.x=j*108;hit.y=0
-     const t=text(hit,s,i===j?'on-primary':'muted');t.x=(108-t.width)/2;t.y=(48-t.height)/2
+     const hit=figma.createFrame();tabs.appendChild(hit);hit.name=s;hit.fills=[];hit.resize(tw,48);hit.x=j*tw;hit.y=0
+     const t=text(hit,s,i===j?'on-primary':'muted');t.x=(tw-t.width)/2;t.y=(48-t.height)/2
     })
-    const g=find(v,'Project grid');g.layoutMode='NONE';let pos=0
-    g.children.forEach((c,j)=>{c.name='Project '+j;const show=i===0||(i===1?j===1:j!==1);c.visible=show;if(show)c.x=pos++*364})
+    const g=find(v,'Project grid');g.layoutMode='NONE';let pos=0;const stride=g.children[0].height+20
+    g.children.forEach((c,j)=>{c.name='Project '+j;const show=i===0||(i===1?j===1:j!==1);c.visible=show;if(show){if(mobile){c.x=0;c.y=pos++*stride}else c.x=pos++*364}})
+    if(mobile)g.resize(350,pos*stride-20)
     return v
    })
    combine(variants,'Work filters')
    for(const [i,v] of variants.entries())for(const [j,s] of labels.entries())if(i!==j)await wire(find(v,'Category tabs').children[j+1],variants[j])
    const work=swap(portfolio,variants[0])
-   const notes=['Set goals, agree on scope and identify the audience.','Build a palette, type scale and reusable components.','Test responsive pages and prepare a handover guide.']
+   const notes=['Identify the audience, agree on goals and choose the pages the first release needs.','Set the type scale, test the palette and build reusable components for both themes.','Check keyboard access and mobile layouts, then document how to edit each section.']
    for(const [i,n] of services.children.slice(1).entries()){
     const a=variant(n,'Closed'),b=variant(n,'Open')
-    const detail=b.children[2];detail.characters=detail.characters+'\n'+notes[i];detail.fontSize=14
+    const detail=b.children[2];detail.characters=notes[i];detail.fontSize=14
+    a.children[2].remove();if(!mobile){detail.resize(520,24);detail.textAutoResize='HEIGHT'}
+    if(mobile){
+     b.layoutMode='VERTICAL';b.primaryAxisSizingMode='AUTO';b.counterAxisSizingMode='FIXED';b.resize(350,100);b.primaryAxisSizingMode='AUTO';b.counterAxisAlignItems='MIN';b.primaryAxisAlignItems='MIN'
+     detail.resize(318,22);detail.textAutoResize='HEIGHT'
+    }
     text(a,'+','focus-ring',20);text(b,'−','focus-ring',20)
     combine([a,b],'Service '+(i+1));await wire(a,b);await wire(b,a);swap(n,a)
    }
    const form=find(contact,'Email form'),a=variant(form,'Ready'),b=variant(form,'Confirmation')
    for(const n of b.children.slice())n.remove()
    b.fills=[color('primary-subtle')];b.paddingLeft=16;b.paddingRight=16;b.paddingTop=12;b.paddingBottom=12;b.cornerRadius=12
-   text(b,'Brief ready  ·  Preview only, no email sent','on-primary-subtle');text(b,'Close','on-primary-subtle',14)
+   const brief=text(b,'Who should visit the site? What should they be able to do? Which pages, content and integrations do you need on launch day?','on-primary-subtle',15);brief.resize(mobile?270:370,24);brief.textAutoResize='HEIGHT';text(b,'Close','on-primary-subtle',14)
    combine([a,b],'Brief feedback')
-   await wire(a.children[1],b);await wire(b,a);await wire(b,a,'AFTER_DELAY')
+   await wire(a.children[1],b);await wire(b,a);
    swap(form,a)
-   find(contact,'Contact copy').children[1].characters='Preview the project brief. No email is sent.'
+   find(contact,'Contact copy').children[1].characters='Preview the brief locally. No email is sent.'
    // Replace targets only after creating the final portfolio instance.
    const redirect=n=>wire(n,work,'ON_CLICK','SCROLL_TO',.4)
-   await redirect(workCTA);await redirect(nav.children[1].children[0]);await redirect(footer.children[1].children[0])
+   await redirect(workCTA);await redirect((mobile?stage.children[2]:nav.children[1]).children[0]);await redirect(footer.children[1].children[0])
    const old=root.children.slice()
    for(const child of stage.children.slice())root.appendChild(child)
    for(const child of old)child.remove()
-   root.primaryAxisSizingMode='FIXED';root.resize(1200,900);root.clipsContent=true;root.overflowDirection='VERTICAL'
+   root.primaryAxisSizingMode='FIXED';root.resize(mobile?390:1200,mobile?844:900);root.clipsContent=true;root.overflowDirection='VERTICAL'
    stage.remove()
    root.setSharedPluginData('chroma.one.v1','prototype','1')
   }catch(e){

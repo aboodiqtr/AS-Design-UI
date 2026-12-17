@@ -108,14 +108,14 @@ body{font-family:Geist,system-ui,sans-serif}h1{font-size:24px;font-weight:500;le
 
 body{margin:16px}#bars{margin:10px 0}.bar i{height:18px}#buttons{display:flex;gap:8px}#buttons button{margin:8px 0;font-size:13px}#mode{width:104px;margin:0;height:34px}#connect{margin:8px 0;background:var(--accent);color:var(--paper)}#review{font-size:13px;padding:10px;background:white;border-radius:12px}#review button{width:auto;padding:0 14px;margin:8px 0 0}#review p{margin:4px 0}#confirm{font-weight:700}
 </style>
-<h1>Brand Color</h1><p>One brand color. Two storefront themes.</p>
+<h1>Brand Color</h1><p>One brand color. Desktop and mobile.</p>
 <div class=row><input type=color aria-label="Brand color" name=brand autocomplete=off id=pick><input id=hex name=hex autocomplete=off spellcheck=false aria-describedby=err maxlength=8 aria-label="Hex color"><label><input type=checkbox id=live name=sync>Live sync</label></div>
 <div id=err aria-live=polite></div><div id=bars></div><div class=row id=cards></div>
 <select hidden id=single aria-label="Single mode fallback"><option value="">Choose single-mode fallback…</option><option value=light>Write Light only</option><option value=dark>Write Dark only</option></select>
 <div id=buttons><button id=apply disabled>Update Theme</button>
 <button id=show >Generate Showcase</button></div>
 <div class=row><select id=mode aria-label="Selection theme"><option value=auto>Auto mode</option><option value=light>Light</option><option value=dark>Dark</option></select><label><input type=checkbox id=replace>Replace linked colors</label></div>
-<div style="display:flex;gap:8px"><button id=connect>Apply Theme</button><button id=site style="margin:8px 0">Website Starter</button></div>
+<div style="display:flex;gap:8px"><button id=connect>Apply Theme</button><button id=site title="Create interactive Desktop and Mobile frames in Light and Dark" style="margin:8px 0">Website Starter</button></div>
 <div id=review hidden><b id=summary></b><p id=roles></p><p>Updates the file’s Chroma palette and connects selected paints. Images and locked layers stay unchanged.</p><button id=confirm>Connect Selection</button> <button id=cancel>Cancel</button></div>
 <div id=status role=status aria-live=polite>Select a frame or layers, then choose Apply Theme to review colors.</div>
 <script>
@@ -226,6 +226,6 @@ $('show').onclick=()=>{if(!palette)return;showcase=true;$('live').checked=true;w
 $('apply').onclick=write
 $('pick').oninput=$('hex').oninput=e=>preview(e.target.value)
 $('live').onchange=e=>{if(e.target.checked)write();else{clearTimeout(timer);queued=false}}
-$('site').onclick=()=>{if(!busy&&palette){dismiss();clearTimeout(timer);busy=true;$('status').textContent='Building interactive websites…';post({type:'site',palette})}}
+$('site').onclick=()=>{if(!busy&&palette){dismiss();clearTimeout(timer);busy=true;$('status').textContent='Building desktop and mobile · Light + Dark…';post({type:'site',palette})}}
 post({type:'ready'})
 </script>

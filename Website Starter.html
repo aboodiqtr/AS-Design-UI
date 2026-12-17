@@ -111,14 +111,33 @@ article:hover{background:linear-gradient(var(--surface),var(--surface)) padding-
 article h3{margin:12px 0 4px}.tabs{position:relative;gap:4px;isolation:isolate}.tabs button{background:transparent;border:0;padding:10px 14px}.tabs button[aria-pressed=true]{color:var(--on-primary)}#slider{position:absolute;left:0;height:100%;border-radius:12px;z-index:-1;background:var(--primary);transition:transform .32s var(--ease),width .32s var(--ease)}
 details{margin-top:16px;padding:24px;border-radius:16px}summary{display:flex;align-items:center;cursor:pointer;gap:24px;font-size:20px;font-weight:500;list-style:none}summary:after{content:'+';margin-left:auto;transition:transform .25s var(--ease)}details[open] summary:after{transform:rotate(45deg)}details p{margin:16px 0 0 40px;animation:arrive .3s var(--ease)}
 #contact{padding:40px}input{background:var(--background);min-width:0;max-width:100%}input::placeholder{color:var(--muted)}form{flex:1;max-width:520px}form input{flex:1;width:220px}#toast{position:fixed;bottom:24px;left:50%;translate:-50% 0;background:var(--text);color:var(--surface);border-radius:14px;padding:16px 24px;animation:arrive .36s var(--ease);width:max-content;max-width:90%;z-index:5}
-.controls{padding:12px 5%;justify-content:center;background:var(--surface);border-bottom:1px solid var(--border);gap:12px;font-size:14px}.controls label{display:flex;align-items:center;gap:8px}.controls input,.controls button{min-height:36px;padding:6px 12px}.controls input{padding:2px;width:48px;cursor:pointer}.controls output{font-variant-numeric:tabular-nums}dialog{border:1px solid var(--border);border-radius:20px;color:var(--text);background:var(--surface);width:min(480px,92vw);padding:28px}dialog::backdrop{background:#0006;backdrop-filter:blur(5px)}dialog p{margin:16px 0}
+.controls{padding:12px 5%;justify-content:center;background:var(--surface);border-bottom:1px solid var(--border);gap:12px;font-size:14px}.controls label{display:flex;align-items:center;gap:8px}.controls input,.controls button{min-height:36px;padding:6px 12px}.controls input{padding:2px;width:48px;cursor:pointer}.controls output{font-variant-numeric:tabular-nums}dialog{border:1px solid var(--border);border-radius:20px;color:var(--text);background:var(--surface);width:min(480px,92vw);padding:28px}dialog::backdrop{backdrop-filter:blur(5px)}dialog p{margin:16px 0}
 @keyframes arrive{from{opacity:0;transform:translateY(12px)}}
 @media(max-width:850px){.hero{grid-template-columns:1fr;gap:32px}section{margin:40px 0}nav{order:3;width:100%}#contact{padding:24px}form{flex-basis:100%}header .cta{padding:10px 14px}.logo{font-size:20px}.tabs button{font-size:14px}details{padding:16px}summary{gap:12px;font-size:18px}.controls{gap:8px}.controls output{display:none}footer nav{gap:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}article:hover i,article:focus-within i{transform:rotate(var(--angle))}}
+
+::selection{background:var(--selection);color:var(--on-selection)}
+dialog::backdrop{background:color-mix(in srgb,var(--gray-950) 52%,transparent)}
+.cta:active{background:var(--primary-pressed);color:var(--on-primary-pressed)}
+.cta:active:before{background:var(--primary-pressed)}
+.controls output{display:block;min-width:9ch;text-align:center}
+.controls input,.controls button{min-height:44px}
+@media(max-width:520px){
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+.controls label{justify-content:center}
+.controls output{font-size:16px}
+form input,form button{width:100%;flex:1 0 100%}
+.tabs{width:100%;flex-wrap:nowrap}
+.tabs button{flex:1;padding:10px 2px;white-space:nowrap}
+nav a{display:flex;align-items:center;min-height:44px}
+header nav{gap:10px}
+dialog button{width:100%;margin-top:8px}
+}
+@media(max-width:365px){header.flex{gap:8px}header .cta{font-size:14px;padding:11px 10px}h1{font-size:12vw}}
 </style>
 <body id=top>
 <aside class=controls aria-label="Theme preview"><label>Brand <input type=color id=picker value="#332d52"></label><output id=hex></output><button id=theme>Dark mode</button><button id=export>Export CSS</button></aside>
-<header class=flex><a class=logo href="#top">Forma Studio</a><nav><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a></nav><a href="#contact" class=cta>Start a project</a></header>
+<header class=flex><a class=logo href="#top">Forma Studio</a><nav><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav><a href="#contact" class=cta>Start a project</a></header>
 <main>
 <section class=hero><div><small>INDEPENDENT DESIGN STUDIO</small><h1>From first idea<br>to finished site</h1><p>We design identities and build websites for teams launching a product or rethinking their brand.</p><a class=cta href="#work">Explore our work</a></div><div class=art aria-hidden=true></div></section>
 <section id=work><div class=flex><h2>Selected work</h2><div class=tabs role=group aria-label="Filter work"><span id=slider></span><button aria-pressed=true>All work</button><button aria-pressed=false>Branding</button><button aria-pressed=false>Websites</button></div></div>
@@ -184,12 +203,17 @@ const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)]
 let dark=false,p,timer
 function draw(){
  p=generatePalette($('picker').value)
+ try{localStorage.setItem('chroma.preview.v1',JSON.stringify({brand:p.base.brand,dark}))}catch{}
  const root=document.documentElement
  for(const [k,v] of Object.entries({...p.base,...(dark?p.dark:p.light)}))root.style.setProperty('--'+k,v)
  root.style.colorScheme=dark?'dark':'light'
  $('hex').textContent=p.base.brand.toUpperCase()
  $('theme').textContent=dark?'Light mode':'Dark mode'
 }
+try{
+ const saved=JSON.parse(localStorage.getItem('chroma.preview.v1'))
+ if(saved&&/^#[0-9a-f]{6}$/i.test(saved.brand)){$('picker').value=saved.brand;dark=saved.dark===true}
+}catch{}
 $('picker').oninput=draw;$('theme').onclick=()=>{dark=!dark;draw()};draw()
 function toast(s){clearTimeout(timer);$('toast').textContent=s;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,2400)}
 $('export').onclick=()=>{
