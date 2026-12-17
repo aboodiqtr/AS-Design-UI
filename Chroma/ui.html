@@ -117,7 +117,7 @@ body{margin:16px}#bars{margin:10px 0}.bar i{height:18px}#buttons{display:flex;ga
 <div class=row><select id=mode aria-label="Selection theme"><option value=auto>Auto mode</option><option value=light>Light</option><option value=dark>Dark</option></select><label><input type=checkbox id=replace>Replace linked colors</label></div>
 <div style="display:flex;gap:8px"><button id=connect>Apply Theme</button><button id=site title="Create interactive Desktop and Mobile frames in Light and Dark" style="margin:8px 0">Website Starter</button></div>
 <div id=review hidden><b id=summary></b><p id=roles></p><p>Updates the file’s Chroma palette and connects selected paints. Images and locked layers stay unchanged.</p><button id=confirm>Connect Selection</button> <button id=cancel>Cancel</button></div>
-<div id=status role=status aria-live=polite>Select a frame or layers, then choose Apply Theme to review colors.</div>
+<button id="cssCopy" style="margin:4px 0;border-radius:24px">Copy CSS · Light + Dark</button><textarea aria-label="Theme CSS" id="cssText" hidden readonly style="width:100%;height:70px"></textarea><div style="overflow:auto;max-height:95px" id=status role=status aria-live=polite>Select a frame or layers, then choose Apply Theme to review colors.</div>
 <script>
 const steps=[50,100,200,300,400,500,600,700,800,900,950]
 function rgb(hex){
@@ -227,5 +227,15 @@ $('apply').onclick=write
 $('pick').oninput=$('hex').oninput=e=>preview(e.target.value)
 $('live').onchange=e=>{if(e.target.checked)write();else{clearTimeout(timer);queued=false}}
 $('site').onclick=()=>{if(!busy&&palette){dismiss();clearTimeout(timer);busy=true;$('status').textContent='Building desktop and mobile · Light + Dark…';post({type:'site',palette})}}
+$('cssCopy').onclick=()=>{
+ if(!palette)return
+ const props=x=>Object.entries(x).map(([k,v])=>'  --'+k+': '+v+';').join('\n')
+ const t=$('cssText')
+ t.value=':root {\n'+props({...palette.base,...palette.light})+'\n}\n[data-theme="dark"] {\n'+props(palette.dark)+'\n}'
+ t.hidden=false;t.select()
+ let ok=false
+ try{ok=document.execCommand('copy')}catch(e){}
+ t.hidden=ok;$('status').textContent=ok?'CSS copied for both modes.':'Press Ctrl+C to copy the selected CSS.'
+}
 post({type:'ready'})
 </script>
