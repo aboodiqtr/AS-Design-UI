@@ -113,7 +113,7 @@ all('.as-code').forEach(box=>{
 function roll(el,value){
  const text=String(value);el.setAttribute('aria-label',(el.dataset.prefix||'')+text)
  if(el.children.length!==text.length){el.innerHTML='';[...text].forEach((_,i)=>{const d=document.createElement('span');d.className='dg';d.setAttribute('aria-hidden','true');d.innerHTML='<span style="--i:'+i+'">'+'0123456789'.split('').map(n=>'<i>'+n+'</i>').join('')+'</span>';el.append(d)})}
- ;[...el.children].forEach((d,i)=>d.firstChild.style.transform='translateY('+(-Number(text[i])*10)+'%)')
+ ;[...el.children].forEach((d,i)=>{const n=Number(text[i]);d.firstChild.style.transform='translateY('+(-n*10)+'%)';d.style.width=d.firstChild.children[n].getBoundingClientRect().width+'px'})
 }
 all('.as-plans').forEach(box=>{
  const sw=box.querySelector('.as-switch'),labels=all('.billing [data-period]',box)
