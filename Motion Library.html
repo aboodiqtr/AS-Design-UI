@@ -227,6 +227,49 @@ html[dir=rtl] .as-switch:after{left:auto;right:4px}html[dir=rtl] .as-switch[aria
  .as-loader i{animation-duration:2.4s}
 }
 
+/* 20. Code tree: folders open smoothly, a bar slides to the selected file, the code fades in */
+.as-code{display:grid;grid-template-columns:minmax(170px,220px) 1fr;width:100%;max-width:760px;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--surface);text-align:start;direction:ltr}
+.as-tree{position:relative;padding:10px 8px;border-right:1px solid var(--border);background:var(--background);font-size:13.5px}
+.as-tree ul{list-style:none;margin:0;padding:0}.as-tree ul ul{padding-left:14px;border-left:1px dashed var(--border);margin-left:11px}
+.as-tree .kids{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}.as-tree .kids>ul{overflow:hidden}
+.as-tree li[aria-expanded=true]>.kids{grid-template-rows:1fr}
+.as-tree button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;padding:5px 8px;border-radius:8px;cursor:pointer;color:var(--muted);position:relative;z-index:1;transition:color .2s}
+.as-tree button:hover,.as-tree [aria-selected=true]>button{color:var(--text)}.as-tree button:focus-visible{outline:2px solid var(--focus-ring)}
+.as-tree .chev{width:10px;transition:transform .35s var(--ease-back);display:inline-block;text-align:center}.as-tree li[aria-expanded=true]>button .chev{transform:rotate(90deg)}
+/* pixel icons from the AS mark: folders are the stair step, files a notched square */
+.as-tree .ic{width:13px;height:13px;flex:none;background:var(--primary);clip-path:polygon(0 25%,25% 25%,25% 50%,40% 50%,40% 66%,60% 66%,60% 82%,82% 82%,82% 100%,0 100%)}.as-tree .file .ic{background:var(--accent);clip-path:polygon(0 0,70% 0,100% 30%,100% 100%,0 100%)}
+.as-tree .bar{position:absolute;left:8px;right:8px;height:var(--h,28px);top:0;border-radius:8px;background:var(--primary-subtle);transform:translateY(var(--y,0));transition:transform .45s var(--ease-back),height .3s;pointer-events:none;box-shadow:inset 3px 0 0 var(--primary)}
+.as-code-view{position:relative;min-width:0;background:var(--gray-950);color:var(--gray-100)}
+.as-code-view .tab{display:flex;align-items:center;gap:8px;padding:10px 14px;font:12px ui-monospace,monospace;color:var(--gray-400);border-bottom:1px solid color-mix(in srgb,#fff 10%,transparent)}
+.as-code-view pre{margin:0;padding:16px;font:12.5px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto;min-height:220px;white-space:pre}
+.as-code-view pre[hidden]{display:none}.as-code-view pre.in{animation:as-code-in .45s var(--ease)}
+@keyframes as-code-in{from{opacity:0;transform:translateY(8px);filter:blur(3px)}}
+.as-code-view .k{color:var(--accent-300)}.as-code-view .s{color:#9fe0b0}.as-code-view .c{color:var(--gray-500)}.as-code-view .n{color:#f8c77a}
+
+/* 21. Pricing plans: the switch rolls every price to the other billing period, digit by digit */
+.as-plans{width:100%;max-width:980px;text-align:center}
+.as-plans .billing{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--border);border-radius:100px;background:var(--surface);font-size:14px;color:var(--muted);margin-bottom:28px}
+.as-plans .billing .on{color:var(--text);font-weight:600}
+.as-plans .save{font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:100px;background:var(--primary-subtle);color:var(--on-primary-subtle)}
+.as-plans .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+.as-plans .plan{display:flex;flex-direction:column;gap:14px;text-align:start;padding:24px;border-radius:22px;border:1px solid var(--border);background:var(--surface);transition:transform .45s var(--ease-back),box-shadow .45s var(--ease)}
+.as-plans .plan:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px var(--gray-950)}
+.as-plans .plan.featured{background:var(--text);color:var(--background);border-color:transparent;transform:scale(1.03)}.as-plans .plan.featured:hover{transform:scale(1.03) translateY(-4px)}
+.as-plans .plan h4{margin:0;font-size:17px;color:inherit}.as-plans .plan p{margin:0;font-size:13.5px;opacity:.72;color:inherit}.as-plans small{color:inherit;font-weight:400}
+.as-plans .price{display:flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}.as-plans .price .cur{font-size:22px;opacity:.6}.as-plans .price small{font-size:13px;opacity:.6}
+.as-plans ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid color-mix(in srgb,currentColor 15%,transparent);display:grid;gap:9px;font-size:13.5px}
+.as-plans li{display:flex;gap:10px;align-items:center;opacity:.85}.as-plans li:before{content:"";width:8px;height:8px;flex:none;background:var(--accent)}
+.as-plans .plan{position:relative}.as-plans .pmark{position:absolute;top:20px;inset-inline-end:20px;width:26px;height:26px}
+.as-plans .plan .pick{all:unset;box-sizing:border-box;text-align:center;padding:12px;border-radius:12px;border:1px solid var(--border);cursor:pointer;font-weight:600;transition:background .2s}
+.as-plans .plan .pick:hover{background:var(--primary-subtle)}.as-plans .plan.featured .pick{border-color:color-mix(in srgb,var(--background) 25%,transparent)}.as-plans .plan.featured .pick:hover{background:color-mix(in srgb,var(--background) 15%,transparent)}
+/* rolling digits */
+.as-roll{display:inline-flex;font-size:46px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.as-roll .dg{display:inline-block;height:1em;overflow:hidden;transition:width .5s var(--ease)}
+.as-roll .dg span{display:flex;flex-direction:column;align-items:flex-start;transition:transform .7s var(--ease-back);transition-delay:calc(var(--i,0)*60ms)}
+.as-roll .dg span i{font-style:normal;height:1em;line-height:1em;display:block}
+@media(max-width:760px){.as-code{grid-template-columns:1fr}.as-tree{border-right:0;border-bottom:1px solid var(--border)}.as-plans .plans{grid-template-columns:1fr}.as-plans .plan.featured{transform:none}}
+@media(prefers-reduced-motion:reduce){.as-tree .kids,.as-tree .bar,.as-tree .chev,.as-roll .dg span,.as-plans .plan{transition:none!important}.as-code-view pre.in{animation:none}}
+
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--background);color:var(--text);font:16px/1.5 Geist,system-ui,sans-serif;transition:background .3s,color .3s}
 a{color:inherit}h1,h2,h3,p{margin:0}p{color:var(--muted);text-wrap:pretty}
 :focus-visible{outline:3px solid var(--focus-ring);outline-offset:4px}button{font:inherit}
@@ -303,9 +346,9 @@ footer{border-top:1px solid var(--border);padding:32px 0 48px;color:var(--muted)
 <section class="hero" id="hero" aria-labelledby="title">
  <canvas id="field" aria-hidden="true"></canvas>
  <div class="wrap"><header><a class="logo" href="https://aboodiqtr.github.io/AS-Design-UI-Preview/"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="var(--primary)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path fill="var(--accent)" d="M7 7h2v2H7Z"/></svg>AS Design UI</a>
- <nav aria-label="Sections"><a href="#curves">Curves</a><a href="#buttons">Buttons</a><a href="#inputs">Inputs</a><a href="#text">Text</a><a href="#data">Data</a><a href="#cards">Cards</a><a href="#brand">Brand</a></nav></header></div>
+ <nav aria-label="Sections"><a href="#curves">Curves</a><a href="#buttons">Buttons</a><a href="#inputs">Inputs</a><a href="#text">Text</a><a href="#data">Data</a><a href="#cards">Cards</a><a href="#code">Code</a><a href="#pricing">Pricing</a><a href="#brand">Brand</a></nav></header></div>
  <div class="wrap copy"><h1 id="title" class="kinetic" aria-label="Motion, in one colour.">Motion, <span class="soft">in one colour.</span></h1>
- <p>Nineteen original motion presets for AS Design UI. Each one is drawn from your brand colour, follows light and dark mode, and rests when a visitor prefers less motion.</p>
+ <p>Twenty-one original motion presets for AS Design UI. Each one is drawn from your brand colour, follows light and dark mode, and rests when a visitor prefers less motion.</p>
  <div class="row"><a class="as-glow" href="#curves" style="text-decoration:none">Explore the library ↓</a><span class="hint"><i></i>Move across the pixels, click for a ripple</span></div></div>
 </section>
 <main class="wrap">
@@ -429,6 +472,8 @@ const S=[
   ['Card stack','Hover to fan the cards; click to send the top one to the back.','<div class="as-stack" role="button" tabindex="0" aria-label="Next card"><div style="background:linear-gradient(135deg,var(--brand-400),var(--brand-700))">Brand</div><div style="background:linear-gradient(135deg,var(--accent-300),var(--accent-700))">Accent</div><div style="background:linear-gradient(135deg,var(--gray-500),var(--gray-800))">Neutral</div></div>',0,6,'ink'],
   ['Flip card','Turns over in 3D on hover, click or Enter.','<div class="as-flip" aria-label="Brand card, flip for details"><div><div class="front"><span>AS Design UI</span><span>Brand card</span></div><div class="back"><span>One colour, two themes</span><small style="color:var(--muted)">Light and dark from the same seed</small></div></div></div>',0,6],
   ['Notifications','New messages spring in on top; older ones sink back.','<div><div class="as-notify" id="notes"></div><button class="as-trace" id="addNote" style="margin-top:8px">Send a notification</button></div>',0,12]]],
+ ["code","Code","Show code the way developers read it.",[["Code tree","Folders open smoothly, a bar slides to the file you pick, and its code fades in.","<div class=\"as-code\"><nav class=\"as-tree\" aria-label=\"Files\"><ul><li aria-expanded=\"true\"><button><b class=\"chev\">›</b><i class=\"ic\"></i>src</button><div class=\"kids\"><ul><li class=\"file\" data-file=\"palette\"><button><b class=\"chev\"></b><i class=\"ic\"></i>palette.js</button></li><li aria-expanded=\"true\"><button><b class=\"chev\">›</b><i class=\"ic\"></i>motion</button><div class=\"kids\"><ul><li class=\"file\" data-file=\"motion\"><button><b class=\"chev\"></b><i class=\"ic\"></i>as-motion.css</button></li></ul></div></li></ul></div></li><li aria-expanded=\"false\"><button><b class=\"chev\">›</b><i class=\"ic\"></i>figma</button><div class=\"kids\"><ul><li class=\"file\" data-file=\"plugin\"><button><b class=\"chev\"></b><i class=\"ic\"></i>code.js</button></li></ul></div></li><li class=\"file\" data-file=\"readme\"><button><b class=\"chev\"></b><i class=\"ic\"></i>README.md</button></li></ul></nav><div class=\"as-code-view\"><div class=\"tab\"><i aria-hidden=\"true\">●</i><span>palette.js</span></div><pre data-file=\"palette\">// One brand colour in, two complete themes out.\nexport function generatePalette(hex) {\n  const [l, c, h] = toOklch(hex)\n  const brand = scale(h, c)          // 50 ... 950\n  const accent = scale(h + 0.65, c)  // about 37 degrees away\n  return { brand, accent, light: roles(false), dark: roles(true) }\n}</pre><pre data-file=\"motion\" hidden>/* One curve moves everything. */\n:root {\n  --ease: cubic-bezier(.22, 1, .36, 1);\n  --ease-back: cubic-bezier(.34, 1.36, .64, 1);\n}\n.as-switch:after { transition: transform .45s var(--ease-back) }</pre><pre data-file=\"plugin\" hidden>// Figma: prototypes use the same curve as the web.\nconst EASE = { type: \"CUSTOM_CUBIC_BEZIER\",\n  easingFunctionCubicBezier: { x1: 0.22, y1: 1, x2: 0.36, y2: 1 } }\nawait wire(themeButton, otherMode, \"ON_CLICK\", \"NAVIGATE\", 0.45)</pre><pre data-file=\"readme\" hidden># AS Design UI\nBuild a light and dark website theme from one brand colour.\n1. Pick a colour   2. Preview both modes   3. Export CSS</pre></div></div>",0,12,"ink"]]],
+ ["pricing","Pricing","Numbers that change in place instead of jumping.",[["Pricing plans","The switch rolls every price to the other billing period, digit by digit.","<div class=\"as-plans\"><div class=\"billing\"><span data-period=\"monthly\">Monthly</span><button class=\"as-switch\" aria-checked=\"true\" aria-label=\"Yearly billing\"></button><span data-period=\"yearly\">Yearly</span><span class=\"save\">Save 20%</span></div><div class=\"plans\"><div class=\"plan\"><h4>Starter</h4><p>A first site in one colour</p><div class=\"price\"><span class=\"cur\">$</span><span class=\"as-roll\" data-prefix=\"$\" data-monthly=\"29\" data-yearly=\"23\">23</span><small>/month</small></div><button class=\"pick\">Choose Starter</button><ul><li>Light and dark themes</li><li>Website Starter</li><li>Export CSS</li></ul></div><div class=\"plan featured\"><svg class=\"pmark\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path fill=\"var(--primary)\" d=\"M0 4h4v4h2v2.5h4V13h3v3H0Z\"/><path fill=\"currentColor\" d=\"M16 12h-4V8h-2V5.5H6V3H3V0h13Z\"/><path fill=\"var(--accent)\" d=\"M7 7h2v2H7Z\"/></svg><h4>Studio</h4><p>For teams shipping often</p><div class=\"price\"><span class=\"cur\">$</span><span class=\"as-roll\" data-prefix=\"$\" data-monthly=\"59\" data-yearly=\"47\">47</span><small>/month</small></div><button class=\"pick\">Choose Studio</button><ul><li>Everything in Starter</li><li>Motion Library</li><li>Figma plugin and prototypes</li></ul></div><div class=\"plan\"><h4>Agency</h4><p>For many brands at once</p><div class=\"price\"><span class=\"cur\">$</span><span class=\"as-roll\" data-prefix=\"$\" data-monthly=\"99\" data-yearly=\"79\">79</span><small>/month</small></div><button class=\"pick\">Choose Agency</button><ul><li>Everything in Studio</li><li>Unlimited brand presets</li><li>Priority support</li></ul></div></div></div>",0,12]]],
  ['brand','Brand','Motion for the identity itself.',[
   ['Logo build','The pixel mark assembles from its three parts.','<svg class="as-logo" viewBox="0 0 16 16" aria-label="AS logo"><path class="a" fill="var(--primary)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path class="b" fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path class="c" fill="var(--accent)" d="M7 7h2v2H7Z"/></svg>',1,4,'ink'],
   ['Haze','Slow brand-coloured light behind content. Decorative; it stops for reduced motion.','<div class="as-haze" style="width:100%;height:170px;border-radius:20px;display:grid;place-items:center"><b>Haze background</b></div>',0,8]]]
@@ -525,7 +570,7 @@ window.field=(()=>{
  hero.addEventListener('pointerleave',()=>letters.forEach(l=>l.style.setProperty('--wg',500)))
 })()
 
-const presets=[['AS Design UI','#332d52'],['Ocean Depths','#2d8b8b'],['Sunset Boulevard','#e76f51'],['Forest Canopy','#2d4a2b'],['Modern Minimalist','#36454f'],['Golden Hour','#c1666b'],['Arctic Frost','#4a6fa5'],['Desert Rose','#b87d6d'],['Tech Innovation','#0066ff'],['Botanical Garden','#4a7c59'],['Midnight Galaxy','#4a4e8f']]
+const presets=[['AS Logo','#1016da'],['AS Design UI','#332d52'],['Ocean Depths','#2d8b8b'],['Sunset Boulevard','#e76f51'],['Forest Canopy','#2d4a2b'],['Modern Minimalist','#36454f'],['Golden Hour','#c1666b'],['Arctic Frost','#4a6fa5'],['Desert Rose','#b87d6d'],['Tech Innovation','#0066ff'],['Botanical Garden','#4a7c59'],['Midnight Galaxy','#4a4e8f']]
 for(const [name,hex] of presets){const b=document.createElement('button');b.type='button';b.dataset.hex=hex;b.style.setProperty('--c',hex);b.title=name;b.setAttribute('aria-label',name+' preset');b.onclick=()=>vt(()=>{$('picker').value=hex;draw()});document.querySelector('.presets').append(b)}
 $('picker').oninput=draw
 $('mode').onclick=e=>{const go=()=>{dark=!dark;draw()};if(reduceMotion||!document.startViewTransition)return go();const r=e.currentTarget.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));document.startViewTransition(go).ready.then(()=>root.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},{duration:650,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)'}))}
@@ -622,7 +667,40 @@ all('.as-fab').forEach(f=>{const b=f.querySelector('button'),items=all('a',f);co
 // Compare slider
 all('.as-compare input').forEach(r=>{const set=()=>r.parentElement.style.setProperty('--split',r.value+'%');r.addEventListener('input',set);set()})
 
-window.ASMotion={play,replay,push,scramble}
+
+// Code tree: folders open and close, a bar slides to the selected file, its code fades in
+function hl(code){
+ const esc=code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+ return esc.replace(/(\/\/[^\n]*)|('[^'\n]*'|"[^"\n]*"|`[^`]*`)|\b(import|from|export|default|function|const|let|return|type|interface|async|await|new|if|else)\b|\b(\d+)\b/g,(m,c,str,k,n)=>c?'<span class="c">'+c+'</span>':str?'<span class="s">'+str+'</span>':k?'<span class="k">'+k+'</span>':'<span class="n">'+n+'</span>')
+}
+all('.as-code').forEach(box=>{
+ const tree=box.querySelector('.as-tree'),bar=document.createElement('i'),tab=box.querySelector('.tab span')
+ bar.className='bar';tree.prepend(bar)
+ all('pre',box).forEach(pre=>{pre.innerHTML=hl(pre.textContent)})
+ const place=()=>{const sel=tree.querySelector('[aria-selected=true]>button');if(!sel)return;const t=tree.getBoundingClientRect(),r=sel.getBoundingClientRect();bar.style.setProperty('--y',(r.top-t.top)+'px');bar.style.setProperty('--h',r.height+'px')}
+ const show=li=>{all('[aria-selected]',tree).forEach(x=>x.setAttribute('aria-selected','false'));li.setAttribute('aria-selected','true')
+  const id=li.dataset.file;all('pre',box).forEach(pre=>{const on=pre.dataset.file===id;pre.hidden=!on;if(on&&!reduce){pre.classList.remove('in');void pre.offsetWidth;pre.classList.add('in')}})
+  if(tab)tab.textContent=li.querySelector('button').textContent.trim();place()}
+ all('li',tree).forEach(li=>{li.setAttribute('role','treeitem');const b=li.querySelector(':scope>button')
+  b.addEventListener('click',()=>{if(li.hasAttribute('aria-expanded')){li.setAttribute('aria-expanded',String(li.getAttribute('aria-expanded')!=='true'));const t0=performance.now();const follow=()=>{place();if(performance.now()-t0<450)requestAnimationFrame(follow)};follow()}else show(li)})})
+ tree.setAttribute('role','tree')
+ const first=tree.querySelector('[aria-selected=true]')||tree.querySelector('li[data-file]');if(first)show(first)
+ addEventListener('resize',place)
+})
+
+// Pricing plans: prices roll digit by digit when the billing period changes
+function roll(el,value){
+ const text=String(value);el.setAttribute('aria-label',(el.dataset.prefix||'')+text)
+ if(el.children.length!==text.length){el.innerHTML='';[...text].forEach((_,i)=>{const d=document.createElement('span');d.className='dg';d.setAttribute('aria-hidden','true');d.innerHTML='<span style="--i:'+i+'">'+'0123456789'.split('').map(n=>'<i>'+n+'</i>').join('')+'</span>';el.append(d)})}
+ ;[...el.children].forEach((d,i)=>{const n=Number(text[i]);d.firstChild.style.transform='translateY('+(-n*10)+'%)';d.style.width=d.firstChild.children[n].getBoundingClientRect().width+'px'})
+}
+all('.as-plans').forEach(box=>{
+ const sw=box.querySelector('.as-switch'),labels=all('.billing [data-period]',box)
+ const set=yearly=>{labels.forEach(l=>l.classList.toggle('on',(l.dataset.period==='yearly')===yearly));all('.as-roll',box).forEach(r=>roll(r,yearly?r.dataset.yearly:r.dataset.monthly))}
+ set(sw.getAttribute('aria-checked')==='true')
+ sw.addEventListener('click',()=>requestAnimationFrame(()=>set(sw.getAttribute('aria-checked')==='true')))
+})
+window.ASMotion={play,replay,push,scramble,roll,highlight:hl}
 })()
 
 </script>

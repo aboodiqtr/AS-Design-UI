@@ -1,0 +1,85 @@
+"""Puts the Motion Library into Website Starter.html, so the theme preview and the motion
+presets are one page with one theme bar.
+
+It fills three marked blocks in Website Starter.html from the motion sources:
+  /*@@MOTION-CSS*/ ... /*@@END-MOTION-CSS*/   motion/as-motion.css + the section styles below
+  <!--@@MOTION-HTML--> ... <!--@@END-MOTION-HTML-->   the Motion section
+  /*@@MOTION-JS*/ ... /*@@END-MOTION-JS*/     the section builder + motion/as-motion.js
+Run after editing motion/as-motion.css, motion/as-motion.js or this file: python3 src/sync_motion.py
+"""
+import pathlib, re
+
+here = pathlib.Path(__file__).resolve().parent.parent
+page = here / 'Website Starter.html'
+s = page.read_text(encoding='utf-8')
+template = (here / 'src/motion-library.template.html').read_text(encoding='utf-8')
+
+# the curve lab and the preset catalogue are shared with the standalone Motion Library page
+start = template.index('// ---------- curve lab ----------')
+end = template.index('// ---------- pixel field')
+builder = template[start:end]
+
+SECTION_CSS = r'''
+/* the Motion section: one page with the theme preview, sharing its theme bar */
+#motion{border-top:1px solid var(--border);padding-top:36px}
+#motion .lab-head{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end}
+#motion h2.big{font-size:clamp(34px,5vw,60px);font-weight:500;letter-spacing:-.05em;line-height:1}
+#motion .lab-head p{font-size:17px;max-width:46ch}
+.curves{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.curve{border:1px solid var(--border);border-radius:28px;background:var(--surface);padding:22px;display:flex;flex-direction:column;gap:14px;cursor:pointer;text-align:start;color:inherit;min-height:0;font-weight:400}
+.curve:hover{border-color:var(--focus-ring)}.curve svg{width:100%;aspect-ratio:1.25;overflow:visible}
+.curve .grid{display:block;margin:0}.curve .grid line{stroke:var(--border);stroke-width:1}.curve .path{fill:none;stroke:var(--primary);stroke-width:3;stroke-linecap:round}
+.curve .handle{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4}.curve .knob{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}.curve .dot{fill:var(--accent)}
+.curve .track{position:relative;height:34px;border-radius:100px;background:var(--primary-subtle)}
+.curve .track b{position:absolute;top:5px;left:5px;width:24px;height:24px;border-radius:8px;background:var(--primary);transform:translateX(calc(var(--p,0)*(var(--tw,200px) - 34px)))}
+.curve h3{font-size:20px;margin:0;font-weight:600}.curve code{font:13px ui-monospace,monospace;color:var(--muted)}.curve p{margin:4px 0 0;font-size:15px}
+.cat{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:56px}
+.cat-head{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:6px}
+.cat-head h2{font-size:clamp(26px,3.4vw,40px);font-weight:500;letter-spacing:-.04em}.cat-head p{max-width:40ch;text-align:end}
+.tile{grid-column:span var(--span,4);display:flex;flex-direction:column;border-radius:24px;overflow:hidden;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.tile[data-tone=ink]{border-color:transparent}
+.stage{flex:1;min-height:240px;display:grid;place-items:center;padding:32px 22px;background:radial-gradient(120% 90% at 20% 0%,color-mix(in srgb,var(--primary-subtle) 70%,transparent),transparent 60%),var(--background);color:var(--text)}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 14px 14px 20px;border-top:1px solid var(--border)}
+.meta h3{font-size:16px;margin:0}.meta p{font-size:13.5px;margin:2px 0 0}.meta .row{display:flex;gap:6px;flex:none}
+.meta .row button{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;background:var(--background);display:grid;place-items:center}.meta .row svg{width:17px;height:17px}
+#motion button.as-switch,#motion .as-fab>button,#motion .as-search button{min-height:0}
+#motion .as-search input{padding:0 6px;min-height:0;border:0;background:none}
+#motion .as-compare input{padding:0;border:0}
+.mini{padding:16px;border-radius:14px;height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;background:var(--background);color:var(--text)}
+.mini b{font-size:15px}.mini span{font-size:12px;color:var(--muted)}.mini em{font-style:normal;font-size:12px;font-weight:600;background:var(--primary);color:var(--on-primary);padding:6px 12px;border-radius:100px}
+.stage .as-cascade,.stage .as-scramble{font-size:clamp(30px,4vw,48px);font-weight:600;letter-spacing:-.04em;text-align:center;line-height:1.05}
+.stage .hl{font-size:clamp(22px,3vw,34px);font-weight:500;letter-spacing:-.03em;line-height:1.35;text-align:center;max-width:24ch;margin:0;color:var(--text)}
+.chart{width:100%;max-width:420px}.stage .as-compare{max-width:560px}
+@media(max-width:900px){#motion .lab-head{grid-template-columns:1fr}.curves{grid-template-columns:1fr}.cat-head{flex-direction:column;align-items:start}.cat-head p{text-align:start}.tile{grid-column:1/-1}}
+'''
+
+SECTION_HTML = '''<section id=motion aria-labelledby=motion-title><div class=lab-head><h2 class=big id=motion-title>Motion, in one colour.</h2><p>Twenty-one original motion presets and the three curves behind them. They follow the brand colour and mode you pick above, and rest when a visitor prefers less motion.</p></div>
+<div class=curves id=curveList></div><div id=sections></div></section>
+'''
+
+SECTION_JS = 'const reduceMotion=reduce\n' + builder.replace("document.createElement('article');t.className='tile'", "document.createElement('div');t.className='tile'").replace("document.createElement('section');sec.className='cat'", "document.createElement('div');sec.className='cat'") + r'''
+// the shared theme bar also styles the inverted tiles and the light/dark compare
+{const setVars=(el,o)=>{for(const [k,v] of Object.entries(o))el.style.setProperty('--'+k,v)}
+ const tones=()=>{all('.tile[data-tone=ink]').forEach(el=>setVars(el,dark?p.light:p.dark));all('.as-compare .side.light').forEach(el=>setVars(el,p.light));all('.as-compare .side.dark').forEach(el=>setVars(el,p.dark))}
+ const d1=draw;draw=()=>{d1();tones()};tones()}
+''' + (here / 'motion/as-motion.js').read_text(encoding='utf-8') + r'''
+{const notes=[['Payment received','COSMALINE · 240 QAR'],['New message','Sara: Loved the new theme!'],['Build passed','Website Starter · main'],['Export ready','AS-Design-UI.css for both themes']];let ni=0
+ $('addNote').onclick=()=>{const [t,b]=notes[ni++%notes.length];ASMotion.push($('notes'),t,b)};ASMotion.push($('notes'),'Welcome','Press the button to send another')
+ all('.as-stack').forEach(s=>s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();s.click()}}))}
+'''
+
+def fill(text, start, end, body, anchor=None, before=True):
+    if start in text:
+        i = text.index(start) + len(start); j = text.index(end)
+        return text[:i] + body + text[j:]
+    assert anchor and text.count(anchor) == 1, anchor
+    block = start + body + end
+    return text.replace(anchor, block + anchor if before else anchor + block)
+
+css = (here / 'motion/as-motion.css').read_text(encoding='utf-8') + SECTION_CSS
+s = fill(s, '/*@@MOTION-CSS*/', '/*@@END-MOTION-CSS*/', '\n' + css + '\n', anchor='\n</style>')
+s = fill(s, '<!--@@MOTION-HTML-->', '<!--@@END-MOTION-HTML-->', '\n' + SECTION_HTML, anchor='<section id=contact')
+s = fill(s, '/*@@MOTION-JS*/', '/*@@END-MOTION-JS*/', '\n' + SECTION_JS + '\n', anchor='\n</script></body></html>')
+assert '</script' not in SECTION_JS.lower()
+page.write_text(s, encoding='utf-8')
+print('Updated Website Starter.html', len(s.encode()), 'bytes')

@@ -211,11 +211,218 @@ body{overflow-x:clip}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .pixel-slot{min-height:420px}
 .hero h1 .w{display:inline-block;white-space:nowrap}.hero h1 .l{display:inline-block;font-variation-settings:'wght' var(--wg,500);transition:font-variation-settings .5s var(--ease)}
-@media(max-width:850px){.hero{min-height:auto;padding-top:32px}.pixel-slot{min-height:280px;order:-1}}
+@media(max-width:850px){.hero{min-height:auto;padding-top:32px}.pixel-slot{min-height:280px;order:-1}}/*@@MOTION-CSS*/
+/* AS Design UI · Motion extras
+   Original motion presets for AS Design UI. Every colour comes from the theme tokens,
+   so each preset follows the brand colour and light/dark mode.
+   Add the class to an element, include as-motion.js, and the preset plays when it
+   scrolls into view (or on the action it answers). Reduced motion shows the end state. */
+:root{--ease:cubic-bezier(.22,1,.36,1);--ease-back:cubic-bezier(.34,1.36,.64,1);--ease-spring:cubic-bezier(.5,1.6,.4,.9)}
+@property --as-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
+
+/* 1. Glow button: a soft light follows the pointer across the button */
+.as-glow{position:relative;isolation:isolate;overflow:hidden;background:var(--primary);color:var(--on-primary);border:0;border-radius:100px;padding:14px 26px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 10px 30px -12px var(--primary);transition:box-shadow .4s var(--ease),transform .3s var(--ease)}
+.as-glow:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120px circle at var(--gx,50%) var(--gy,50%),color-mix(in srgb,var(--brand-200) 70%,transparent),transparent 70%);opacity:0;transition:opacity .3s}
+.as-glow:hover{box-shadow:0 14px 40px -10px var(--primary)}.as-glow:hover:before{opacity:1}.as-glow:active{transform:scale(.97)}
+
+/* 2. Trace button: a light runs around the border on hover */
+.as-trace{position:relative;border:0;border-radius:100px;padding:14px 26px;font:inherit;font-weight:600;color:var(--text);cursor:pointer;background:linear-gradient(var(--surface),var(--surface)) padding-box,conic-gradient(from var(--as-angle),var(--border) 0 70%,var(--focus-ring) 82%,var(--accent) 90%,var(--border) 100%) border-box;border:2px solid transparent}
+.as-trace:hover,.as-trace:focus-visible{animation:as-trace 1.6s linear infinite}
+@keyframes as-trace{to{--as-angle:360deg}}
+
+/* 3. Confirm button: idle → working → done, then back */
+.as-confirm{position:relative;display:inline-grid;place-items:center;min-width:180px;height:50px;border:0;border-radius:100px;background:var(--primary);color:var(--on-primary);font:inherit;font-weight:600;cursor:pointer;transition:min-width .45s var(--ease),background .3s}
+.as-confirm>*{grid-area:1/1;transition:opacity .25s,transform .35s var(--ease-back)}
+.as-confirm .spin,.as-confirm .done{opacity:0;transform:scale(.6)}
+.as-confirm .spin{width:20px;height:20px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--on-primary) 30%,transparent);border-top-color:var(--on-primary);animation:as-spin .7s linear infinite}
+.as-confirm .done{width:24px;height:24px}.as-confirm .done path{stroke:var(--on-primary);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .45s var(--ease) .1s}
+.as-confirm[data-state=busy],.as-confirm[data-state=done]{min-width:50px}
+.as-confirm[data-state=busy] .label,.as-confirm[data-state=done] .label{opacity:0;transform:scale(.8)}
+.as-confirm[data-state=busy] .spin{opacity:1;transform:none}
+.as-confirm[data-state=done]{background:var(--success);color:var(--on-success)}.as-confirm[data-state=done] .done{opacity:1;transform:none}.as-confirm[data-state=done] .done path{stroke:var(--on-success);stroke-dashoffset:0}
+@keyframes as-spin{to{rotate:360deg}}
+
+/* 4. Switch: the knob stretches as it travels, the track fills with the brand */
+.as-switch{position:relative;width:64px;height:36px;border-radius:100px;border:0;padding:0;background:var(--border);cursor:pointer;transition:background .35s var(--ease)}
+.as-switch:after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:100px;background:var(--surface);box-shadow:0 2px 6px color-mix(in srgb,var(--gray-950) 25%,transparent);transition:transform .45s var(--ease-back),width .2s var(--ease)}
+.as-switch:active:after{width:36px}
+.as-switch[aria-checked=true]{background:var(--primary)}.as-switch[aria-checked=true]:after{transform:translateX(28px)}
+.as-switch[aria-checked=true]:active:after{transform:translateX(20px)}
+html[dir=rtl] .as-switch:after{left:auto;right:4px}html[dir=rtl] .as-switch[aria-checked=true]:after{transform:translateX(-28px)}
+
+/* 5. Scramble: letters decode into the text (as-motion.js) */
+.as-scramble{font-variant-numeric:tabular-nums}.as-scramble .glyph{color:var(--focus-ring);opacity:.7}
+
+/* 6. Cascade: each letter rises out of a soft blur (as-motion.js splits the text) */
+.as-cascade .ch{display:inline-block;white-space:pre}
+.as-cascade.play .ch{animation:as-rise .7s var(--ease) backwards;animation-delay:calc(var(--i)*28ms)}
+@keyframes as-rise{from{opacity:0;transform:translateY(.5em) rotate(6deg);filter:blur(6px)}}
+
+/* 7. Highlight: a marker sweeps behind the words */
+.as-highlight{background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 38%,transparent),color-mix(in srgb,var(--primary) 30%,transparent)) no-repeat 0 88%/0% 42%;transition:background-size .9s var(--ease) .15s;padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.as-highlight.play{background-size:100% 42%}
+
+/* 8. Progress ring: the ring draws while the number counts up */
+.as-ring{position:relative;width:132px;aspect-ratio:1;display:grid;place-items:center}
+.as-ring svg{position:absolute;inset:0;rotate:-90deg}.as-ring circle{fill:none;stroke-width:10;stroke-linecap:round}
+.as-ring .track{stroke:var(--primary-subtle)}.as-ring .bar{stroke:var(--primary);stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s var(--ease)}
+.as-ring.play .bar{stroke-dashoffset:calc(1 - var(--value)/100)}
+.as-ring strong{font-size:30px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+/* 9. Loader: three pills breathe in the brand scale */
+.as-loader{display:inline-flex;gap:6px;align-items:end;height:36px}
+.as-loader i{width:10px;height:100%;border-radius:10px;background:var(--brand-400);animation:as-bars 1s var(--ease) infinite alternate}
+.as-loader i:nth-child(2){background:var(--brand-600);animation-delay:.15s}.as-loader i:nth-child(3){background:var(--accent);animation-delay:.3s}
+@keyframes as-bars{from{transform:scaleY(.3)}}
+
+/* 10. Bar chart: bars grow one after another, values count with them */
+.as-bars{display:flex;align-items:end;gap:10px;height:150px}
+.as-bars div{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;height:100%;font-size:12px;color:var(--muted)}
+.as-bars b{width:100%;height:calc(var(--v)*1%);border-radius:10px 10px 4px 4px;background:linear-gradient(var(--brand-300),var(--primary));transform-origin:bottom;transform:scaleY(0);transition:transform .9s var(--ease-back);transition-delay:calc(var(--i)*90ms)}
+.as-bars div:last-child b{background:linear-gradient(var(--accent-200),var(--accent))}
+.as-bars.play b{transform:none}
+
+/* 11. Line chart: the line draws itself, then the area fades in */
+.as-line{width:100%;height:150px}.as-line .stroke{fill:none;stroke:var(--primary);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease)}
+.as-line .area{fill:var(--primary-subtle);opacity:0;transition:opacity .8s var(--ease) 1s}.as-line .dot{fill:var(--surface);stroke:var(--accent);stroke-width:3;opacity:0;transition:opacity .3s 1.5s}
+.as-line.play .stroke{stroke-dashoffset:0}.as-line.play .area{opacity:.8}.as-line.play .dot{opacity:1}
+
+/* 12. Card stack: cards fan on hover; a click sends the top card to the back */
+.as-stack{position:relative;width:200px;height:130px;cursor:pointer;perspective:800px}
+.as-stack>*{position:absolute;inset:0;border-radius:18px;border:1px solid color-mix(in srgb,#fff 25%,transparent);padding:16px;color:var(--on-primary);font-weight:600;box-shadow:0 14px 30px -14px var(--brand-950);transform:translateY(calc(var(--d)*-10px)) scale(calc(1 - var(--d)*.06));z-index:calc(10 - var(--d));transition:transform .55s var(--ease-back),opacity .3s}
+.as-stack:hover>*{transform:translateY(calc(var(--d)*-18px)) rotate(calc(var(--d)*-4deg)) scale(calc(1 - var(--d)*.05))}
+.as-stack>.out{transform:translateY(60px) rotate(8deg) scale(.9);opacity:0}
+
+/* 13. Flip card: turns over in 3D on hover or focus */
+.as-flip{width:200px;height:130px;perspective:900px;cursor:pointer}
+.as-flip>div{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s var(--ease-back)}
+.as-flip:hover>div,.as-flip:focus-visible>div,.as-flip.on>div{transform:rotateY(180deg)}
+.as-flip>div>*{position:absolute;inset:0;border-radius:18px;padding:16px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between;font-weight:600}
+.as-flip .front{background:linear-gradient(135deg,var(--brand-500),var(--brand-800));color:#fff}.as-flip .back{background:var(--surface);border:1px solid var(--border);color:var(--text);transform:rotateY(180deg)}
+
+/* 14. Notifications: new ones spring in on top, older ones sink back */
+.as-notify{position:relative;width:min(300px,100%);height:150px}
+.as-notify .note{position:absolute;inset:0 0 auto;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px);border:1px solid var(--border);box-shadow:0 12px 30px -16px var(--gray-950);transform:translateY(calc(var(--d)*14px)) scale(calc(1 - var(--d)*.06));opacity:calc(1 - var(--d)*.3);z-index:calc(10 - var(--d));transition:transform .5s var(--ease-back),opacity .4s;animation:as-drop .6s var(--ease-back) backwards}
+.as-notify .note i{width:34px;height:34px;border-radius:10px;background:var(--gradient-vivid);flex:none}.as-notify .note small{display:block;color:var(--muted);font-size:13px}
+@keyframes as-drop{from{transform:translateY(-40px) scale(.9);opacity:0}}
+
+/* 15. Search reveal: the icon opens into a field */
+.as-search{display:inline-flex;align-items:center;height:48px;width:48px;border-radius:100px;border:1px solid var(--border);background:var(--surface);overflow:hidden;transition:width .55s var(--ease-back),border-color .3s}
+.as-search button{flex:none;width:46px;height:46px;border:0;background:none;color:var(--text);cursor:pointer;display:grid;place-items:center}
+.as-search input{flex:1;min-width:0;border:0;background:none;font:inherit;color:var(--text);outline:none;opacity:0;transition:opacity .3s .15s}
+.as-search.open{width:260px;border-color:var(--focus-ring)}.as-search.open input{opacity:1}
+
+/* 16. Action menu: the plus turns into a close and the actions fly out */
+.as-fab{position:relative;width:56px;height:56px}
+.as-fab>button{position:absolute;inset:0;border-radius:50%;border:0;background:var(--primary);color:var(--on-primary);font-size:26px;cursor:pointer;z-index:2;transition:rotate .45s var(--ease-back);box-shadow:0 10px 24px -10px var(--primary)}
+.as-fab a{position:absolute;inset:8px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--border);color:var(--text);text-decoration:none;font-size:16px;transform:none;opacity:0;transition:transform .5s var(--ease-back),opacity .25s;transition-delay:calc(var(--i)*50ms)}
+.as-fab.open>button{rotate:135deg}.as-fab.open a{opacity:1;transform:rotate(var(--r)) translateY(-78px) rotate(calc(var(--r)*-1))}
+
+/* 17. Compare: drag the divider to compare the light and dark theme */
+.as-compare{position:relative;width:100%;max-width:340px;aspect-ratio:1.6;border-radius:18px;overflow:hidden;border:1px solid var(--border);--split:50%}
+.as-compare>.side{position:absolute;inset:0}.as-compare>.side.dark{clip-path:inset(0 0 0 var(--split))}
+.as-compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:3}
+.as-compare .handle{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:var(--focus-ring);z-index:2;pointer-events:none}
+.as-compare .handle:after{content:"⇆";position:absolute;top:50%;left:50%;translate:-50% -50%;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--on-primary);font-size:15px}
+
+/* 18. Logo build: the pixel mark assembles from its three parts */
+.as-logo{width:96px;height:96px;overflow:visible}
+.as-logo path{transition:transform .9s var(--ease-back),opacity .4s}
+.as-logo .a{transform:translate(-6px,6px);opacity:0}.as-logo .b{transform:translate(6px,-6px);opacity:0;transition-delay:.12s}.as-logo .c{transform:scale(0);transform-origin:8px 8px;transform-box:view-box;opacity:0;transition-delay:.5s}
+.as-logo.play path{transform:none;opacity:1}
+
+/* 19. Haze: slow brand-coloured light drifting behind content (decorative) */
+.as-haze{position:relative;isolation:isolate;overflow:hidden}
+.as-haze:before,.as-haze:after{content:"";position:absolute;z-index:-1;width:60%;aspect-ratio:1;border-radius:50%;filter:blur(40px);opacity:.55;animation:as-drift 14s ease-in-out infinite alternate}
+.as-haze:before{background:var(--brand-300);top:-20%;left:-10%}.as-haze:after{background:var(--accent-300);bottom:-25%;right:-10%;animation-delay:-7s}
+@keyframes as-drift{50%{transform:translate(30%,20%) scale(1.15)}to{transform:translate(10%,-10%) scale(.9)}}
+
+@media(prefers-reduced-motion:reduce){
+ .as-glow,.as-glow:before,.as-trace,.as-switch:after,.as-bars b,.as-line *,.as-ring .bar,.as-highlight,.as-stack>*,.as-flip>div,.as-notify .note,.as-search,.as-fab a,.as-fab>button,.as-logo path,.as-confirm,.as-confirm>*{transition:none!important;animation:none!important}
+ .as-cascade.play .ch,.as-trace:hover,.as-haze:before,.as-haze:after{animation:none!important}
+ .as-loader i{animation-duration:2.4s}
+}
+
+/* 20. Code tree: folders open smoothly, a bar slides to the selected file, the code fades in */
+.as-code{display:grid;grid-template-columns:minmax(170px,220px) 1fr;width:100%;max-width:760px;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--surface);text-align:start;direction:ltr}
+.as-tree{position:relative;padding:10px 8px;border-right:1px solid var(--border);background:var(--background);font-size:13.5px}
+.as-tree ul{list-style:none;margin:0;padding:0}.as-tree ul ul{padding-left:14px;border-left:1px dashed var(--border);margin-left:11px}
+.as-tree .kids{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}.as-tree .kids>ul{overflow:hidden}
+.as-tree li[aria-expanded=true]>.kids{grid-template-rows:1fr}
+.as-tree button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;padding:5px 8px;border-radius:8px;cursor:pointer;color:var(--muted);position:relative;z-index:1;transition:color .2s}
+.as-tree button:hover,.as-tree [aria-selected=true]>button{color:var(--text)}.as-tree button:focus-visible{outline:2px solid var(--focus-ring)}
+.as-tree .chev{width:10px;transition:transform .35s var(--ease-back);display:inline-block;text-align:center}.as-tree li[aria-expanded=true]>button .chev{transform:rotate(90deg)}
+/* pixel icons from the AS mark: folders are the stair step, files a notched square */
+.as-tree .ic{width:13px;height:13px;flex:none;background:var(--primary);clip-path:polygon(0 25%,25% 25%,25% 50%,40% 50%,40% 66%,60% 66%,60% 82%,82% 82%,82% 100%,0 100%)}.as-tree .file .ic{background:var(--accent);clip-path:polygon(0 0,70% 0,100% 30%,100% 100%,0 100%)}
+.as-tree .bar{position:absolute;left:8px;right:8px;height:var(--h,28px);top:0;border-radius:8px;background:var(--primary-subtle);transform:translateY(var(--y,0));transition:transform .45s var(--ease-back),height .3s;pointer-events:none;box-shadow:inset 3px 0 0 var(--primary)}
+.as-code-view{position:relative;min-width:0;background:var(--gray-950);color:var(--gray-100)}
+.as-code-view .tab{display:flex;align-items:center;gap:8px;padding:10px 14px;font:12px ui-monospace,monospace;color:var(--gray-400);border-bottom:1px solid color-mix(in srgb,#fff 10%,transparent)}
+.as-code-view pre{margin:0;padding:16px;font:12.5px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto;min-height:220px;white-space:pre}
+.as-code-view pre[hidden]{display:none}.as-code-view pre.in{animation:as-code-in .45s var(--ease)}
+@keyframes as-code-in{from{opacity:0;transform:translateY(8px);filter:blur(3px)}}
+.as-code-view .k{color:var(--accent-300)}.as-code-view .s{color:#9fe0b0}.as-code-view .c{color:var(--gray-500)}.as-code-view .n{color:#f8c77a}
+
+/* 21. Pricing plans: the switch rolls every price to the other billing period, digit by digit */
+.as-plans{width:100%;max-width:980px;text-align:center}
+.as-plans .billing{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--border);border-radius:100px;background:var(--surface);font-size:14px;color:var(--muted);margin-bottom:28px}
+.as-plans .billing .on{color:var(--text);font-weight:600}
+.as-plans .save{font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:100px;background:var(--primary-subtle);color:var(--on-primary-subtle)}
+.as-plans .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+.as-plans .plan{display:flex;flex-direction:column;gap:14px;text-align:start;padding:24px;border-radius:22px;border:1px solid var(--border);background:var(--surface);transition:transform .45s var(--ease-back),box-shadow .45s var(--ease)}
+.as-plans .plan:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px var(--gray-950)}
+.as-plans .plan.featured{background:var(--text);color:var(--background);border-color:transparent;transform:scale(1.03)}.as-plans .plan.featured:hover{transform:scale(1.03) translateY(-4px)}
+.as-plans .plan h4{margin:0;font-size:17px;color:inherit}.as-plans .plan p{margin:0;font-size:13.5px;opacity:.72;color:inherit}.as-plans small{color:inherit;font-weight:400}
+.as-plans .price{display:flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}.as-plans .price .cur{font-size:22px;opacity:.6}.as-plans .price small{font-size:13px;opacity:.6}
+.as-plans ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid color-mix(in srgb,currentColor 15%,transparent);display:grid;gap:9px;font-size:13.5px}
+.as-plans li{display:flex;gap:10px;align-items:center;opacity:.85}.as-plans li:before{content:"";width:8px;height:8px;flex:none;background:var(--accent)}
+.as-plans .plan{position:relative}.as-plans .pmark{position:absolute;top:20px;inset-inline-end:20px;width:26px;height:26px}
+.as-plans .plan .pick{all:unset;box-sizing:border-box;text-align:center;padding:12px;border-radius:12px;border:1px solid var(--border);cursor:pointer;font-weight:600;transition:background .2s}
+.as-plans .plan .pick:hover{background:var(--primary-subtle)}.as-plans .plan.featured .pick{border-color:color-mix(in srgb,var(--background) 25%,transparent)}.as-plans .plan.featured .pick:hover{background:color-mix(in srgb,var(--background) 15%,transparent)}
+/* rolling digits */
+.as-roll{display:inline-flex;font-size:46px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.as-roll .dg{display:inline-block;height:1em;overflow:hidden;transition:width .5s var(--ease)}
+.as-roll .dg span{display:flex;flex-direction:column;align-items:flex-start;transition:transform .7s var(--ease-back);transition-delay:calc(var(--i,0)*60ms)}
+.as-roll .dg span i{font-style:normal;height:1em;line-height:1em;display:block}
+@media(max-width:760px){.as-code{grid-template-columns:1fr}.as-tree{border-right:0;border-bottom:1px solid var(--border)}.as-plans .plans{grid-template-columns:1fr}.as-plans .plan.featured{transform:none}}
+@media(prefers-reduced-motion:reduce){.as-tree .kids,.as-tree .bar,.as-tree .chev,.as-roll .dg span,.as-plans .plan{transition:none!important}.as-code-view pre.in{animation:none}}
+
+/* the Motion section: one page with the theme preview, sharing its theme bar */
+#motion{border-top:1px solid var(--border);padding-top:36px}
+#motion .lab-head{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end}
+#motion h2.big{font-size:clamp(34px,5vw,60px);font-weight:500;letter-spacing:-.05em;line-height:1}
+#motion .lab-head p{font-size:17px;max-width:46ch}
+.curves{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.curve{border:1px solid var(--border);border-radius:28px;background:var(--surface);padding:22px;display:flex;flex-direction:column;gap:14px;cursor:pointer;text-align:start;color:inherit;min-height:0;font-weight:400}
+.curve:hover{border-color:var(--focus-ring)}.curve svg{width:100%;aspect-ratio:1.25;overflow:visible}
+.curve .grid{display:block;margin:0}.curve .grid line{stroke:var(--border);stroke-width:1}.curve .path{fill:none;stroke:var(--primary);stroke-width:3;stroke-linecap:round}
+.curve .handle{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4}.curve .knob{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}.curve .dot{fill:var(--accent)}
+.curve .track{position:relative;height:34px;border-radius:100px;background:var(--primary-subtle)}
+.curve .track b{position:absolute;top:5px;left:5px;width:24px;height:24px;border-radius:8px;background:var(--primary);transform:translateX(calc(var(--p,0)*(var(--tw,200px) - 34px)))}
+.curve h3{font-size:20px;margin:0;font-weight:600}.curve code{font:13px ui-monospace,monospace;color:var(--muted)}.curve p{margin:4px 0 0;font-size:15px}
+.cat{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:56px}
+.cat-head{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:6px}
+.cat-head h2{font-size:clamp(26px,3.4vw,40px);font-weight:500;letter-spacing:-.04em}.cat-head p{max-width:40ch;text-align:end}
+.tile{grid-column:span var(--span,4);display:flex;flex-direction:column;border-radius:24px;overflow:hidden;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.tile[data-tone=ink]{border-color:transparent}
+.stage{flex:1;min-height:240px;display:grid;place-items:center;padding:32px 22px;background:radial-gradient(120% 90% at 20% 0%,color-mix(in srgb,var(--primary-subtle) 70%,transparent),transparent 60%),var(--background);color:var(--text)}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 14px 14px 20px;border-top:1px solid var(--border)}
+.meta h3{font-size:16px;margin:0}.meta p{font-size:13.5px;margin:2px 0 0}.meta .row{display:flex;gap:6px;flex:none}
+.meta .row button{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;background:var(--background);display:grid;place-items:center}.meta .row svg{width:17px;height:17px}
+#motion button.as-switch,#motion .as-fab>button,#motion .as-search button{min-height:0}
+#motion .as-search input{padding:0 6px;min-height:0;border:0;background:none}
+#motion .as-compare input{padding:0;border:0}
+.mini{padding:16px;border-radius:14px;height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;background:var(--background);color:var(--text)}
+.mini b{font-size:15px}.mini span{font-size:12px;color:var(--muted)}.mini em{font-style:normal;font-size:12px;font-weight:600;background:var(--primary);color:var(--on-primary);padding:6px 12px;border-radius:100px}
+.stage .as-cascade,.stage .as-scramble{font-size:clamp(30px,4vw,48px);font-weight:600;letter-spacing:-.04em;text-align:center;line-height:1.05}
+.stage .hl{font-size:clamp(22px,3vw,34px);font-weight:500;letter-spacing:-.03em;line-height:1.35;text-align:center;max-width:24ch;margin:0;color:var(--text)}
+.chart{width:100%;max-width:420px}.stage .as-compare{max-width:560px}
+@media(max-width:900px){#motion .lab-head{grid-template-columns:1fr}.curves{grid-template-columns:1fr}.cat-head{flex-direction:column;align-items:start}.cat-head p{text-align:start}.tile{grid-column:1/-1}}
+
+/*@@END-MOTION-CSS*/
 </style>
 <body id=top><script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("intro")</script>
 <a class=skip href="#main">Skip to content</a><aside class=controls aria-label="Theme preview"><label>Brand <input type=color id=picker name=brand autocomplete=off value="#332d52"></label><output id=hex for=picker translate=no></output><div class=presets role=group aria-label="Brand presets"></div><button id=theme>Dark mode</button><button id=export>Export CSS</button></aside>
-<header class=flex><a class=logo translate=no href="https://aboodiqtr.github.io/" aria-label="AS Design UI — Abdulrahman’s portfolio"><svg width="30" height="30" style="flex:none;vertical-align:middle" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="var(--primary,#1016da)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path fill="var(--focus-ring,#005aff)" d="M7 7h2v2H7Z"/></svg>AS Design UI</a><nav><a href="#work">Work</a><a href="#services">Process</a><a href="./motion/">Motion ↗</a><a href="https://aboodiqtr.github.io/">Portfolio ↗</a></nav><a href="#contact" class=cta>Start a project</a></header>
+<header class=flex><a class=logo translate=no href="https://aboodiqtr.github.io/" aria-label="AS Design UI — Abdulrahman’s portfolio"><svg width="30" height="30" style="flex:none;vertical-align:middle" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="var(--primary,#1016da)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path fill="var(--focus-ring,#005aff)" d="M7 7h2v2H7Z"/></svg>AS Design UI</a><nav><a href="#work">Work</a><a href="#services">Process</a><a href="#motion">Motion</a><a href="https://aboodiqtr.github.io/">Portfolio ↗</a></nav><a href="#contact" class=cta>Start a project</a></header>
 <main id=main tabindex=-1>
 <section class=hero><div><small>DESIGN SYSTEM BY ABDULRAHMAN</small><h1>From first idea<br><span>to finished site.</span></h1><p>Choose one brand color to preview a complete website in light and dark modes. Export the CSS for your next project.</p><a class=cta href="#work">Explore our work</a></div><div class=pixel-slot aria-hidden=true></div><canvas id=field aria-hidden=true></canvas></section>
 <section id=work><div class=flex><h2>Selected work</h2><div class=tabs role=group aria-label="Filter work"><span id=slider></span><button aria-pressed=true>All work</button><button aria-pressed=false>Branding</button><button aria-pressed=false>Websites</button></div></div>
@@ -228,9 +435,12 @@ body{overflow-x:clip}
 <details><summary><small>01</small>Define the brief</summary><p>Identify the audience, agree on goals and choose the pages the first release needs.</p></details>
 <details><summary><small>02</small>Design the system</summary><p>Set the type scale, test the palette and build reusable components for both themes.</p></details>
 <details><summary><small>03</small>Build and launch</summary><p>Check keyboard access and mobile layouts, then document how to edit each section.</p></details></section>
-<section id=contact class=flex><div><h2>Plan your project</h2><p>Use three questions to define your audience, goals and launch plans.</p></div><button class=cta id=openBrief>Preview the brief</button></section>
+<!--@@MOTION-HTML-->
+<section id=motion aria-labelledby=motion-title><div class=lab-head><h2 class=big id=motion-title>Motion, in one colour.</h2><p>Twenty-one original motion presets and the three curves behind them. They follow the brand colour and mode you pick above, and rest when a visitor prefers less motion.</p></div>
+<div class=curves id=curveList></div><div id=sections></div></section>
+<!--@@END-MOTION-HTML--><section id=contact class=flex><div><h2>Plan your project</h2><p>Use three questions to define your audience, goals and launch plans.</p></div><button class=cta id=openBrief>Preview the brief</button></section>
 </main>
-<footer class=flex><a href="https://aboodiqtr.github.io/" target="_blank" rel="noopener" style="color:inherit;text-underline-offset:4px;text-decoration:underline">Abdulrahman’s portfolio ↗</a><nav><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Project brief</a></nav><a href="#top">Back to top</a></footer>
+<footer class=flex><a href="https://aboodiqtr.github.io/" target="_blank" rel="noopener" style="color:inherit;text-underline-offset:4px;text-decoration:underline">Abdulrahman’s portfolio ↗</a><nav><a href="#work">Work</a><a href="#services">Services</a><a href="#motion">Motion</a><a href="#contact">Project brief</a></nav><a href="#top">Back to top</a></footer>
 <dialog id=brief aria-labelledby=briefTitle><h2 id=briefTitle>Project brief</h2><p>Who should visit the site? What should they be able to do? Which pages, content and integrations do you need on launch day?</p><button class=cta id=copy>Copy questions</button> <button id=close>Close</button><p role=status aria-live=polite id=result></p></dialog><div role=status aria-live=polite id=toast hidden></div>
 <script>
 const steps=[50,100,200,300,400,500,600,700,800,900,950]
@@ -335,7 +545,7 @@ $('theme').onclick=e=>{
 all('article').forEach((a,i)=>a.style.viewTransitionName='card-'+i)
 all('.tabs button').forEach(b=>{const run=b.onclick;b.onclick=()=>vt(run)})
 // 5. brand presets (palette seeds after the theme-factory themes) cross-fade the whole theme
-const presets=[['AS Design UI','#332d52'],['Ocean Depths','#2d8b8b'],['Sunset Boulevard','#e76f51'],['Forest Canopy','#2d4a2b'],['Modern Minimalist','#36454f'],['Golden Hour','#c1666b'],['Arctic Frost','#4a6fa5'],['Desert Rose','#b87d6d'],['Tech Innovation','#0066ff'],['Botanical Garden','#4a7c59'],['Midnight Galaxy','#4a4e8f']]
+const presets=[['AS Logo','#1016da'],['AS Design UI','#332d52'],['Ocean Depths','#2d8b8b'],['Sunset Boulevard','#e76f51'],['Forest Canopy','#2d4a2b'],['Modern Minimalist','#36454f'],['Golden Hour','#c1666b'],['Arctic Frost','#4a6fa5'],['Desert Rose','#b87d6d'],['Tech Innovation','#0066ff'],['Botanical Garden','#4a7c59'],['Midnight Galaxy','#4a4e8f']]
 const presetBox=document.querySelector('.presets')
 function markPreset(){all('.presets button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hex===$('picker').value.toLowerCase())))}
 for(const [name,hex] of presets){const b=document.createElement('button');b.type='button';b.dataset.hex=hex;b.style.setProperty('--c',hex);b.title=name;b.setAttribute('aria-label',name+' preset');b.onclick=()=>vt(()=>{$('picker').value=hex;draw();markPreset()});presetBox.append(b)}
@@ -395,5 +605,213 @@ const field=(()=>{
  letters.forEach((l,i)=>{l.style.setProperty('--wg',200);setTimeout(()=>l.style.setProperty('--wg',800),350+i*35);setTimeout(()=>l.style.setProperty('--wg',500),850+i*35)})
  hero.addEventListener('pointermove',e=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>letters.forEach(l=>{const r=l.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY);l.style.setProperty('--wg',Math.round(300+600*Math.max(0,1-d/320)))}))})
  hero.addEventListener('pointerleave',()=>letters.forEach(l=>l.style.setProperty('--wg',500)))
+})()/*@@MOTION-JS*/
+const reduceMotion=reduce
+// ---------- curve lab ----------
+function bezier(x1,y1,x2,y2){
+ const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by
+ const X=t=>((ax*t+bx)*t+cx)*t,Y=t=>((ay*t+by)*t+cy)*t,dX=t=>(3*ax*t+2*bx)*t+cx
+ return x=>{let t=x;for(let i=0;i<8;i++){const e=X(t)-x,d=dX(t);if(Math.abs(e)<1e-5||!d)break;t-=e/d}t=Math.min(1,Math.max(0,t));return Y(t)}
+}
+const curves=[['Ease out','--ease',[.22,1,.36,1],'Everything by default: settles softly at the end.',900],['Overshoot','--ease-back',[.34,1.36,.64,1],'Indicators and swatches: lands slightly past, then back.',900],['Spring','--ease-spring',[.5,1.6,.4,.9],'Playful moments: a confident bounce.',1000]]
+const W=200,H=160,pad=18,yMin=-.15,yMax=1.45,sx=x=>pad+x*(W-2*pad),sy=y=>H-pad-(y-yMin)/(yMax-yMin)*(H-2*pad)
+for(const [name,token,[a,b,c,d],use,dur] of curves){
+ const el=document.createElement('button');el.className='curve';el.type='button';el.setAttribute('aria-label','Play the '+name+' curve')
+ el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><g class="grid"><line x1="'+sx(0)+'" y1="'+sy(0)+'" x2="'+sx(1)+'" y2="'+sy(0)+'"/><line x1="'+sx(0)+'" y1="'+sy(1)+'" x2="'+sx(1)+'" y2="'+sy(1)+'"/></g>'
+  +'<line class="handle" x1="'+sx(0)+'" y1="'+sy(0)+'" x2="'+sx(a)+'" y2="'+sy(b)+'"/><line class="handle" x1="'+sx(1)+'" y1="'+sy(1)+'" x2="'+sx(c)+'" y2="'+sy(d)+'"/>'
+  +'<circle class="knob" cx="'+sx(a)+'" cy="'+sy(b)+'" r="4"/><circle class="knob" cx="'+sx(c)+'" cy="'+sy(d)+'" r="4"/>'
+  +'<path class="path" d="M'+sx(0)+' '+sy(0)+' C'+sx(a)+' '+sy(b)+' '+sx(c)+' '+sy(d)+' '+sx(1)+' '+sy(1)+'"/><circle class="dot" r="6" cx="'+sx(0)+'" cy="'+sy(0)+'"/></svg>'
+  +'<div class="track"><b></b></div><div><h3></h3><code></code><p></p></div>'
+ el.querySelector('h3').textContent=name;el.querySelector('code').textContent=token+': cubic-bezier('+[a,b,c,d].join(', ')+')';el.querySelector('p').textContent=use
+ const f=bezier(a,b,c,d),dot=el.querySelector('.dot'),track=el.querySelector('.track')
+ el.play=()=>{if(reduceMotion){dot.setAttribute('cx',sx(1));dot.setAttribute('cy',sy(1));track.style.setProperty('--p',1);return}
+  track.style.setProperty('--tw',track.offsetWidth+'px');const t0=performance.now()
+  const tick=t=>{const x=Math.min(1,(t-t0)/dur),y=f(x);dot.setAttribute('cx',sx(x));dot.setAttribute('cy',sy(y));track.style.setProperty('--p',y);if(x<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+ el.onclick=el.play;$('curveList').append(el)
+}
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){all('.curve').forEach((c,i)=>setTimeout(c.play,i*220));o.disconnect()}}),{threshold:.4}).observe($('curveList'))
+
+// ---------- library ----------
+const check='<svg class="done" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+const S=[
+ ['buttons','Buttons','Buttons that answer the pointer and show what happens after a click.',[
+  ['Glow button','A soft light follows the pointer across the button.','<button class="as-glow">Start a project</button>',0,5,'ink'],
+  ['Trace button','A light runs around the border while it is hovered or focused.','<button class="as-trace">View the case study</button>',0,7],
+  ['Confirm button','Shows the action working, then done.','<button class="as-confirm" data-done="Saved"><span class="label">Save changes</span><span class="spin"></span>'+check+'</button>',0,7],
+  ['Action menu','The plus turns into a close and the actions fan out.','<div class="as-fab"><a href="#" aria-label="Share">↗</a><a href="#" aria-label="Copy link">⧉</a><a href="#" aria-label="Download">↓</a><button aria-label="Actions">+</button></div>',0,5,'ink']]],
+ ['inputs','Inputs','Controls that move with the person using them.',[
+  ['Switch','The knob stretches as it travels; the track fills with the brand.','<button class="as-switch" aria-label="Notifications"></button>',0,4],
+  ['Search reveal','The icon opens into a search field.','<div class="as-search"><button aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><input type="search" placeholder="Search projects" aria-label="Search projects"></div>',0,8,'ink'],
+  ['Theme compare','Drag the divider to compare the light and dark theme of the same card.','<div class="as-compare"><div class="side light"><div class="mini"><div><b>Field Notes</b><br><span>Editorial website</span></div><em>Open project</em></div></div><div class="side dark"><div class="mini"><div><b>Field Notes</b><br><span>Editorial website</span></div><em>Open project</em></div></div><div class="handle"></div><input type="range" min="0" max="100" value="50" aria-label="Compare light and dark"></div>',0,12]]],
+ ['text','Text','Headlines that arrive once, when they come into view.',[
+  ['Cascade','Each letter rises out of a soft blur.','<div class="as-cascade">Ship it with style</div>',1,7,'ink'],
+  ['Scramble','Letters decode into the words.','<div class="as-scramble">DESIGN SYSTEM</div>',1,5],
+  ['Highlight','A marker sweeps behind the key phrase.','<p class="hl">One colour becomes <span class="as-highlight">a whole theme</span> in light and dark.</p>',1,12]]],
+ ['data','Data','Numbers that build up instead of appearing at once.',[
+  ['Progress ring','The ring draws while the number counts up.','<div class="as-ring" style="--value:72"><svg viewBox="0 0 132 132" aria-hidden="true"><circle class="track" cx="66" cy="66" r="56"/><circle class="bar" cx="66" cy="66" r="56" pathLength="1"/></svg><strong data-count="72">0</strong></div>',1,4],
+  ['Bar chart','Bars grow one after another.','<div class="as-bars chart"><div><b style="--v:40;--i:0"></b>Mon</div><div><b style="--v:65;--i:1"></b>Tue</div><div><b style="--v:52;--i:2"></b>Wed</div><div><b style="--v:80;--i:3"></b>Thu</div><div><b style="--v:95;--i:4"></b>Fri</div></div>',1,8,'ink'],
+  ['Line chart','The line draws itself, then the area fades in.','<svg class="as-line chart" viewBox="0 0 300 150" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="M10 120 C50 110 70 70 110 78 S170 40 200 52 S260 20 290 24 V150 H10Z"/><path class="stroke" pathLength="1" d="M10 120 C50 110 70 70 110 78 S170 40 200 52 S260 20 290 24"/><circle class="dot" cx="290" cy="24" r="6"/></svg>',1,8],
+  ['Loader','Three pills breathe in the brand scale.','<div class="as-loader" role="status" aria-label="Loading"><i></i><i></i><i></i></div>',0,4,'ink']]],
+ ['cards','Cards','Cards that react to the pointer and to a click.',[
+  ['Card stack','Hover to fan the cards; click to send the top one to the back.','<div class="as-stack" role="button" tabindex="0" aria-label="Next card"><div style="background:linear-gradient(135deg,var(--brand-400),var(--brand-700))">Brand</div><div style="background:linear-gradient(135deg,var(--accent-300),var(--accent-700))">Accent</div><div style="background:linear-gradient(135deg,var(--gray-500),var(--gray-800))">Neutral</div></div>',0,6,'ink'],
+  ['Flip card','Turns over in 3D on hover, click or Enter.','<div class="as-flip" aria-label="Brand card, flip for details"><div><div class="front"><span>AS Design UI</span><span>Brand card</span></div><div class="back"><span>One colour, two themes</span><small style="color:var(--muted)">Light and dark from the same seed</small></div></div></div>',0,6],
+  ['Notifications','New messages spring in on top; older ones sink back.','<div><div class="as-notify" id="notes"></div><button class="as-trace" id="addNote" style="margin-top:8px">Send a notification</button></div>',0,12]]],
+ ["code","Code","Show code the way developers read it.",[["Code tree","Folders open smoothly, a bar slides to the file you pick, and its code fades in.","<div class=\"as-code\"><nav class=\"as-tree\" aria-label=\"Files\"><ul><li aria-expanded=\"true\"><button><b class=\"chev\">›</b><i class=\"ic\"></i>src</button><div class=\"kids\"><ul><li class=\"file\" data-file=\"palette\"><button><b class=\"chev\"></b><i class=\"ic\"></i>palette.js</button></li><li aria-expanded=\"true\"><button><b class=\"chev\">›</b><i class=\"ic\"></i>motion</button><div class=\"kids\"><ul><li class=\"file\" data-file=\"motion\"><button><b class=\"chev\"></b><i class=\"ic\"></i>as-motion.css</button></li></ul></div></li></ul></div></li><li aria-expanded=\"false\"><button><b class=\"chev\">›</b><i class=\"ic\"></i>figma</button><div class=\"kids\"><ul><li class=\"file\" data-file=\"plugin\"><button><b class=\"chev\"></b><i class=\"ic\"></i>code.js</button></li></ul></div></li><li class=\"file\" data-file=\"readme\"><button><b class=\"chev\"></b><i class=\"ic\"></i>README.md</button></li></ul></nav><div class=\"as-code-view\"><div class=\"tab\"><i aria-hidden=\"true\">●</i><span>palette.js</span></div><pre data-file=\"palette\">// One brand colour in, two complete themes out.\nexport function generatePalette(hex) {\n  const [l, c, h] = toOklch(hex)\n  const brand = scale(h, c)          // 50 ... 950\n  const accent = scale(h + 0.65, c)  // about 37 degrees away\n  return { brand, accent, light: roles(false), dark: roles(true) }\n}</pre><pre data-file=\"motion\" hidden>/* One curve moves everything. */\n:root {\n  --ease: cubic-bezier(.22, 1, .36, 1);\n  --ease-back: cubic-bezier(.34, 1.36, .64, 1);\n}\n.as-switch:after { transition: transform .45s var(--ease-back) }</pre><pre data-file=\"plugin\" hidden>// Figma: prototypes use the same curve as the web.\nconst EASE = { type: \"CUSTOM_CUBIC_BEZIER\",\n  easingFunctionCubicBezier: { x1: 0.22, y1: 1, x2: 0.36, y2: 1 } }\nawait wire(themeButton, otherMode, \"ON_CLICK\", \"NAVIGATE\", 0.45)</pre><pre data-file=\"readme\" hidden># AS Design UI\nBuild a light and dark website theme from one brand colour.\n1. Pick a colour   2. Preview both modes   3. Export CSS</pre></div></div>",0,12,"ink"]]],
+ ["pricing","Pricing","Numbers that change in place instead of jumping.",[["Pricing plans","The switch rolls every price to the other billing period, digit by digit.","<div class=\"as-plans\"><div class=\"billing\"><span data-period=\"monthly\">Monthly</span><button class=\"as-switch\" aria-checked=\"true\" aria-label=\"Yearly billing\"></button><span data-period=\"yearly\">Yearly</span><span class=\"save\">Save 20%</span></div><div class=\"plans\"><div class=\"plan\"><h4>Starter</h4><p>A first site in one colour</p><div class=\"price\"><span class=\"cur\">$</span><span class=\"as-roll\" data-prefix=\"$\" data-monthly=\"29\" data-yearly=\"23\">23</span><small>/month</small></div><button class=\"pick\">Choose Starter</button><ul><li>Light and dark themes</li><li>Website Starter</li><li>Export CSS</li></ul></div><div class=\"plan featured\"><svg class=\"pmark\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path fill=\"var(--primary)\" d=\"M0 4h4v4h2v2.5h4V13h3v3H0Z\"/><path fill=\"currentColor\" d=\"M16 12h-4V8h-2V5.5H6V3H3V0h13Z\"/><path fill=\"var(--accent)\" d=\"M7 7h2v2H7Z\"/></svg><h4>Studio</h4><p>For teams shipping often</p><div class=\"price\"><span class=\"cur\">$</span><span class=\"as-roll\" data-prefix=\"$\" data-monthly=\"59\" data-yearly=\"47\">47</span><small>/month</small></div><button class=\"pick\">Choose Studio</button><ul><li>Everything in Starter</li><li>Motion Library</li><li>Figma plugin and prototypes</li></ul></div><div class=\"plan\"><h4>Agency</h4><p>For many brands at once</p><div class=\"price\"><span class=\"cur\">$</span><span class=\"as-roll\" data-prefix=\"$\" data-monthly=\"99\" data-yearly=\"79\">79</span><small>/month</small></div><button class=\"pick\">Choose Agency</button><ul><li>Everything in Studio</li><li>Unlimited brand presets</li><li>Priority support</li></ul></div></div></div>",0,12]]],
+ ['brand','Brand','Motion for the identity itself.',[
+  ['Logo build','The pixel mark assembles from its three parts.','<svg class="as-logo" viewBox="0 0 16 16" aria-label="AS logo"><path class="a" fill="var(--primary)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path class="b" fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path class="c" fill="var(--accent)" d="M7 7h2v2H7Z"/></svg>',1,4,'ink'],
+  ['Haze','Slow brand-coloured light behind content. Decorative; it stops for reduced motion.','<div class="as-haze" style="width:100%;height:170px;border-radius:20px;display:grid;place-items:center"><b>Haze background</b></div>',0,8]]]
+]
+const icon={replay:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>'}
+for(const [id,title,intro,items] of S){
+ const sec=document.createElement('div');sec.className='cat';sec.id=id
+ sec.innerHTML='<div class="cat-head"><h2></h2><p></p></div>';sec.querySelector('h2').textContent=title;sec.querySelector('p').textContent=intro
+ for(const [name,desc,html,replay,span,tone] of items){
+  const t=document.createElement('div');t.className='tile';t.style.setProperty('--span',span);if(tone)t.dataset.tone=tone
+  t.innerHTML='<div class="stage">'+html+'</div><div class="meta"><div><h3></h3><p></p></div><div class="row"></div></div>'
+  t.querySelector('h3').textContent=name;t.querySelector('.meta p').textContent=desc
+  const row=t.querySelector('.row')
+  if(replay){const b=document.createElement('button');b.innerHTML=icon.replay;b.setAttribute('aria-label','Replay '+name);b.title='Replay';b.onclick=()=>ASMotion.replay(t.querySelector('.as-cascade,.as-scramble,.as-highlight,.as-ring,.as-bars,.as-line,.as-logo'));row.append(b)}
+  const c=document.createElement('button');c.innerHTML=icon.copy;c.setAttribute('aria-label','Copy the HTML for '+name);c.title='Copy HTML';c.onclick=async()=>{try{await navigator.clipboard.writeText(html);toast(name+' HTML copied')}catch{toast('Copy the markup from the page source')}};row.append(c)
+  sec.append(t)
+ }
+ $('sections').append(sec)
+}
+
+
+// the shared theme bar also styles the inverted tiles and the light/dark compare
+{const setVars=(el,o)=>{for(const [k,v] of Object.entries(o))el.style.setProperty('--'+k,v)}
+ const tones=()=>{all('.tile[data-tone=ink]').forEach(el=>setVars(el,dark?p.light:p.dark));all('.as-compare .side.light').forEach(el=>setVars(el,p.light));all('.as-compare .side.dark').forEach(el=>setVars(el,p.dark))}
+ const d1=draw;draw=()=>{d1();tones()};tones()}
+// AS Design UI · Motion extras (behaviour for as-motion.css)
+// Include once after the page content, e.g. a script tag with src="as-motion.js".
+// Presets with a ".play" state start when they scroll into view. Call ASMotion.replay(el) to run one again.
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+const all=(q,r=document)=>[...r.querySelectorAll(q)]
+const PLAYS='.as-cascade,.as-highlight,.as-ring,.as-bars,.as-line,.as-logo,.as-scramble'
+
+// Split text into letters for the cascade
+function split(el){
+ if(el.dataset.split)return;el.dataset.split='1'
+ const text=el.textContent;el.setAttribute('aria-label',text);el.textContent=''
+ ;[...text].forEach((c,i)=>{const s=document.createElement('span');s.className='ch';s.textContent=c;s.style.setProperty('--i',i);s.setAttribute('aria-hidden','true');el.append(s)})
+}
+
+// Decode text letter by letter
+function scramble(el){
+ const target=el.dataset.text||el.textContent;el.dataset.text=target
+ if(reduce){el.textContent=target;return}
+ const glyphs='ABCDEFGHJKLMNPRSTUVWXYZ0123456789#%&*+<>/'
+ let frame=0;const total=target.length*2+12
+ cancelAnimationFrame(el._raf)
+ const tick=()=>{
+  const done=Math.max(0,Math.floor((frame-10)/2))
+  el.innerHTML=[...target].map((c,i)=>i<done||c===' '?c.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])):'<span class="glyph">'+glyphs[(Math.random()*glyphs.length)|0]+'</span>').join('')
+  if(frame++<total)el._raf=requestAnimationFrame(tick);else el.textContent=target
+ }
+ tick()
+}
+
+// Count a number up to its value
+function count(el){
+ const end=+el.dataset.count;if(reduce){el.textContent=end;return}
+ const t0=performance.now(),d=1400
+ const f=t=>{const p=Math.min(1,(t-t0)/d);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}
+ requestAnimationFrame(f)
+}
+
+function play(el){
+ if(el.matches('.as-cascade'))split(el)
+ if(el.matches('.as-scramble'))scramble(el)
+ el.classList.add('play')
+ all('[data-count]',el).forEach(count)
+}
+function replay(el){el.classList.remove('play');void el.offsetWidth;requestAnimationFrame(()=>play(el))}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){play(e.target);io.unobserve(e.target)}}),{threshold:.35})
+all(PLAYS).forEach(el=>{if(el.matches('.as-cascade'))split(el);io.observe(el)})
+
+// Glow button follows the pointer
+all('.as-glow').forEach(b=>b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--gx',e.clientX-r.left+'px');b.style.setProperty('--gy',e.clientY-r.top+'px')}))
+
+// Confirm button: busy, then done, then back to idle
+all('.as-confirm').forEach(b=>b.addEventListener('click',()=>{
+ if(b.dataset.state)return
+ const label=b.querySelector('.label').textContent
+ b.dataset.state='busy';b.setAttribute('aria-busy','true')
+ setTimeout(()=>{b.dataset.state='done';b.removeAttribute('aria-busy');b.setAttribute('aria-label',b.dataset.done||'Done')},1200)
+ setTimeout(()=>{delete b.dataset.state;b.setAttribute('aria-label',label)},2900)
+}))
+
+// Switch
+all('.as-switch').forEach(s=>{s.setAttribute('role','switch');if(!s.hasAttribute('aria-checked'))s.setAttribute('aria-checked','false');s.addEventListener('click',()=>s.setAttribute('aria-checked',String(s.getAttribute('aria-checked')!=='true')))})
+
+// Card stack: depth from order; click sends the top card to the back
+function depth(stack){[...stack.children].forEach((c,i)=>c.style.setProperty('--d',i))}
+all('.as-stack').forEach(st=>{depth(st);st.addEventListener('click',()=>{const top=st.firstElementChild;if(!top||top.classList.contains('out'))return;top.classList.add('out');setTimeout(()=>{top.classList.remove('out');st.append(top);depth(st)},reduce?0:380)})})
+
+// Flip card: also turns with Enter or Space
+all('.as-flip').forEach(f=>{f.tabIndex=0;f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.classList.toggle('on')}});f.addEventListener('click',()=>f.classList.toggle('on'))})
+
+// Notifications: push() adds one on top, keeps three
+function push(box,title,body){
+ const n=document.createElement('div');n.className='note';n.setAttribute('role','status')
+ n.innerHTML='<i></i><div><strong></strong><small></small></div>';n.querySelector('strong').textContent=title;n.querySelector('small').textContent=body
+ box.prepend(n);[...box.children].forEach((c,i)=>{c.style.setProperty('--d',i);if(i>2)c.remove()})
+}
+
+// Search reveal
+all('.as-search').forEach(s=>{const b=s.querySelector('button'),i=s.querySelector('input');b.setAttribute('aria-expanded','false');b.addEventListener('click',()=>{const open=!s.classList.contains('open');s.classList.toggle('open',open);b.setAttribute('aria-expanded',String(open));if(open)setTimeout(()=>i.focus(),200)})})
+
+// Action menu: actions spread over a quarter circle
+all('.as-fab').forEach(f=>{const b=f.querySelector('button'),items=all('a',f);const rtl=getComputedStyle(f).direction==='rtl'
+ items.forEach((a,i)=>{a.style.setProperty('--i',i);a.style.setProperty('--r',((rtl?1:-1)*(i*45))+'deg');a.tabIndex=-1})
+ b.setAttribute('aria-expanded','false')
+ b.addEventListener('click',()=>{const open=!f.classList.contains('open');f.classList.toggle('open',open);b.setAttribute('aria-expanded',String(open));items.forEach(a=>a.tabIndex=open?0:-1)})})
+
+// Compare slider
+all('.as-compare input').forEach(r=>{const set=()=>r.parentElement.style.setProperty('--split',r.value+'%');r.addEventListener('input',set);set()})
+
+
+// Code tree: folders open and close, a bar slides to the selected file, its code fades in
+function hl(code){
+ const esc=code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+ return esc.replace(/(\/\/[^\n]*)|('[^'\n]*'|"[^"\n]*"|`[^`]*`)|\b(import|from|export|default|function|const|let|return|type|interface|async|await|new|if|else)\b|\b(\d+)\b/g,(m,c,str,k,n)=>c?'<span class="c">'+c+'</span>':str?'<span class="s">'+str+'</span>':k?'<span class="k">'+k+'</span>':'<span class="n">'+n+'</span>')
+}
+all('.as-code').forEach(box=>{
+ const tree=box.querySelector('.as-tree'),bar=document.createElement('i'),tab=box.querySelector('.tab span')
+ bar.className='bar';tree.prepend(bar)
+ all('pre',box).forEach(pre=>{pre.innerHTML=hl(pre.textContent)})
+ const place=()=>{const sel=tree.querySelector('[aria-selected=true]>button');if(!sel)return;const t=tree.getBoundingClientRect(),r=sel.getBoundingClientRect();bar.style.setProperty('--y',(r.top-t.top)+'px');bar.style.setProperty('--h',r.height+'px')}
+ const show=li=>{all('[aria-selected]',tree).forEach(x=>x.setAttribute('aria-selected','false'));li.setAttribute('aria-selected','true')
+  const id=li.dataset.file;all('pre',box).forEach(pre=>{const on=pre.dataset.file===id;pre.hidden=!on;if(on&&!reduce){pre.classList.remove('in');void pre.offsetWidth;pre.classList.add('in')}})
+  if(tab)tab.textContent=li.querySelector('button').textContent.trim();place()}
+ all('li',tree).forEach(li=>{li.setAttribute('role','treeitem');const b=li.querySelector(':scope>button')
+  b.addEventListener('click',()=>{if(li.hasAttribute('aria-expanded')){li.setAttribute('aria-expanded',String(li.getAttribute('aria-expanded')!=='true'));const t0=performance.now();const follow=()=>{place();if(performance.now()-t0<450)requestAnimationFrame(follow)};follow()}else show(li)})})
+ tree.setAttribute('role','tree')
+ const first=tree.querySelector('[aria-selected=true]')||tree.querySelector('li[data-file]');if(first)show(first)
+ addEventListener('resize',place)
+})
+
+// Pricing plans: prices roll digit by digit when the billing period changes
+function roll(el,value){
+ const text=String(value);el.setAttribute('aria-label',(el.dataset.prefix||'')+text)
+ if(el.children.length!==text.length){el.innerHTML='';[...text].forEach((_,i)=>{const d=document.createElement('span');d.className='dg';d.setAttribute('aria-hidden','true');d.innerHTML='<span style="--i:'+i+'">'+'0123456789'.split('').map(n=>'<i>'+n+'</i>').join('')+'</span>';el.append(d)})}
+ ;[...el.children].forEach((d,i)=>{const n=Number(text[i]);d.firstChild.style.transform='translateY('+(-n*10)+'%)';d.style.width=d.firstChild.children[n].getBoundingClientRect().width+'px'})
+}
+all('.as-plans').forEach(box=>{
+ const sw=box.querySelector('.as-switch'),labels=all('.billing [data-period]',box)
+ const set=yearly=>{labels.forEach(l=>l.classList.toggle('on',(l.dataset.period==='yearly')===yearly));all('.as-roll',box).forEach(r=>roll(r,yearly?r.dataset.yearly:r.dataset.monthly))}
+ set(sw.getAttribute('aria-checked')==='true')
+ sw.addEventListener('click',()=>requestAnimationFrame(()=>set(sw.getAttribute('aria-checked')==='true')))
+})
+window.ASMotion={play,replay,push,scramble,roll,highlight:hl}
 })()
+
+{const notes=[['Payment received','COSMALINE · 240 QAR'],['New message','Sara: Loved the new theme!'],['Build passed','Website Starter · main'],['Export ready','AS-Design-UI.css for both themes']];let ni=0
+ $('addNote').onclick=()=>{const [t,b]=notes[ni++%notes.length];ASMotion.push($('notes'),t,b)};ASMotion.push($('notes'),'Welcome','Press the button to send another')
+ all('.as-stack').forEach(s=>s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();s.click()}}))}
+
+/*@@END-MOTION-JS*/
 </script></body></html>

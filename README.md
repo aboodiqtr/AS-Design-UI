@@ -23,6 +23,6 @@ Open [Open Theme.html](Open%20Theme.html) or [Website Starter.html](Website%20St
 
 ## Motion Library
 
-Open [Motion Library.html](Motion%20Library.html) to try 19 original motion presets: buttons (glow, trace, confirm, action menu), inputs (switch, search reveal, light and dark compare), text (cascade, scramble, highlight), data (progress ring, bar and line charts, loader), cards (stack, flip), notifications, and brand (logo build, haze). Each preset follows the brand colour and light or dark mode, and shows its end state when the visitor prefers reduced motion. **Copy HTML** copies a preset's markup.
+Open [Motion Library.html](Motion%20Library.html) to try 21 original motion presets: buttons (glow, trace, confirm, action menu), inputs (switch, search reveal, light and dark compare), text (cascade, scramble, highlight), data (progress ring, bar and line charts, loader), cards (stack, flip), notifications, code (code tree), pricing (rolling prices), and brand (logo build, haze). Each preset follows the brand colour and light or dark mode, and shows its end state when the visitor prefers reduced motion. **Copy HTML** copies a preset's markup.
 
 To use them on a page, add [motion/as-motion.css](motion/as-motion.css) and [motion/as-motion.js](motion/as-motion.js) to a page that has the AS Design UI tokens, then paste the markup. After editing either file or `src/motion-library.template.html`, rebuild the page with `python3 src/build_motion.py`.
