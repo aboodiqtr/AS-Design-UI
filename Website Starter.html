@@ -629,7 +629,6 @@ header nav a{background:var(--surface);padding:12px;border-radius:12px}
 .bf-sum{display:grid;gap:10px;margin:0;padding:0;list-style:none}.bf-sum li{padding:12px 14px;border-radius:14px;background:var(--background);border:1px solid var(--border)}.bf-sum b{display:block;font-size:13px;color:var(--muted);font-weight:600}
 .bf-done{text-align:center;padding:10px 0}.bf-done .bf-ref{font:700 clamp(28px,5vw,40px) ui-monospace,monospace;letter-spacing:.04em;color:var(--primary);margin:12px 0}
 .bf-done ol{text-align:start;max-width:440px;margin:18px auto;line-height:1.7}
-.bf[dir=rtl] .bf-opt{padding:14px 46px 14px 16px}.bf[dir=rtl] .bf-opt:before{left:auto;right:16px}.bf[dir=rtl] .chips .bf-opt{padding:10px 40px 10px 16px}.bf[dir=rtl] .chips .bf-opt:before{right:14px}
 .bf[dir=rtl]{font-family:"IBM Plex Sans Arabic",Geist,system-ui;letter-spacing:0}.bf[dir=rtl] *{letter-spacing:0}
 @media(prefers-reduced-motion:no-preference){.bf-step>*{animation:bfIn .45s var(--ease) both}.bf-step>*:nth-child(2){animation-delay:.04s}.bf-step>*:nth-child(3){animation-delay:.08s}.bf-step>*:nth-child(n+4){animation-delay:.12s}@keyframes bfIn{from{opacity:0;transform:translateY(10px)}}}
 @media(max-width:540px){.bf-opts{grid-template-columns:1fr}.bf-top{flex-wrap:wrap}.bf-progress{flex-basis:100%;order:2}.bf-nav .cta{flex:1}}
@@ -638,6 +637,8 @@ header nav a{background:var(--surface);padding:12px;border-radius:12px}
 .bf .bf-opt[aria-pressed],.bf button:hover{text-decoration:none}.bf .bf-opt[aria-pressed=true]{color:var(--text)}
 @media(max-width:540px){.bf .bf-nav .cta{flex:1}}
 .bf form.bf-card{display:block}.bf small{letter-spacing:0;font-size:13.5px}.bf-step h3:focus{outline:none}
+.bf .bf-step .bf-opt{padding:14px 16px;padding-inline-start:48px}.bf .bf-step .bf-opt:before{left:auto;inset-inline-start:16px}
+.bf .bf-step .chips .bf-opt{padding:10px 16px;padding-inline-start:42px}.bf .bf-step .chips .bf-opt:before{inset-inline-start:14px}
 /*@@END-BRIEF-css*/
 </style>
 <body id=top><script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("intro")</script>
@@ -752,7 +753,7 @@ header nav a{background:var(--surface);padding:12px;border-radius:12px}
 <div class=curves id=curveList></div><div id=sections></div></section>
 <!--@@END-MOTION-HTML--><section id=contact class=flex><div><h2>Plan your project</h2><p>Use three questions to define your audience, goals and launch plans.</p></div><button class=cta id=openBrief>Preview the brief</button></section>
 </main>
-<footer class=flex><a href="https://aboodiqtr.github.io/" target="_blank" rel="noopener" style="color:inherit;text-underline-offset:4px;text-decoration:underline">Abdulrahman’s portfolio ↗</a><nav><a href="#work">Work</a><a href="#services">Services</a><a href="#motion">Motion</a><a href="#contact">Project brief</a></nav><a href="#top">Back to top</a><span class=credit>Designed and built by <a href="https://aboodiqtr.github.io/">Abdulrahman Sharaf Addin</a> with <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="var(--primary)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path fill="var(--accent)" d="M7 7h2v2H7Z"/></svg><b>AS Design UI</b>, his own design system.</span></footer>
+<footer class=flex><a href="https://aboodiqtr.github.io/" target="_blank" rel="noopener" style="color:inherit;text-underline-offset:4px;text-decoration:underline">Abdulrahman’s portfolio ↗</a><nav><a href="#work">Work</a><a href="#services">Services</a><a href="#motion">Motion</a><a href="#brief">Project brief</a><a href="https://as-design-ui-briefs.3boodi-y7ia.workers.dev/admin" rel="nofollow noopener" target="_blank">Owner</a></nav><a href="#top">Back to top</a><span class=credit>Designed and built by <a href="https://aboodiqtr.github.io/">Abdulrahman Sharaf Addin</a> with <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="var(--primary)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path fill="var(--accent)" d="M7 7h2v2H7Z"/></svg><b>AS Design UI</b>, his own design system.</span></footer>
 <dialog id=brief aria-labelledby=briefTitle><h2 id=briefTitle>Project brief</h2><p>Who should visit the site? What should they be able to do? Which pages, content and integrations do you need on launch day?</p><button class=cta id=copy>Copy questions</button> <button id=close>Close</button><p role=status aria-live=polite id=result></p></dialog><div role=status aria-live=polite id=toast hidden></div>
 <script>
 const steps=[50,100,200,300,400,500,600,700,800,900,950]

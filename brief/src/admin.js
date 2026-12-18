@@ -28,13 +28,13 @@ main{max-width:980px;margin:0 auto;padding:16px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--accent);color:var(--ink);padding:10px 16px;border-radius:12px;font-weight:600}
 .empty{padding:40px 16px;text-align:center;color:var(--muted)}
 </style>
-<header><svg viewBox="-1 -1 18 18" aria-hidden="true"><path fill="#1016da" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path fill="#c9d2ff" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path fill="#5b8cff" d="M7 7h2v2H7Z"/></svg><b>Project briefs</b><button id="out" hidden>Sign out</button></header>
+<header><svg viewBox="-1 -1 18 18" aria-hidden="true"><path fill="#1016da" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path fill="#c9d2ff" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path fill="#5b8cff" d="M7 7h2v2H7Z"/></svg><b>Project briefs</b><button id="pw" hidden>Password</button><button id="out" hidden>Sign out</button></header>
 <main id="app"></main><div id="toast" hidden role="status"></div>
 <script>
 const app=document.getElementById('app'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 let token=sessionStorage.getItem('as.admin')||''
 const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2200)}
-async function api(path,opt={}){const r=await fetch(path,{...opt,headers:{authorization:'Bearer '+token,...(opt.headers||{})}});if(r.status===401){token='';sessionStorage.removeItem('as.admin');login('Wrong password');throw 0}return r}
+async function api(path,opt={}){const r=await fetch(path,{...opt,headers:{authorization:'Bearer '+token,...(opt.headers||{})}});if(r.status===429){login('Too many wrong passwords. Try again in an hour.');throw 0}if(r.status===401){token='';sessionStorage.removeItem('as.admin');login('Wrong password');throw 0}return r}
 function md(src){const lines=src.split('\\n'),out=[];let i=0
  const inline=s=>esc(s).replace(/\`([^\`]+)\`/g,'<code>$1</code>').replace(/\\*\\*([^*]+)\\*\\*/g,'<b>$1</b>').replace(/_([^_]+)_/g,'<i>$1</i>')
  while(i<lines.length){const l=lines[i]
@@ -47,11 +47,11 @@ function md(src){const lines=src.split('\\n'),out=[];let i=0
   if(/^\\d+\\. /.test(l)){const buf=[];while(i<lines.length&&/^\\d+\\. /.test(lines[i]))buf.push('<li>'+inline(lines[i++].replace(/^\\d+\\. /,''))+'</li>');out.push('<ol>'+buf.join('')+'</ol>');continue}
   if(l.trim())out.push('<p>'+inline(l)+'</p>');i++}
  return out.join('')}
-function login(msg){document.getElementById('out').hidden=true
+function login(msg){document.getElementById('out').hidden=true;document.getElementById('pw').hidden=true
  app.innerHTML='<form class="login"><h1>Project briefs</h1><p class="muted">Requests your clients send from the AS Design UI site.</p>'+(msg?'<p style="color:#ffa69b">'+esc(msg)+'</p>':'')+'<input type="password" autocomplete="current-password" placeholder="Admin password" aria-label="Admin password" required><button class="primary">Sign in</button></form>'
  app.querySelector('form').onsubmit=e=>{e.preventDefault();token=app.querySelector('input').value.trim();sessionStorage.setItem('as.admin',token);list()}}
 const KIND={website:'Website',store:'Online store',app:'Mobile app',system:'System',unsure:'Not sure'}
-async function list(){document.getElementById('out').hidden=false;app.innerHTML='<p class="muted">Loading…</p>'
+async function list(){document.getElementById('out').hidden=false;document.getElementById('pw').hidden=false;app.innerHTML='<p class="muted">Loading…</p>'
  const items=await (await api('/api/admin/briefs')).json()
  app.innerHTML='<p class="muted">'+items.length+(items.length===1?' brief':' briefs')+'</p>'+(items.length?'':'<div class="empty">No briefs yet. Share the "Start a project" page with your clients.</div>')
  for(const b of items){const c=document.createElement('button');c.className='card';c.innerHTML='<b>'+esc(b.business||b.name)+'</b><span class="id">'+esc(b.id)+'</span><small>'+esc(b.name&&b.business?b.name+' · ':'')+'<span class="pill">'+esc(KIND[b.kind]||b.kind)+'</span>'+b.features+' features</small><small>'+new Date(b.created).toLocaleDateString()+'</small>';c.onclick=()=>open(b.id);app.append(c)}}
@@ -72,6 +72,14 @@ async function open(id){app.innerHTML='<p class="muted">Loading…</p>'
  app.querySelector('#zip').onclick=async e=>{e.preventDefault();const blob=await (await api('/api/admin/briefs/'+id+'/zip')).blob(),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=id+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
  app.querySelector('#del').onclick=async()=>{if(!confirm('Delete brief '+id+'? This cannot be undone.'))return;await api('/api/admin/briefs/'+id,{method:'DELETE'});toast('Deleted');list()}
  scrollTo(0,0)}
+function changePw(){app.innerHTML='<button id="back">← All briefs</button><form class="login" style="margin-top:6vh"><h1>Change password</h1><p class="muted">At least 10 characters. A few random words are easy to remember and hard to guess.</p><input type="password" name="a" autocomplete="new-password" placeholder="New password" aria-label="New password" required minlength="10"><input type="password" name="b" autocomplete="new-password" placeholder="Repeat the new password" aria-label="Repeat the new password" required><p class="err" style="color:#ffa69b;margin:0" hidden></p><button class="primary">Save the new password</button></form>'
+ app.querySelector('#back').onclick=list;const f=app.querySelector('form'),err=f.querySelector('.err')
+ f.onsubmit=async e=>{e.preventDefault();const a=f.a.value,b=f.b.value;err.hidden=true
+  if(a.length<10){err.textContent='Use at least 10 characters.';err.hidden=false;return}if(a!==b){err.textContent='The two passwords are different.';err.hidden=false;return}
+  const r=await api('/api/admin/password',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:a})});const j=await r.json()
+  if(!r.ok){err.textContent=j.error||'Could not save.';err.hidden=false;return}
+  token=a;sessionStorage.setItem('as.admin',token);toast('Password changed');list()}}
+document.getElementById('pw').onclick=changePw
 document.getElementById('out').onclick=()=>{sessionStorage.removeItem('as.admin');token='';login()}
 token?list().catch(()=>{}):login()
 </script></html>`
