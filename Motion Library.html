@@ -327,6 +327,7 @@ h2{font-size:clamp(34px,5vw,60px);font-weight:500;letter-spacing:-.05em;line-hei
 .meta .row button{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--background);color:var(--text);cursor:pointer;display:grid;place-items:center;transition:border-color .2s,transform .3s var(--ease-back)}
 .meta .row button:hover{border-color:var(--focus-ring);transform:rotate(-12deg)}.meta .row svg{width:17px;height:17px}
 footer{border-top:1px solid var(--border);padding:32px 0 48px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.credit{flex-basis:100%;order:9;font-size:14px;color:var(--muted)}.credit a{color:var(--text);text-decoration:underline;text-underline-offset:4px}.credit svg{width:15px;height:15px;vertical-align:-2px;margin-inline:4px 5px}.credit b{color:var(--text);font-weight:600}
 #toast{position:fixed;bottom:24px;left:50%;translate:-50% 0;background:var(--text);color:var(--surface);border-radius:14px;padding:14px 22px;z-index:30;animation:as-drop .45s var(--ease-back)}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 /* demo content */
@@ -356,7 +357,7 @@ footer{border-top:1px solid var(--border);padding:32px 0 48px;color:var(--muted)
 <div class="curves" id="curveList"></div></section>
 <div class="library" id="sections"></div>
 </main>
-<footer class="wrap"><span>AS Design UI · Motion Library</span><a href="https://aboodiqtr.github.io/">Abdulrahman’s portfolio ↗</a></footer>
+<footer class="wrap"><span>AS Design UI · Motion Library</span><a href="https://aboodiqtr.github.io/">Abdulrahman’s portfolio ↗</a><span class=credit>Designed and built by <a href="https://aboodiqtr.github.io/">Abdulrahman Sharaf Addin</a> with <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="var(--primary)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path fill="var(--accent)" d="M7 7h2v2H7Z"/></svg><b>AS Design UI</b>, his own design system.</span></footer>
 <div role="status" aria-live="polite" id="toast" hidden></div>
 <script>
 const steps=[50,100,200,300,400,500,600,700,800,900,950]
