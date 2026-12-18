@@ -629,7 +629,6 @@ header nav a{background:var(--surface);padding:12px;border-radius:12px}
 .bf-sum{display:grid;gap:10px;margin:0;padding:0;list-style:none}.bf-sum li{padding:12px 14px;border-radius:14px;background:var(--background);border:1px solid var(--border)}.bf-sum b{display:block;font-size:13px;color:var(--muted);font-weight:600}
 .bf-done{text-align:center;padding:10px 0}.bf-done .bf-ref{font:700 clamp(28px,5vw,40px) ui-monospace,monospace;letter-spacing:.04em;color:var(--primary);margin:12px 0}
 .bf-done ol{text-align:start;max-width:440px;margin:18px auto;line-height:1.7}
-.bf[dir=rtl] .bf-opt{padding:14px 46px 14px 16px}.bf[dir=rtl] .bf-opt:before{left:auto;right:16px}.bf[dir=rtl] .chips .bf-opt{padding:10px 40px 10px 16px}.bf[dir=rtl] .chips .bf-opt:before{right:14px}
 .bf[dir=rtl]{font-family:"IBM Plex Sans Arabic",Geist,system-ui;letter-spacing:0}.bf[dir=rtl] *{letter-spacing:0}
 @media(prefers-reduced-motion:no-preference){.bf-step>*{animation:bfIn .45s var(--ease) both}.bf-step>*:nth-child(2){animation-delay:.04s}.bf-step>*:nth-child(3){animation-delay:.08s}.bf-step>*:nth-child(n+4){animation-delay:.12s}@keyframes bfIn{from{opacity:0;transform:translateY(10px)}}}
 @media(max-width:540px){.bf-opts{grid-template-columns:1fr}.bf-top{flex-wrap:wrap}.bf-progress{flex-basis:100%;order:2}.bf-nav .cta{flex:1}}
@@ -638,6 +637,8 @@ header nav a{background:var(--surface);padding:12px;border-radius:12px}
 .bf .bf-opt[aria-pressed],.bf button:hover{text-decoration:none}.bf .bf-opt[aria-pressed=true]{color:var(--text)}
 @media(max-width:540px){.bf .bf-nav .cta{flex:1}}
 .bf form.bf-card{display:block}.bf small{letter-spacing:0;font-size:13.5px}.bf-step h3:focus{outline:none}
+.bf .bf-step .bf-opt{padding:14px 16px;padding-inline-start:48px}.bf .bf-step .bf-opt:before{left:auto;inset-inline-start:16px}
+.bf .bf-step .chips .bf-opt{padding:10px 16px;padding-inline-start:42px}.bf .bf-step .chips .bf-opt:before{inset-inline-start:14px}
 /*@@END-BRIEF-css*/
 </style>
 <body id=top><script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("intro")</script>
