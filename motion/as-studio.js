@@ -202,7 +202,7 @@ function drawStill(){order();if(mode==='photo'){const o=opt();paintBackground(o,
   for(const e of els){ctx.save();ctx.translate(e.x,e.y);ctx.drawImage(e.sp,-e.w/2,-e.h/2,e.w,e.h);ctx.restore();ctx.save();ctx.strokeStyle=getComputedStyle(root).getPropertyValue('--focus-ring');ctx.setLineDash([6,5]);ctx.lineWidth=2;ctx.strokeRect(e.x-e.w/2,e.y-e.h/2,e.w,e.h);ctx.restore()}}
  else draw(enterEnd()+.3)}
 function loop(now){if(!playing)return;const t=(now-start)/1000,end=clipEnd()
- draw(t);if(t<end)requestAnimationFrame(loop);else playing=false}
+ draw(t);if(t<end)requestAnimationFrame(loop);else{playing=false;if(opt().ending==='exit')draw(enterEnd()+HOLD/2)}}
 function play(){if(!els.length)return;root.classList.remove('picking');seed=7;els.forEach(e=>{e.r=rand();e.r2=rand();e.r3=rand()});order();if(reduce){draw(total()+1);return}start=performance.now();if(!playing){playing=true;requestAnimationFrame(loop)}}
 function loadFlat(source,name){mode='flat';img=source;bgLayer=null;root.classList.remove('picking');els=analyseFlat(source);renderChips();status(els.length+(els.length===1?' element':' elements')+(name?' · '+name:''));play()}
 function load(source,name){$s('[name=kind]').value==='photo'?startPhoto(source,name):loadFlat(source,name)}
