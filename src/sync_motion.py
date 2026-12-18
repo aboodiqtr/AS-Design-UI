@@ -20,6 +20,29 @@ end = template.index('// ---------- pixel field')
 builder = template[start:end]
 
 SECTION_CSS = r'''
+/* Motion Studio */
+#studio{border-top:1px solid var(--border);padding-top:36px}
+#studio .lab-head{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end}#studio h2.big{font-size:clamp(34px,5vw,60px);font-weight:500;letter-spacing:-.05em;line-height:1}#studio .lab-head p{font-size:17px;max-width:48ch}
+@media(max-width:900px){#studio .lab-head{grid-template-columns:1fr}}
+.studio{display:grid;grid-template-columns:260px 1fr;gap:16px;margin-top:28px;align-items:start}
+.panel-s{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--border);border-radius:24px;background:var(--surface)}
+.panel-s label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--text)}.panel-s output{float:right;font:12px ui-monospace,monospace;color:var(--muted)}
+.panel-s select{font:inherit;font-weight:500;padding:9px 10px;border-radius:10px;border:1px solid var(--border);background:var(--background);color:var(--text);min-height:0}
+.panel-s input[type=range],.bar-s input[type=range]{accent-color:var(--primary);padding:0;border:0;min-height:0;background:none}
+.drop{position:relative;display:grid!important;place-items:center;text-align:center;gap:2px!important;padding:22px 12px;border:2px dashed var(--border);border-radius:16px;cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--focus-ring);background:var(--primary-subtle)}.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}.drop span{font-weight:400;color:var(--muted);font-size:12px}
+.panel-s .sample{min-height:0;padding:9px;border-radius:100px;font-size:13px}
+.fx{border:1px solid var(--border);border-radius:14px;padding:8px 12px 10px;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}.fx legend{font-size:12px;font-weight:600;padding:0 4px}.fx label{display:flex!important;align-items:center;gap:6px!important;font-weight:500!important;font-size:12.5px!important}.fx input{accent-color:var(--primary);min-height:0;padding:0}
+.is-photo .flat-only{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:0;padding:5px 10px;border-radius:100px;font-size:12px;background:var(--primary-subtle);color:var(--on-primary-subtle);border-color:transparent}
+#studio.picking canvas{cursor:crosshair}
+.view-s{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:24px;overflow:hidden;background:var(--surface)}
+.view-s canvas{width:100%;aspect-ratio:16/10;display:block;background:repeating-conic-gradient(color-mix(in srgb,var(--border) 45%,transparent) 0 25%,transparent 0 50%) 0 0/18px 18px}
+.bar-s{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--border)}.bar-s input{flex:1}
+.bar-s button{min-height:0;padding:9px 16px;border-radius:100px;font-size:13px}.bar-s .export{background:var(--primary);color:var(--on-primary);border-color:transparent}
+.bar-s .count{font:12px ui-monospace,monospace;color:var(--muted);white-space:nowrap}
+@media(max-width:860px){.studio{grid-template-columns:1fr}.bar-s{flex-wrap:wrap}.bar-s input{flex-basis:100%;order:3}}
+
 /* the Motion section: one page with the theme preview, sharing its theme bar */
 #motion{border-top:1px solid var(--border);padding-top:36px}
 #motion .lab-head{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end}
@@ -53,7 +76,21 @@ SECTION_CSS = r'''
 @media(max-width:900px){#motion .lab-head{grid-template-columns:1fr}.curves{grid-template-columns:1fr}.cat-head{flex-direction:column;align-items:start}.cat-head p{text-align:start}.tile{grid-column:1/-1}}
 '''
 
-SECTION_HTML = '''<section id=motion aria-labelledby=motion-title><div class=lab-head><h2 class=big id=motion-title>Motion, in one colour.</h2><p>Twenty-one original motion presets and the three curves behind them. They follow the brand colour and mode you pick above, and rest when a visitor prefers less motion.</p></div>
+SECTION_HTML = '''<section id=studio aria-labelledby=studio-title><div class=lab-head><h2 class=big id=studio-title>Motion Studio</h2><p>Drop a logo or illustration, or a real photo: click the things in it and an AI model cuts each one out. The elements move with real physics under a cinematic camera, and the result exports as a video. Your image never leaves this browser.</p></div>
+<div class=studio><div class=panel-s>
+ <label class=drop><input type=file accept="image/*"><b>Drop an image</b><span>or click to choose · paste works too</span></label>
+ <label>Image type<select name=kind><option value=flat>Flat graphic · split by colour</option><option value=photo>Real photo · AI cut-out</option></select></label>
+ <button type=button class=sample>Use the sample</button>
+ <div class=chips hidden></div>
+ <label>Style<select name=style><option value=drop>Drop · physics</option><option value=cinema>Cinematic reveal</option><option value=assemble>Assemble</option><option value=pop>Pop</option><option value=rise>Rise</option><option value=pixel>Pixel build</option><option value=float>Float</option></select></label>
+ <label>Curve<select name=curve><option value=back>Overshoot</option><option value=ease>Ease out</option><option value=spring>Spring</option></select></label>
+ <label class=flat-only>Colours <output for=colors>5</output><input type=range name=colors min=2 max=10 value=5></label>
+ <label>Duration <output for=dur>0.9 s</output><input type=range name=dur min=0.3 max=2.5 step=0.1 value=0.9></label>
+ <label>Stagger <output for=stagger>70 ms</output><input type=range name=stagger min=0 max=300 step=10 value=70></label>
+ <fieldset class=fx><legend>Cinematic</legend><label><input type=checkbox name=camera checked> Camera push</label><label><input type=checkbox name=shadow checked> Shadows</label><label><input type=checkbox name=mblur checked> Motion blur</label><label><input type=checkbox name=vignette> Vignette</label><label><input type=checkbox name=light> Light sweep</label></fieldset>
+ <label class=flat-only>Background<select name=bg><option value=surface>Surface</option><option value=dark>Dark</option><option value=brand>Brand</option><option value=transparent>Transparent</option></select></label>
+</div><div class=view-s><canvas aria-label="Motion Studio preview"></canvas><div class=bar-s><button type=button class=play>▶ Play</button><input type=range name=scrub min=0 max=1 step=0.001 value=0 aria-label="Scrub the timeline"><span class=count>0 elements</span><button type=button class=export>Export video</button></div></div></div></section>
+<section id=motion aria-labelledby=motion-title><div class=lab-head><h2 class=big id=motion-title>Motion, in one colour.</h2><p>Twenty-one original motion presets and the three curves behind them. They follow the brand colour and mode you pick above, and rest when a visitor prefers less motion.</p></div>
 <div class=curves id=curveList></div><div id=sections></div></section>
 '''
 
@@ -62,7 +99,7 @@ SECTION_JS = 'const reduceMotion=reduce\n' + builder.replace("document.createEle
 {const setVars=(el,o)=>{for(const [k,v] of Object.entries(o))el.style.setProperty('--'+k,v)}
  const tones=()=>{all('.tile[data-tone=ink]').forEach(el=>setVars(el,dark?p.light:p.dark));all('.as-compare .side.light').forEach(el=>setVars(el,p.light));all('.as-compare .side.dark').forEach(el=>setVars(el,p.dark))}
  const d1=draw;draw=()=>{d1();tones()};tones()}
-''' + (here / 'motion/as-motion.js').read_text(encoding='utf-8') + r'''
+''' + (here / 'motion/as-motion.js').read_text(encoding='utf-8') + '\n;\n' + (here / 'motion/as-studio.js').read_text(encoding='utf-8') + r'''
 {const notes=[['Payment received','COSMALINE · 240 QAR'],['New message','Sara: Loved the new theme!'],['Build passed','Website Starter · main'],['Export ready','AS-Design-UI.css for both themes']];let ni=0
  $('addNote').onclick=()=>{const [t,b]=notes[ni++%notes.length];ASMotion.push($('notes'),t,b)};ASMotion.push($('notes'),'Welcome','Press the button to send another')
  all('.as-stack').forEach(s=>s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();s.click()}}))}
