@@ -21,11 +21,15 @@ const same=(a,b)=>{if(a.length!==b.length)return false;let d=0;for(let i=0;i<a.l
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')
 async function derive(pw,salt,iter){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits'])
  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:iter},k,256))}
-async function authed(req,env){const got=(req.headers.get('authorization')||'').replace(/^Bearer\s+/i,'');if(!got||got.length>200)return false
+async function authed(req,env){return checkPassword((req.headers.get('authorization')||'').replace(/^Bearer\s+/i,''),env)}
+async function checkPassword(got,env){if(!got||got.length>200)return false
  const stored=await env.BRIEFS.get('admin:password','json')
  if(stored)return same(await derive(got,stored.salt,stored.iter),stored.hash)
  return !!env.ADMIN_TOKEN&&same(got,env.ADMIN_TOKEN)}
 async function setPassword(req,env){let b;try{b=await req.json()}catch{return json({error:'Bad JSON'},400)}
+ // the current password must be typed again: an open session alone cannot change it
+ if(!await checkPassword(String(b.current||''),env))return json({error:'The current password is wrong.',field:'current'},403)
+ if(String(b.current)===String(b.password))return json({error:'The new password must be different.'},400)
  const pw=String(b.password||'');if(pw.length<10)return json({error:'Use at least 10 characters.'},400);if(pw.length>200)return json({error:'Too long.'},400)
  const salt=hex(crypto.getRandomValues(new Uint8Array(16))),iter=100000
  await env.BRIEFS.put('admin:password',JSON.stringify({salt,iter,hash:await derive(pw,salt,iter),changed:new Date().toISOString()}));return json({ok:true})}

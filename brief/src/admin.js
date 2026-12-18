@@ -72,12 +72,12 @@ async function open(id){app.innerHTML='<p class="muted">Loading…</p>'
  app.querySelector('#zip').onclick=async e=>{e.preventDefault();const blob=await (await api('/api/admin/briefs/'+id+'/zip')).blob(),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=id+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
  app.querySelector('#del').onclick=async()=>{if(!confirm('Delete brief '+id+'? This cannot be undone.'))return;await api('/api/admin/briefs/'+id,{method:'DELETE'});toast('Deleted');list()}
  scrollTo(0,0)}
-function changePw(){app.innerHTML='<button id="back">← All briefs</button><form class="login" style="margin-top:6vh"><h1>Change password</h1><p class="muted">At least 10 characters. A few random words are easy to remember and hard to guess.</p><input type="password" name="a" autocomplete="new-password" placeholder="New password" aria-label="New password" required minlength="10"><input type="password" name="b" autocomplete="new-password" placeholder="Repeat the new password" aria-label="Repeat the new password" required><p class="err" style="color:#ffa69b;margin:0" hidden></p><button class="primary">Save the new password</button></form>'
+function changePw(){app.innerHTML='<button id="back">← All briefs</button><form class="login" style="margin-top:6vh"><h1>Change password</h1><p class="muted">At least 10 characters. A few random words are easy to remember and hard to guess.</p><input type="password" name="c" autocomplete="current-password" placeholder="Current password" aria-label="Current password" required><input type="password" name="a" autocomplete="new-password" placeholder="New password" aria-label="New password" required minlength="10"><input type="password" name="b" autocomplete="new-password" placeholder="Repeat the new password" aria-label="Repeat the new password" required><p class="err" style="color:#ffa69b;margin:0" hidden></p><button class="primary">Save the new password</button></form>'
  app.querySelector('#back').onclick=list;const f=app.querySelector('form'),err=f.querySelector('.err')
- f.onsubmit=async e=>{e.preventDefault();const a=f.a.value,b=f.b.value;err.hidden=true
+ f.onsubmit=async e=>{e.preventDefault();const c=f.c.value,a=f.a.value,b=f.b.value;err.hidden=true
   if(a.length<10){err.textContent='Use at least 10 characters.';err.hidden=false;return}if(a!==b){err.textContent='The two passwords are different.';err.hidden=false;return}
-  const r=await api('/api/admin/password',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:a})});const j=await r.json()
-  if(!r.ok){err.textContent=j.error||'Could not save.';err.hidden=false;return}
+  const r=await api('/api/admin/password',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({current:c,password:a})});const j=await r.json()
+  if(!r.ok){err.textContent=j.error||'Could not save.';err.hidden=false;if(j.field==='current'){f.c.value='';f.c.focus()}return}
   token=a;sessionStorage.setItem('as.admin',token);toast('Password changed');list()}}
 document.getElementById('pw').onclick=changePw
 document.getElementById('out').onclick=()=>{sessionStorage.removeItem('as.admin');token='';login()}
