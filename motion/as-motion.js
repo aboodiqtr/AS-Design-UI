@@ -48,7 +48,15 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){play(e
 all(PLAYS).forEach(el=>{if(el.matches('.as-cascade'))split(el);io.observe(el)})
 
 // Glow button follows the pointer
-all('.as-glow').forEach(b=>b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--gx',e.clientX-r.left+'px');b.style.setProperty('--gy',e.clientY-r.top+'px')}))
+all('.as-glow').forEach(b=>{
+ const position=e=>{
+  const r=b.getBoundingClientRect()
+  b.style.setProperty('--gx',(e.clientX-r.left)+'px')
+  b.style.setProperty('--gy',(e.clientY-r.top)+'px')
+ }
+ b.addEventListener('pointerdown',position)
+ b.addEventListener('pointermove',position)
+})
 
 // Confirm button: busy, then done, then back to idle
 all('.as-confirm').forEach(b=>b.addEventListener('click',()=>{
