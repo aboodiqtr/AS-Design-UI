@@ -34,7 +34,7 @@ SECTION_CSS = r'''
 .panel-s .sample{min-height:0;padding:9px;border-radius:100px;font-size:13px}
 .fx{border:1px solid var(--border);border-radius:14px;padding:8px 12px 10px;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}.fx legend{font-size:12px;font-weight:600;padding:0 4px}.fx label{display:flex!important;align-items:center;gap:6px!important;font-weight:500!important;font-size:12.5px!important}.fx input{accent-color:var(--primary);min-height:0;padding:0}
 .is-photo .flat-only{display:none!important}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:0;padding:5px 10px;border-radius:100px;font-size:12px;background:var(--primary-subtle);color:var(--on-primary-subtle);border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips[hidden]{display:none}.chips button{min-height:0;padding:5px 10px;border-radius:100px;font-size:12px;background:var(--primary-subtle);color:var(--on-primary-subtle);border-color:transparent}
 #studio.picking canvas{cursor:crosshair}
 .view-s{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:24px;overflow:hidden;background:var(--surface)}
 .view-s canvas{width:100%;aspect-ratio:16/10;display:block;background:repeating-conic-gradient(color-mix(in srgb,var(--border) 45%,transparent) 0 25%,transparent 0 50%) 0 0/18px 18px}
@@ -76,17 +76,20 @@ SECTION_CSS = r'''
 @media(max-width:900px){#motion .lab-head{grid-template-columns:1fr}.curves{grid-template-columns:1fr}.cat-head{flex-direction:column;align-items:start}.cat-head p{text-align:start}.tile{grid-column:1/-1}}
 '''
 
-SECTION_HTML = '''<section id=studio aria-labelledby=studio-title><div class=lab-head><h2 class=big id=studio-title>Motion Studio</h2><p>Drop a logo or illustration, or a real photo: click the things in it and an AI model cuts each one out. The elements move with real physics under a cinematic camera, and the result exports as a video. Your image never leaves this browser.</p></div>
+SECTION_HTML = '''<section id=studio aria-labelledby=studio-title><div class=lab-head><h2 class=big id=studio-title>Motion Studio</h2><p>Drop a logo or illustration, or a real photo: click the things in it and an AI model cuts each one out. Pick a motion personality; the biggest element leads, the rest follow on arcs, with real physics, a cinematic camera, beat sync and a clean exit. Export a video. Your image never leaves this browser.</p></div>
 <div class=studio><div class=panel-s>
  <label class=drop><input type=file accept="image/*"><b>Drop an image</b><span>or click to choose · paste works too</span></label>
  <label>Image type<select name=kind><option value=flat>Flat graphic · split by colour</option><option value=photo>Real photo · AI cut-out</option></select></label>
  <button type=button class=sample>Use the sample</button>
  <div class=chips hidden></div>
+ <label>Personality<select name=persona><option value=playful>Playful · bouncy</option><option value=premium>Premium · calm</option><option value=corporate>Corporate · clean</option><option value=energetic>Energetic · fast</option><option value=custom>Custom</option></select></label>
  <label>Style<select name=style><option value=drop>Drop · physics</option><option value=cinema>Cinematic reveal</option><option value=assemble>Assemble</option><option value=pop>Pop</option><option value=rise>Rise</option><option value=pixel>Pixel build</option><option value=float>Float</option></select></label>
- <label>Curve<select name=curve><option value=back>Overshoot</option><option value=ease>Ease out</option><option value=spring>Spring</option></select></label>
+ <label>Curve<select name=curve><option value=back>Overshoot</option><option value=ease>Ease out</option><option value=spring>Spring</option><option value=premium>Premium</option><option value=corporate>Corporate</option><option value=expo>Expo out</option></select></label>
  <label class=flat-only>Colours <output for=colors>5</output><input type=range name=colors min=2 max=10 value=5></label>
  <label>Duration <output for=dur>0.9 s</output><input type=range name=dur min=0.3 max=2.5 step=0.1 value=0.9></label>
  <label>Stagger <output for=stagger>70 ms</output><input type=range name=stagger min=0 max=300 step=10 value=70></label>
+ <label>Ending<select name=ending><option value=exit>Hold, then exit</option><option value=hold>Hold on the final frame</option></select></label>
+ <label>Beat sync<select name=bpm><option value=0>Off</option><option value=90>90 BPM</option><option value=120>120 BPM</option><option value=128>128 BPM</option></select></label>
  <fieldset class=fx><legend>Cinematic</legend><label><input type=checkbox name=camera checked> Camera push</label><label><input type=checkbox name=shadow checked> Shadows</label><label><input type=checkbox name=mblur checked> Motion blur</label><label><input type=checkbox name=vignette> Vignette</label><label><input type=checkbox name=light> Light sweep</label></fieldset>
  <label class=flat-only>Background<select name=bg><option value=surface>Surface</option><option value=dark>Dark</option><option value=brand>Brand</option><option value=transparent>Transparent</option></select></label>
 </div><div class=view-s><canvas aria-label="Motion Studio preview"></canvas><div class=bar-s><button type=button class=play>▶ Play</button><input type=range name=scrub min=0 max=1 step=0.001 value=0 aria-label="Scrub the timeline"><span class=count>0 elements</span><button type=button class=export>Export video</button></div></div></div></section>
