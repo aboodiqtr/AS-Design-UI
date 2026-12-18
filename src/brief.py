@@ -26,5 +26,7 @@ data = data.replace('<a href="#contact" class=cta>Start a project', '<a href="#b
 # phones hide the header button, so the menu links the brief too
 if 'href="#brief">Start a project</a>' not in data:
     data = data.replace('<a href="#docs">Docs</a>', '<a href="#docs">Docs</a><a href="#brief">Start a project</a>', 1)
+# the footer's "Project brief" opens the brief, and the owner's link opens the private briefs page
+data = data.replace('<a href="#contact">Project brief</a></nav>', '<a href="#brief">Project brief</a><a href="https://as-design-ui-briefs.3boodi-y7ia.workers.dev/admin" rel="nofollow noopener" target="_blank">Owner</a></nav>', 1)
 page.write_text(data, encoding='utf8')
 print('Synced the brief page into Website Starter.html')

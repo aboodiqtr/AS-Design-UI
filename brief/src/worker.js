@@ -5,6 +5,7 @@
 //   GET  /api/admin/briefs/:id  answers + the six documents
 //   GET  /api/admin/briefs/:id/zip   the six documents as a .zip
 //   DELETE /api/admin/briefs/:id
+//   POST /api/admin/password   change the admin password (stored as a salted PBKDF2 hash)
 // The documents are written from the stored answers each time they are opened, so template improvements
 // apply to old briefs too.
 import {generateDocs,normalise} from './docs.js'
@@ -15,8 +16,19 @@ const json=(b,s=200)=>new Response(JSON.stringify(b),{status:s,headers:{'content
 const ALPHA='ABCDEFGHJKMNPQRSTUVWXYZ23456789'
 const newId=()=>'AS-'+[...crypto.getRandomValues(new Uint8Array(5))].map(b=>ALPHA[b%ALPHA.length]).join('')
 
-function authed(req,env){const want=env.ADMIN_TOKEN||'',got=(req.headers.get('authorization')||'').replace(/^Bearer\s+/i,'')
- if(!want||got.length!==want.length)return false;let d=0;for(let i=0;i<got.length;i++)d|=got.charCodeAt(i)^want.charCodeAt(i);return d===0}
+// The owner's password: ADMIN_TOKEN at first; once changed on the admin page, a salted PBKDF2 hash in KV.
+const same=(a,b)=>{if(a.length!==b.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);return d===0}
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')
+async function derive(pw,salt,iter){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits'])
+ return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:iter},k,256))}
+async function authed(req,env){const got=(req.headers.get('authorization')||'').replace(/^Bearer\s+/i,'');if(!got||got.length>200)return false
+ const stored=await env.BRIEFS.get('admin:password','json')
+ if(stored)return same(await derive(got,stored.salt,stored.iter),stored.hash)
+ return !!env.ADMIN_TOKEN&&same(got,env.ADMIN_TOKEN)}
+async function setPassword(req,env){let b;try{b=await req.json()}catch{return json({error:'Bad JSON'},400)}
+ const pw=String(b.password||'');if(pw.length<10)return json({error:'Use at least 10 characters.'},400);if(pw.length>200)return json({error:'Too long.'},400)
+ const salt=hex(crypto.getRandomValues(new Uint8Array(16))),iter=100000
+ await env.BRIEFS.put('admin:password',JSON.stringify({salt,iter,hash:await derive(pw,salt,iter),changed:new Date().toISOString()}));return json({ok:true})}
 
 // ---------- a small store-only zip ----------
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})()
@@ -52,7 +64,11 @@ export default {async fetch(req,env){
  if(path==='/'||path==='/admin')return new Response(ADMIN_HTML,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-frame-options':'DENY','referrer-policy':'no-referrer','content-security-policy':"default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:"}})
  if(path==='/api/briefs'&&req.method==='POST')return create(req,env)
  if(path.startsWith('/api/admin/')){
-  if(!authed(req,env))return json({error:'Wrong password'},401)
+  // at most 10 wrong passwords an hour from one address
+  const ip=req.headers.get('cf-connecting-ip')||'?',fk='fail:'+ip+':'+Math.floor(Date.now()/3600000),fails=+(await env.BRIEFS.get(fk)||0)
+  if(fails>=10)return json({error:'Too many wrong passwords. Try again in an hour.'},429)
+  if(!await authed(req,env)){await env.BRIEFS.put(fk,String(fails+1),{expirationTtl:3700});return json({error:'Wrong password'},401)}
+  if(path==='/api/admin/password'&&req.method==='POST')return setPassword(req,env)
   if(path==='/api/admin/briefs'&&req.method==='GET'){const out=[];let cursor
    do{const r=await env.BRIEFS.list({prefix:'brief:',cursor});out.push(...r.keys.map(k=>k.metadata).filter(Boolean));cursor=r.list_complete?null:r.cursor}while(cursor)
    return json(out.sort((a,b)=>b.created.localeCompare(a.created)))}
