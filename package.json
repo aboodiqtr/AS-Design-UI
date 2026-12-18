@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "pages": "python3 src/sync_motion.py && python3 src/build_motion.py",
-    "mcp:data": "node mcp/build.mjs"
+    "mcp:data": "node mcp/build.mjs",
+    "brief:data": "node brief/build.mjs"
   }
 }
