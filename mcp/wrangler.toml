@@ -1,0 +1,6 @@
+name = "as-design-ui-mcp"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+
+# Optional: to keep a deployment private, set a token with `npx wrangler secret put ACCESS_TOKEN`.
+# Clients then send it as `Authorization: Bearer <token>`. Without it the server is open to everyone.
