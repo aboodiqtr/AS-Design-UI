@@ -599,10 +599,50 @@ header nav a{background:var(--surface);padding:12px;border-radius:12px}
 @media(min-width:951px){header #asNav{gap:clamp(10px,1.2vw,18px);font-size:14px}header.flex{gap:10px}header .cta{font-size:14px;padding-inline:14px}}
 @media(min-width:951px) and (max-width:1100px){header #asNav a:last-child{display:none}}
 /*@@END-SCREENS-css*/
+/*@@BRIEF-css*/
+.bf{max-width:760px}
+.bf-top{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.bf-progress{flex:1;height:8px;border-radius:99px;background:var(--border);overflow:hidden}.bf-progress i{display:block;height:100%;width:var(--p,0%);background:var(--primary);border-radius:inherit;transition:width .5s var(--ease)}
+.bf-lang{display:flex;gap:4px;padding:3px;border:1px solid var(--border);border-radius:99px;background:var(--surface)}
+.bf-lang button{min-height:36px;padding:6px 14px;border:0;border-radius:99px;background:none;font-size:14px}.bf-lang [aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
+.bf-card{padding:clamp(20px,4vw,36px);border-radius:28px;background:var(--surface);border:1px solid var(--border)}
+.bf-step h3{font-size:clamp(22px,3vw,30px);letter-spacing:-.03em;line-height:1.2;margin:0 0 6px}
+.bf-step .bf-help{color:var(--muted);margin:0 0 22px;font-size:16px}
+.bf-step .bf-q{margin:26px 0 10px;font-weight:650;font-size:17px}.bf-step .bf-q:first-of-type{margin-top:0}
+.bf-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.bf-opts.chips{display:flex;flex-wrap:wrap;gap:8px}
+.bf-opt{position:relative;display:flex;flex-direction:column;gap:2px;min-height:56px;padding:14px 16px 14px 46px;border-radius:16px;border:1.5px solid var(--border);background:var(--background);text-align:start;font-weight:550;cursor:pointer;transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.bf-opt small{font-weight:400;color:var(--muted);font-size:13.5px}
+.bf-opt:before{content:'';position:absolute;left:16px;top:17px;width:18px;height:18px;border-radius:50%;border:2px solid var(--border);transition:all .2s}
+.bf-opt[data-multi]:before{border-radius:6px}
+.bf-opt[aria-pressed=true]{border-color:var(--primary);background:var(--primary-subtle);color:var(--on-primary-subtle,var(--text))}
+.bf-opt[aria-pressed=true]:before{background:var(--primary);border-color:var(--primary);box-shadow:inset 0 0 0 3px var(--background)}
+.bf-opt:active{transform:scale(.98)}
+.chips .bf-opt{min-height:46px;padding:10px 16px 10px 40px;border-radius:99px}.chips .bf-opt:before{left:14px;top:13px;width:16px;height:16px}
+.bf-step textarea,.bf-step input[type=text],.bf-step input[type=email],.bf-step input[type=tel]{width:100%;font:inherit;padding:13px 15px;border-radius:14px;border:1.5px solid var(--border);background:var(--background);color:var(--text)}
+.bf-step textarea{min-height:120px;resize:vertical}
+.bf-step label.bf-field{display:grid;gap:6px;margin-top:14px;font-weight:600}.bf-step label.bf-field small{font-weight:400;color:var(--muted)}
+.bf-color{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bf-color input[type=color]{width:56px;height:46px;padding:2px;border-radius:12px;border:1.5px solid var(--border);background:var(--background)}
+.bf-nav{display:flex;justify-content:space-between;gap:12px;margin-top:30px}.bf-nav .bf-back{background:none}.bf-nav [hidden]{display:none}
+.bf-error{margin:16px 0 0;color:var(--error);font-weight:550}
+.bf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.bf-sum{display:grid;gap:10px;margin:0;padding:0;list-style:none}.bf-sum li{padding:12px 14px;border-radius:14px;background:var(--background);border:1px solid var(--border)}.bf-sum b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.bf-done{text-align:center;padding:10px 0}.bf-done .bf-ref{font:700 clamp(28px,5vw,40px) ui-monospace,monospace;letter-spacing:.04em;color:var(--primary);margin:12px 0}
+.bf-done ol{text-align:start;max-width:440px;margin:18px auto;line-height:1.7}
+.bf[dir=rtl] .bf-opt{padding:14px 46px 14px 16px}.bf[dir=rtl] .bf-opt:before{left:auto;right:16px}.bf[dir=rtl] .chips .bf-opt{padding:10px 40px 10px 16px}.bf[dir=rtl] .chips .bf-opt:before{right:14px}
+.bf[dir=rtl]{font-family:"IBM Plex Sans Arabic",Geist,system-ui;letter-spacing:0}.bf[dir=rtl] *{letter-spacing:0}
+@media(prefers-reduced-motion:no-preference){.bf-step>*{animation:bfIn .45s var(--ease) both}.bf-step>*:nth-child(2){animation-delay:.04s}.bf-step>*:nth-child(3){animation-delay:.08s}.bf-step>*:nth-child(n+4){animation-delay:.12s}@keyframes bfIn{from{opacity:0;transform:translateY(10px)}}}
+@media(max-width:540px){.bf-opts{grid-template-columns:1fr}.bf-top{flex-wrap:wrap}.bf-progress{flex-basis:100%;order:2}.bf-nav .cta{flex:1}}
+/* the page's contact-form rules must not reach the brief */
+.bf form.bf-card{max-width:none;flex:none}.bf .bf-step input{width:100%;flex:none}.bf .bf-step input[type=color]{width:56px}.bf .bf-nav button{width:auto;flex:none}
+.bf .bf-opt[aria-pressed],.bf button:hover{text-decoration:none}.bf .bf-opt[aria-pressed=true]{color:var(--text)}
+@media(max-width:540px){.bf .bf-nav .cta{flex:1}}
+.bf form.bf-card{display:block}.bf small{letter-spacing:0;font-size:13.5px}.bf-step h3:focus{outline:none}
+/*@@END-BRIEF-css*/
 </style>
 <body id=top><script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("intro")</script>
 <a class=skip href="#main">Skip to content</a><aside class=controls aria-label="Theme preview"><label>Brand <input type=color id=picker name=brand autocomplete=off value="#332d52"></label><output id=hex for=picker translate=no></output><div class=presets role=group aria-label="Brand presets"></div><button id=theme>Dark mode</button><button id=export>Export CSS</button></aside>
-<header class=flex><a class=logo translate=no href="https://aboodiqtr.github.io/" aria-label="AS Design UI — Abdulrahman’s portfolio"><svg width="30" height="30" style="flex:none;vertical-align:middle" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="var(--primary,#1016da)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path fill="var(--focus-ring,#005aff)" d="M7 7h2v2H7Z"/></svg>AS Design UI</a><button id="asMenu" aria-expanded="false" aria-controls="asNav">Menu +</button><nav id="asNav" aria-label="Main"><a href="#home">Home</a><a href="#theme-studio">Theme Studio</a><a href="#components">Components</a><a href="#motion">Motion Library</a><a href="#studio">Motion Studio</a><a href="#docs">Docs</a><a href="https://aboodiqtr.github.io/">Portfolio ↗</a></nav><a href="#contact" class=cta>Start a project</a></header>
+<header class=flex><a class=logo translate=no href="https://aboodiqtr.github.io/" aria-label="AS Design UI — Abdulrahman’s portfolio"><svg width="30" height="30" style="flex:none;vertical-align:middle" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="var(--primary,#1016da)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path fill="var(--focus-ring,#005aff)" d="M7 7h2v2H7Z"/></svg>AS Design UI</a><button id="asMenu" aria-expanded="false" aria-controls="asNav">Menu +</button><nav id="asNav" aria-label="Main"><a href="#home">Home</a><a href="#theme-studio">Theme Studio</a><a href="#components">Components</a><a href="#motion">Motion Library</a><a href="#studio">Motion Studio</a><a href="#docs">Docs</a><a href="#brief">Start a project</a><a href="https://aboodiqtr.github.io/">Portfolio ↗</a></nav><a href="#brief" class=cta>Start a project</a></header>
 <main id=main tabindex=-1>
 <section class=hero id=home><div><small>DESIGN SYSTEM BY ABDULRAHMAN</small><h1>From first idea<br><span>to finished site.</span></h1><p>Choose one brand color to preview a complete website in light and dark modes. Export the CSS for your next project.</p><a class=cta href="#work">Explore our work</a></div><div class=pixel-slot aria-hidden=true></div><canvas id=field aria-hidden=true></canvas></section>
 <section id=work><div class=flex><h2>Selected work</h2><div class=tabs role=group aria-label="Filter work"><span id=slider></span><button aria-pressed=true>All work</button><button aria-pressed=false>Branding</button><button aria-pressed=false>Websites</button></div></div>
@@ -665,6 +705,22 @@ header nav a{background:var(--surface);padding:12px;border-radius:12px}
   <div class="flex"><button id="asNext"></button><button id="asPageCopy">Copy page</button></div></div></div>
 </section>
 <!--@@END-SCREENS-html-->
+<!--@@BRIEF-html-->
+<section id="brief" class="as-page" hidden aria-labelledby="brief-title">
+  <div class="as-heading"><div><small>AS DESIGN UI &nbsp; / &nbsp; 06</small><h2 id="brief-title" data-t="title">Start a project</h2></div>
+  <p data-t="lead">Answer a few simple questions about your idea. No technical knowledge needed: it takes about five minutes, and Abdulrahman gets everything he needs to plan and build it.</p></div>
+  <div class="bf" dir="ltr">
+    <div class="bf-top"><div class="bf-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Progress"><i></i></div>
+      <div class="bf-lang" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="ar">العربية</button></div></div>
+    <form class="bf-card" novalidate>
+      <div class="bf-step" aria-live="polite"></div>
+      <input class="bf-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="bf-error" role="alert" hidden></p>
+      <div class="bf-nav"><button type="button" class="bf-back"></button><button type="submit" class="cta bf-next"></button></div>
+    </form>
+  </div>
+</section>
+<!--@@END-BRIEF-html-->
 <!--@@MOTION-HTML-->
 <section id=studio aria-labelledby=studio-title><div class=lab-head><h2 class=big id=studio-title>Motion Studio</h2><p>Turn a logo, illustration or photo into motion graphics. Every shape becomes a layer on a timeline and moves on real springs, with a camera, shadows and film grain. Merge or delete layers when the split isn't right, then export a video. Your image never leaves this browser.</p></div>
 <div class=ed>
@@ -1630,7 +1686,7 @@ const browse=more.cloneNode(true)
 $('components').querySelector('.as-heading p').append(document.createElement('br'),browse)
 function route(){
  const id=location.hash.slice(1),target=$(id)
- const view=target?.closest('#motion')?'motion':target?.closest('#studio')?'studio':['docs','components','theme-studio'].includes(id)?id:'home'
+ const view=target?.closest('#motion')?'motion':target?.closest('#studio')?'studio':['docs','components','theme-studio','brief'].includes(id)?id:'home'
  for(const section of all('main>section')){
  const belongs=section.classList.contains('as-page')?section.id:['studio','motion'].includes(section.id)?section.id:'home'
  section.hidden=belongs!==view
@@ -1638,14 +1694,205 @@ function route(){
  for(const a of all('header nav a')){
  if(a.hash==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
  }
- document.title=({home:'Home',motion:'Motion Library',studio:'Motion Studio',components:'Components',docs:'Documentation','theme-studio':'Theme Studio'})[view]+' · AS Design UI'
+ document.title=({home:'Home',motion:'Motion Library',studio:'Motion Studio',components:'Components',docs:'Documentation','theme-studio':'Theme Studio',brief:'Start a project'})[view]+' · AS Design UI'
  menu(false)
  if(view==='home'){slide();field?.layout()}
  if(view!=='studio')q('#studio .st-play[aria-pressed=true]')?.click()
- if(target&&!['home','top','motion','studio','docs','components','theme-studio'].includes(id))target.scrollIntoView({behavior:'instant'})
+ if(target&&!['home','top','motion','studio','docs','components','theme-studio','brief'].includes(id))target.scrollIntoView({behavior:'instant'})
  else window.scrollTo({top:0,behavior:'instant'})
 }
 addEventListener('hashchange',route);route()
 })()
 /*@@END-SCREENS-js*/
+/*@@BRIEF-js*/
+// Start a project: a step-by-step brief for clients with no technical background.
+// The answers go to the brief server, which writes the six planning documents for Abdulrahman.
+;(()=>{
+const root=document.getElementById('brief');if(!root)return
+const BRIEF_API='https://as-design-ui-briefs.3boodi-y7ia.workers.dev/api/briefs',WA='97450955099'
+const C=(()=>{// The questions a client answers, in plain English and Arabic, and what each answer means for the build.
+// Shared by the brief page (it renders the questions) and the server (it writes the documents).
+
+const KINDS={
+ website:{en:'A website',ar:'موقع إلكتروني',hint:{en:'Pages that present your business',ar:'صفحات تعرّف بنشاطك'}},
+ store:{en:'An online store',ar:'متجر إلكتروني',hint:{en:'Sell products or services online',ar:'بيع منتجات أو خدمات عبر الإنترنت'}},
+ app:{en:'A mobile app',ar:'تطبيق جوال',hint:{en:'For iPhone and/or Android',ar:'للآيفون و/أو أندرويد'}},
+ system:{en:'A system for my work',ar:'نظام لإدارة عملي',hint:{en:'Manage staff, orders, stock, clients…',ar:'إدارة الموظفين أو الطلبات أو المخزون أو العملاء…'}},
+ unsure:{en:'I’m not sure yet',ar:'لست متأكداً بعد',hint:{en:'Describe the idea and we’ll decide together',ar:'صف فكرتك ونقرر معاً'}}}
+
+const PLATFORMS={web:{en:'In a web browser',ar:'في المتصفح'},ios:{en:'iPhone',ar:'آيفون'},android:{en:'Android',ar:'أندرويد'}}
+
+const AUDIENCES={
+ public:{en:'The public / my customers',ar:'الجمهور أو عملائي'},
+ business:{en:'Other businesses',ar:'شركات أخرى'},
+ staff:{en:'My staff',ar:'موظفيّ'},
+ students:{en:'Students or learners',ar:'طلاب أو متعلمون'},
+ members:{en:'Members of a group or community',ar:'أعضاء مجموعة أو مجتمع'}}
+
+const ROLES={
+ single:{en:'Only visitors; nobody manages it inside',ar:'زوار فقط، ولا أحد يديره من الداخل'},
+ admin:{en:'Customers, plus me as the owner who manages it',ar:'العملاء، وأنا كمالك أديره'},
+ staff:{en:'Customers, my staff and me, with different permissions',ar:'العملاء وموظفيّ وأنا، بصلاحيات مختلفة'},
+ vendors:{en:'Several sellers or providers, their customers, and me',ar:'عدة بائعين أو مقدّمي خدمة وعملاؤهم، وأنا'}}
+
+// Each feature: the plain question, and what it means technically.
+const FEATURES={
+ accounts:{en:'People can sign up and log in',ar:'يسجّل الناس حساباً ويدخلون إليه',
+  stories:['sign up with email or phone','log in and log out','reset a forgotten password','edit my profile'],
+  screens:['Sign up','Log in','Forgot password','Profile'],entities:['users'],weeks:1},
+ catalog:{en:'Show products or services with prices',ar:'عرض منتجات أو خدمات بأسعارها',
+  stories:['browse products or services by category','see a product’s photos, price and details'],
+  screens:['Catalogue','Category','Product details'],entities:['categories','products','product_images'],weeks:1},
+ cart:{en:'A cart and orders',ar:'سلة مشتريات وطلبات',
+  stories:['add items to a cart','check out and place an order','see my past orders and their status'],
+  screens:['Cart','Checkout','Order confirmation','My orders'],entities:['carts','cart_items','orders','order_items'],weeks:1.5},
+ payments:{en:'Take payments online',ar:'استلام المدفوعات عبر الإنترنت',
+  stories:['pay online by card or wallet','receive a receipt'],
+  screens:['Payment','Payment result'],entities:['payments'],weeks:1,integration:'Payment gateway'},
+ booking:{en:'Book appointments or reservations',ar:'حجز مواعيد أو حجوزات',
+  stories:['see available times','book a slot','reschedule or cancel a booking'],
+  screens:['Services','Pick a time','Booking confirmation','My bookings'],entities:['services','availability','bookings'],weeks:1.5},
+ delivery:{en:'Delivery and order tracking',ar:'توصيل وتتبع الطلب',
+  stories:['save delivery addresses','follow my order’s status until it arrives'],
+  screens:['Addresses','Order tracking'],entities:['addresses','deliveries'],weeks:1},
+ chat:{en:'Chat between users',ar:'محادثة بين المستخدمين',
+  stories:['send and receive messages','see unread messages'],
+  screens:['Conversations','Chat'],entities:['conversations','messages'],weeks:1.5,integration:'Real-time messaging (WebSockets / SignalR)'},
+ notifications:{en:'Notifications (push, SMS or email)',ar:'إشعارات (تنبيهات أو رسائل نصية أو بريد)',
+  stories:['get notified when something important happens'],
+  screens:['Notifications'],entities:['notifications','devices'],weeks:.5,integration:'Push (Firebase Cloud Messaging), email and SMS providers'},
+ dashboard:{en:'A dashboard where I manage everything',ar:'لوحة تحكم أدير منها كل شيء',
+  stories:['manage content, users and records from one place','see what changed and who changed it'],
+  screens:['Admin dashboard','Manage records','Settings'],entities:['audit_logs'],weeks:1.5,admin:true},
+ reports:{en:'Reports and statistics',ar:'تقارير وإحصائيات',
+  stories:['see sales, usage or activity over time','export a report'],
+  screens:['Reports'],entities:[],weeks:1,admin:true},
+ content:{en:'Pages, news or a blog I edit myself',ar:'صفحات أو أخبار أو مدونة أعدّلها بنفسي',
+  stories:['read pages, news or articles'],
+  screens:['Home','About','News / blog','Article'],entities:['pages','posts'],weeks:1},
+ forms:{en:'Contact or request forms',ar:'نماذج تواصل أو طلبات',
+  stories:['send a question or request'],
+  screens:['Contact'],entities:['inquiries'],weeks:.5},
+ search:{en:'Search and filters',ar:'بحث وتصفية',
+  stories:['search and filter to find what I need quickly'],
+  screens:['Search results'],entities:[],weeks:.5},
+ reviews:{en:'Reviews and ratings',ar:'تقييمات ومراجعات',
+  stories:['rate and review what I bought or used','read other people’s reviews'],
+  screens:['Reviews'],entities:['reviews'],weeks:.5},
+ maps:{en:'Maps and locations',ar:'خرائط ومواقع',
+  stories:['see places on a map','share or choose my location'],
+  screens:['Map'],entities:['locations'],weeks:1,integration:'Maps (Google Maps or Mapbox)'},
+ uploads:{en:'Upload photos or files',ar:'رفع صور أو ملفات',
+  stories:['upload photos or documents'],
+  screens:['Upload'],entities:['files'],weeks:.5,integration:'File storage (S3-compatible, e.g. Cloudflare R2)'},
+ subscriptions:{en:'Memberships or subscriptions',ar:'عضويات أو اشتراكات',
+  stories:['choose a plan and subscribe','manage or cancel my subscription'],
+  screens:['Plans','My subscription'],entities:['plans','subscriptions'],weeks:1,integration:'Recurring billing'},
+ multilang:{en:'Arabic and English',ar:'العربية والإنجليزية',
+  stories:['use it in Arabic or English'],screens:[],entities:[],weeks:.5},
+ integrations:{en:'Connect to WhatsApp, Instagram or other tools',ar:'ربط بواتساب أو إنستغرام أو أدوات أخرى',
+  stories:['reach the business on WhatsApp and social media from inside it'],screens:[],entities:[],weeks:.5,integration:'WhatsApp Business / social APIs'},
+ ai:{en:'Smart features with AI',ar:'ميزات ذكية بالذكاء الاصطناعي',
+  stories:['get smart help, answers or suggestions'],screens:['Assistant'],entities:['ai_requests'],weeks:1.5,integration:'An AI model API (for example Claude)'}}
+
+const STYLES={
+ minimal:{en:'Simple and clean',ar:'بسيط ونظيف'},luxury:{en:'Luxurious and elegant',ar:'فاخر وأنيق'},
+ playful:{en:'Fun and colourful',ar:'مرح وملوّن'},corporate:{en:'Professional and serious',ar:'رسمي واحترافي'},
+ bold:{en:'Bold and modern',ar:'جريء وعصري'},warm:{en:'Warm and friendly',ar:'دافئ وودود'}}
+
+const USERS={start:{en:'Just starting: under 100 people',ar:'بداية: أقل من 100 شخص'},hundreds:{en:'Hundreds of people',ar:'مئات الأشخاص'},thousands:{en:'Thousands of people',ar:'آلاف الأشخاص'},large:{en:'Tens of thousands or more',ar:'عشرات الآلاف أو أكثر'}}
+const LAUNCH={asap:{en:'As soon as possible (about a month)',ar:'بأسرع وقت (حوالي شهر)'},q:{en:'In 2–3 months',ar:'خلال 2–3 أشهر'},half:{en:'In about 6 months',ar:'خلال 6 أشهر تقريباً'},flex:{en:'I’m flexible',ar:'الوقت مرن'}}
+const HAVE={domain:{en:'A domain name (like mybusiness.com)',ar:'اسم نطاق (مثل mybusiness.com)'},logo:{en:'A logo',ar:'شعار'},content:{en:'Texts and photos ready',ar:'نصوص وصور جاهزة'},existing:{en:'An existing site or system to replace',ar:'موقع أو نظام حالي سيُستبدل'},hosting:{en:'Hosting or a server',ar:'استضافة أو خادم'}}
+
+return {KINDS,PLATFORMS,AUDIENCES,ROLES,FEATURES,STYLES,USERS,LAUNCH,HAVE}})()
+const box=root.querySelector('.bf'),step=root.querySelector('.bf-step'),form=root.querySelector('form'),err=root.querySelector('.bf-error')
+const back=root.querySelector('.bf-back'),next=root.querySelector('.bf-next'),bar=root.querySelector('.bf-progress')
+const T={
+ en:{title:'Start a project',lead:'Answer a few simple questions about your idea. No technical knowledge needed: it takes about five minutes, and Abdulrahman gets everything he needs to plan and build it.',
+  start:'Let’s start',next:'Next',back:'Back',send:'Send my project',sending:'Sending…',
+  s0:['Tell us about your project','There are no wrong answers. Pick what feels closest, and skip what you don’t know: we will go through it together.'],
+  s1:['What would you like to build?','Choose the closest one.'],plat:'Where should it work?',
+  s2:['What is your idea?','Describe it as you would to a friend.'],sum:'In a few sentences, what should it do?',sumPh:'For example: I sell homemade cakes and want customers to order online and get them delivered.',prob:'What problem does it solve? How do people do this today?',probPh:'For example: orders come on WhatsApp and some get lost.',optional:'Optional',
+  s3:['Who will use it?','Pick everyone who will use it.'],aud:'Who is it for?',audOther:'Anyone else?',roles:'Who uses it, and who manages it?',
+  s4:['What should it be able to do?','Tick everything you would like. Not sure? Leave it: we can add it later.'],
+  s5:['How should it look and feel?','This helps with the design.'],style:'Pick up to three words',color:'Do you have a brand colour?',colorYes:'Yes, this one:',colorNo:'Not yet',dark:'A dark mode as well?',darkYes:'Yes',darkNo:'No',darkEither:'I don’t mind',likes:'Websites or apps you like the look of',likesPh:'Names or links, and what you like about them',
+  s6:['Size and timing','Rough answers are fine.'],users:'How many people will use it at first?',launch:'When would you like to launch?',have:'What do you already have?',budget:'Budget range',budgetPh:'For example: 5,000–10,000 QAR',
+  s7:['How can we reach you?','Abdulrahman will contact you to go through your project.'],name:'Your name',biz:'Business or project name',wa:'WhatsApp number',email:'Email',loc:'City and country',extra:'Anything else we should know?',needContact:'Please add your name, and a WhatsApp number or an email.',
+  s8:['Check and send','Make sure this looks right. You can go back to change anything.'],
+  done:['Thank you!','Your project has been sent. Your reference number is:'],next1:'Abdulrahman reads your answers and prepares a plan.',next2:'He contacts you to go through the details.',next3:'You get a clear proposal with the timeline.',notify:'Let Abdulrahman know on WhatsApp',again:'Start another project',
+  waMsg:'Hello Abdulrahman, I just sent my project brief on AS Design UI. My reference is ',failed:'Sending failed. Check your connection and try again.',kindQ:'What?',featQ:'Features',none:'—'},
+ ar:{title:'ابدأ مشروعك',lead:'أجب عن أسئلة بسيطة عن فكرتك. لا تحتاج أي خبرة تقنية: تستغرق خمس دقائق تقريباً، ويحصل عبدالرحمن على كل ما يحتاجه لتخطيط مشروعك وبنائه.',
+  start:'لنبدأ',next:'التالي',back:'رجوع',send:'أرسل مشروعي',sending:'جارٍ الإرسال…',
+  s0:['حدّثنا عن مشروعك','لا توجد إجابات خاطئة. اختر الأقرب لك، وتجاوز ما لا تعرفه: سنراجعه معاً.'],
+  s1:['ماذا تريد أن تبني؟','اختر الأقرب.'],plat:'أين يجب أن يعمل؟',
+  s2:['ما فكرتك؟','صفها كما تصفها لصديق.'],sum:'في بضع جمل، ماذا يجب أن يفعل؟',sumPh:'مثال: أبيع كيكاً منزلياً وأريد أن يطلب العملاء عبر الإنترنت ويصلهم بالتوصيل.',prob:'ما المشكلة التي يحلّها؟ وكيف يتم الأمر اليوم؟',probPh:'مثال: الطلبات تصل على واتساب وبعضها يضيع.',optional:'اختياري',
+  s3:['من سيستخدمه؟','اختر كل من سيستخدمه.'],aud:'لمن هو؟',audOther:'أحد آخر؟',roles:'من يستخدمه، ومن يديره؟',
+  s4:['ماذا تريد أن يفعل؟','اختر كل ما تريده. لست متأكداً؟ اتركه، ويمكن إضافته لاحقاً.'],
+  s5:['كيف تريد شكله وإحساسه؟','هذا يساعد في التصميم.'],style:'اختر حتى ثلاث كلمات',color:'هل لديك لون لعلامتك التجارية؟',colorYes:'نعم، هذا اللون:',colorNo:'ليس بعد',dark:'هل تريد وضعاً داكناً أيضاً؟',darkYes:'نعم',darkNo:'لا',darkEither:'لا يهم',likes:'مواقع أو تطبيقات يعجبك شكلها',likesPh:'أسماء أو روابط، وما يعجبك فيها',
+  s6:['الحجم والتوقيت','الإجابات التقريبية تكفي.'],users:'كم شخصاً سيستخدمه في البداية؟',launch:'متى تريد الإطلاق؟',have:'ما الذي لديك مسبقاً؟',budget:'نطاق الميزانية',budgetPh:'مثال: 5,000–10,000 ريال',
+  s7:['كيف نتواصل معك؟','سيتواصل معك عبدالرحمن لمراجعة مشروعك.'],name:'اسمك',biz:'اسم النشاط أو المشروع',wa:'رقم واتساب',email:'البريد الإلكتروني',loc:'المدينة والدولة',extra:'هل هناك شيء آخر يجب أن نعرفه؟',needContact:'أضف اسمك، ورقم واتساب أو بريداً إلكترونياً.',
+  s8:['راجع وأرسل','تأكد أن كل شيء صحيح. يمكنك الرجوع لتعديل أي شيء.'],
+  done:['شكراً لك!','تم إرسال مشروعك. رقمك المرجعي:'],next1:'يقرأ عبدالرحمن إجاباتك ويجهّز خطة.',next2:'يتواصل معك لمراجعة التفاصيل.',next3:'تحصل على عرض واضح مع الجدول الزمني.',notify:'أخبر عبدالرحمن على واتساب',again:'ابدأ مشروعاً آخر',
+  waMsg:'مرحباً عبدالرحمن، أرسلت للتو تفاصيل مشروعي عبر AS Design UI. رقمي المرجعي ',failed:'تعذّر الإرسال. تحقق من الاتصال وحاول مرة أخرى.',kindQ:'ماذا؟',featQ:'الميزات',none:'—'}}
+const blank=()=>({lang:document.documentElement.lang==='ar'?'ar':'en',contact:{},kind:'',platforms:[],idea:{audience:[]},roles:'',features:[],extra:'',look:{style:[],color:'',dark:'either',hasColor:false},scale:{have:[]}})
+let A=blank(),at=0,sentId=''
+try{const s=JSON.parse(localStorage.getItem('as.brief'));if(s&&s.answers){A={...A,...s.answers};at=Math.min(s.at||0,8)}}catch{}
+const save=()=>{try{localStorage.setItem('as.brief',JSON.stringify({answers:A,at}))}catch{}}
+const L=()=>T[A.lang],label=o=>o[A.lang]||o.en
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+const get=(path)=>path.split('.').reduce((o,k)=>o?.[k],A)
+const set=(path,v)=>{const ks=path.split('.'),last=ks.pop();let o=A;for(const k of ks)o=o[k]??=({});o[last]=v;save()}
+function opts(path,map,{multi=false,chips=false,max=0,hints=false}={}){
+ return '<div class="bf-opts'+(chips?' chips':'')+'" role="group">'+Object.entries(map).map(([k,o])=>{const v=get(path),on=multi?(v||[]).includes(k):v===k
+  return '<button type="button" class="bf-opt" data-path="'+path+'" data-key="'+k+'"'+(multi?' data-multi data-max="'+max+'"':'')+' aria-pressed="'+on+'">'+esc(label(o))+(hints&&o.hint?'<small>'+esc(label(o.hint))+'</small>':'')+'</button>'}).join('')+'</div>'}
+const field=(path,lab,{type='text',ph='',area=false,opt=false,auto=''}={})=>'<label class="bf-field">'+esc(lab)+(opt?' <small>('+esc(L().optional)+')</small>':'')+(area?'<textarea data-path="'+path+'" placeholder="'+esc(ph)+'">'+esc(get(path)||'')+'</textarea>':'<input type="'+type+'" data-path="'+path+'" value="'+esc(get(path)||'')+'" placeholder="'+esc(ph)+'"'+(auto?' autocomplete="'+auto+'"':'')+'>')+'</label>'
+const head=k=>'<h3 tabindex="-1">'+esc(L()[k][0])+'</h3><p class="bf-help">'+esc(L()[k][1])+'</p>'
+const q=t=>'<p class="bf-q">'+esc(t)+'</p>'
+const yesNo=(path,pairs)=>'<div class="bf-opts chips" role="group">'+pairs.map(([v,t])=>'<button type="button" class="bf-opt" data-path="'+path+'" data-key="'+v+'" aria-pressed="'+(String(get(path))===v)+'">'+esc(t)+'</button>').join('')+'</div>'
+const STEPS=[
+ ()=>head('s0'),
+ ()=>head('s1')+opts('kind',C.KINDS,{hints:true})+(A.kind==='app'||A.kind==='system'||A.kind==='unsure'?q(L().plat)+opts('platforms',C.PLATFORMS,{multi:true,chips:true}):''),
+ ()=>head('s2')+field('idea.summary',L().sum,{area:true,ph:L().sumPh})+field('idea.problem',L().prob,{area:true,ph:L().probPh,opt:true}),
+ ()=>head('s3')+q(L().aud)+opts('idea.audience',C.AUDIENCES,{multi:true,chips:true})+field('idea.audienceOther',L().audOther,{opt:true})+q(L().roles)+opts('roles',C.ROLES),
+ ()=>head('s4')+opts('features',C.FEATURES,{multi:true}),
+ ()=>head('s5')+q(L().style)+opts('look.style',C.STYLES,{multi:true,chips:true,max:3})+q(L().color)+'<div class="bf-color">'+yesNo('look.hasColor',[['true',L().colorYes],['false',L().colorNo]])+(A.look.hasColor?'<input type="color" data-path="look.color" value="'+esc(A.look.color||'#332d52')+'" aria-label="'+esc(L().color)+'">':'')+'</div>'
+  +q(L().dark)+yesNo('look.dark',[['yes',L().darkYes],['no',L().darkNo],['either',L().darkEither]])+field('look.likes',L().likes,{area:true,ph:L().likesPh,opt:true}),
+ ()=>head('s6')+q(L().users)+opts('scale.users',C.USERS)+q(L().launch)+opts('scale.launch',C.LAUNCH)+q(L().have)+opts('scale.have',C.HAVE,{multi:true,chips:true})+field('scale.budget',L().budget,{ph:L().budgetPh,opt:true}),
+ ()=>head('s7')+field('contact.name',L().name,{auto:'name'})+field('contact.business',L().biz,{opt:true,auto:'organization'})+field('contact.whatsapp',L().wa,{type:'tel',ph:'+974 …',auto:'tel'})+field('contact.email',L().email,{type:'email',opt:true,auto:'email'})+field('contact.location',L().loc,{opt:true})+field('extra',L().extra,{area:true,opt:true}),
+ ()=>{const sum=[[L().kindQ,A.kind?label(C.KINDS[A.kind]):L().none],[L().sum,A.idea.summary||L().none],[L().aud,(A.idea.audience||[]).map(k=>label(C.AUDIENCES[k])).join('، ')||L().none],[L().featQ,A.features.map(k=>label(C.FEATURES[k])).join('، ')||L().none],[L().launch,A.scale.launch?label(C.LAUNCH[A.scale.launch]):L().none],[L().name,[A.contact.name,A.contact.whatsapp||A.contact.email].filter(Boolean).join(' · ')||L().none]]
+  return head('s8')+'<ul class="bf-sum">'+sum.map(([k,v])=>'<li><b>'+esc(k)+'</b>'+esc(v)+'</li>').join('')+'</ul>'},
+ ()=>{const msg=L().waMsg+sentId
+  return '<div class="bf-done"><h3>'+esc(L().done[0])+'</h3><p class="bf-help">'+esc(L().done[1])+'</p><div class="bf-ref">'+esc(sentId)+'</div><ol><li>'+esc(L().next1)+'</li><li>'+esc(L().next2)+'</li><li>'+esc(L().next3)+'</li></ol>'
+   +'<p><a class="cta" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'">'+esc(L().notify)+'</a></p><p><button type="button" class="bf-again">'+esc(L().again)+'</button></p></div>'}]
+const LAST=STEPS.length-2
+function render(focus){
+ box.dir=A.lang==='ar'?'rtl':'ltr';box.lang=A.lang
+ root.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===A.lang))
+ root.querySelectorAll('[data-t]').forEach(e=>e.textContent=L()[e.dataset.t])
+ step.innerHTML=STEPS[at]();err.hidden=true
+ const pct=Math.round(at/LAST*100);bar.style.setProperty('--p',Math.min(100,pct)+'%');bar.setAttribute('aria-valuenow',Math.min(100,pct))
+ back.textContent=L().back;back.hidden=at===0||at>LAST
+ next.textContent=at===0?L().start:at===LAST?L().send:L().next;next.hidden=at>LAST
+ step.querySelectorAll('.bf-opt').forEach(b=>b.onclick=()=>{const path=b.dataset.path,k=b.dataset.key
+  if(b.hasAttribute('data-multi')){let v=[...(get(path)||[])];const max=+b.dataset.max;if(v.includes(k))v=v.filter(x=>x!==k);else{if(max&&v.length>=max)v.shift();v.push(k)};set(path,v)}
+  else set(path,path==='look.hasColor'?k==='true':k)
+  const y=scrollY;render();scrollTo(0,y)})
+ step.querySelectorAll('[data-path]:is(input,textarea)').forEach(i=>i.oninput=()=>set(i.dataset.path,i.value))
+ step.querySelector('.bf-again')?.addEventListener('click',()=>{A=blank();at=0;sentId='';save();render(true)})
+ if(focus){root.querySelector('.bf-card').scrollIntoView({block:'start',behavior:'instant'});step.querySelector('h3')?.focus({preventScroll:true})}}
+function valid(){if(at===7&&!(A.contact.name&&(A.contact.whatsapp||A.contact.email))){err.textContent=L().needContact;err.hidden=false;return false}return true}
+back.onclick=()=>{if(at>0){at--;save();render(true)}}
+form.onsubmit=async e=>{e.preventDefault();if(!valid())return
+ if(at<LAST){at++;save();render(true);return}
+ next.disabled=true;next.textContent=L().sending
+ const body={...A,look:{...A.look,color:A.look.hasColor?A.look.color||'#332d52':''},website:form.website.value}
+ try{const r=await fetch(BRIEF_API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}),j=await r.json().catch(()=>({}))
+  if(!r.ok||!j.id)throw new Error(j.error||L().failed)
+  sentId=j.id;at=LAST+1;try{localStorage.removeItem('as.brief')}catch{};render(true)}
+ catch(x){err.textContent=x.message&&x.message!=='Failed to fetch'?x.message:L().failed;err.hidden=false}
+ finally{next.disabled=false;if(at===LAST)next.textContent=L().send}}
+root.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{A.lang=b.dataset.lang;save();render()})
+render()
+})()
+/*@@END-BRIEF-js*/
 </script></body></html>

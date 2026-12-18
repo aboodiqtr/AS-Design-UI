@@ -1,0 +1,10 @@
+name = "as-design-ui-briefs"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+
+# Where the briefs are kept.
+[[kv_namespaces]]
+binding = "BRIEFS"
+id = "8950626eddb1446eb3f8659fbdb04d28"
+
+# The admin password is a secret, not set here: npx wrangler secret put ADMIN_TOKEN

@@ -145,7 +145,7 @@ const browse=more.cloneNode(true)
 $('components').querySelector('.as-heading p').append(document.createElement('br'),browse)
 function route(){
  const id=location.hash.slice(1),target=$(id)
- const view=target?.closest('#motion')?'motion':target?.closest('#studio')?'studio':['docs','components','theme-studio'].includes(id)?id:'home'
+ const view=target?.closest('#motion')?'motion':target?.closest('#studio')?'studio':['docs','components','theme-studio','brief'].includes(id)?id:'home'
  for(const section of all('main>section')){
  const belongs=section.classList.contains('as-page')?section.id:['studio','motion'].includes(section.id)?section.id:'home'
  section.hidden=belongs!==view
@@ -153,11 +153,11 @@ function route(){
  for(const a of all('header nav a')){
  if(a.hash==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
  }
- document.title=({home:'Home',motion:'Motion Library',studio:'Motion Studio',components:'Components',docs:'Documentation','theme-studio':'Theme Studio'})[view]+' · AS Design UI'
+ document.title=({home:'Home',motion:'Motion Library',studio:'Motion Studio',components:'Components',docs:'Documentation','theme-studio':'Theme Studio',brief:'Start a project'})[view]+' · AS Design UI'
  menu(false)
  if(view==='home'){slide();field?.layout()}
  if(view!=='studio')q('#studio .st-play[aria-pressed=true]')?.click()
- if(target&&!['home','top','motion','studio','docs','components','theme-studio'].includes(id))target.scrollIntoView({behavior:'instant'})
+ if(target&&!['home','top','motion','studio','docs','components','theme-studio','brief'].includes(id))target.scrollIntoView({behavior:'instant'})
  else window.scrollTo({top:0,behavior:'instant'})
 }
 addEventListener('hashchange',route);route()
