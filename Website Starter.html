@@ -419,6 +419,7 @@ html[dir=rtl] .as-switch:after{left:auto;right:4px}html[dir=rtl] .as-switch[aria
 @media(max-width:900px){#motion .lab-head{grid-template-columns:1fr}.curves{grid-template-columns:1fr}.cat-head{flex-direction:column;align-items:start}.cat-head p{text-align:start}.tile{grid-column:1/-1}}
 
 /*@@END-MOTION-CSS*/
+.credit{flex-basis:100%;order:9;font-size:14px;color:var(--muted)}.credit a{color:var(--text);text-decoration:underline;text-underline-offset:4px}.credit svg{width:15px;height:15px;vertical-align:-2px;margin-inline:4px 5px}.credit b{color:var(--text);font-weight:600}
 </style>
 <body id=top><script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("intro")</script>
 <a class=skip href="#main">Skip to content</a><aside class=controls aria-label="Theme preview"><label>Brand <input type=color id=picker name=brand autocomplete=off value="#332d52"></label><output id=hex for=picker translate=no></output><div class=presets role=group aria-label="Brand presets"></div><button id=theme>Dark mode</button><button id=export>Export CSS</button></aside>
@@ -440,7 +441,7 @@ html[dir=rtl] .as-switch:after{left:auto;right:4px}html[dir=rtl] .as-switch[aria
 <div class=curves id=curveList></div><div id=sections></div></section>
 <!--@@END-MOTION-HTML--><section id=contact class=flex><div><h2>Plan your project</h2><p>Use three questions to define your audience, goals and launch plans.</p></div><button class=cta id=openBrief>Preview the brief</button></section>
 </main>
-<footer class=flex><a href="https://aboodiqtr.github.io/" target="_blank" rel="noopener" style="color:inherit;text-underline-offset:4px;text-decoration:underline">Abdulrahman’s portfolio ↗</a><nav><a href="#work">Work</a><a href="#services">Services</a><a href="#motion">Motion</a><a href="#contact">Project brief</a></nav><a href="#top">Back to top</a></footer>
+<footer class=flex><a href="https://aboodiqtr.github.io/" target="_blank" rel="noopener" style="color:inherit;text-underline-offset:4px;text-decoration:underline">Abdulrahman’s portfolio ↗</a><nav><a href="#work">Work</a><a href="#services">Services</a><a href="#motion">Motion</a><a href="#contact">Project brief</a></nav><a href="#top">Back to top</a><span class=credit>Designed and built by <a href="https://aboodiqtr.github.io/">Abdulrahman Sharaf Addin</a> with <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="var(--primary)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path fill="var(--accent)" d="M7 7h2v2H7Z"/></svg><b>AS Design UI</b>, his own design system.</span></footer>
 <dialog id=brief aria-labelledby=briefTitle><h2 id=briefTitle>Project brief</h2><p>Who should visit the site? What should they be able to do? Which pages, content and integrations do you need on launch day?</p><button class=cta id=copy>Copy questions</button> <button id=close>Close</button><p role=status aria-live=polite id=result></p></dialog><div role=status aria-live=polite id=toast hidden></div>
 <script>
 const steps=[50,100,200,300,400,500,600,700,800,900,950]
