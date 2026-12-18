@@ -497,12 +497,114 @@ html[dir=rtl] .as-switch:after{left:auto;right:4px}html[dir=rtl] .as-switch[aria
 
 /*@@END-MOTION-CSS*/
 .credit{flex-basis:100%;order:9;font-size:14px;color:var(--muted)}.credit a{color:var(--text);text-decoration:underline;text-underline-offset:4px}.credit svg{width:15px;height:15px;vertical-align:-2px;margin-inline:4px 5px}.credit b{color:var(--text);font-weight:600}
+/*@@SCREENS-css*/
+main>[hidden],#motion>[hidden],.as-page [hidden],#asMenu,#asTopic{display:none!important}
+header nav{gap:clamp(15px,2vw,28px);font-size:15px}
+header nav [aria-current],.as-page [aria-pressed=true]{color:var(--focus-ring);text-decoration:underline;text-underline-offset:6px}
+.as-page{margin:56px 0}.as-page small{letter-spacing:.1em;font-size:12px}
+.as-heading{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:36px}
+.as-heading h2{font:500 clamp(34px,5vw,60px)/1.08 Geist,system-ui;letter-spacing:-.05em;margin-top:12px}
+.as-heading p{font-size:17px;max-width:46ch}
+.as-edit,.as-guide,.as-examples{display:grid;gap:20px;grid-template-columns:minmax(315px,1fr) minmax(0,2fr)}
+.as-panel{min-width:0;padding:24px;border-radius:24px;background:var(--surface);border:1px solid var(--border)}
+.as-page h3{font-size:20px}
+.as-colour,.as-buttons,.as-options,.as-filter,.as-edit label,.as-examples [data-type]>div{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.as-colour{margin:20px 0 14px;flex-wrap:nowrap;background:var(--background);border-radius:12px;border:1px solid var(--border);padding:4px 10px}
+.as-colour input{background:none;border:none;padding:0;font:16px monospace;min-width:0}
+#seed{cursor:pointer;width:44px}#seedHex{width:70%}
+.as-options{gap:9px;margin-bottom:22px}
+.as-options button{width:34px;min-height:34px;padding:0;border-radius:50%;border:1px solid var(--border)}
+.as-options [aria-pressed=true]{outline:2px solid var(--focus-ring);outline-offset:2px}
+.as-edit label{justify-content:space-between;min-height:58px;border-top:1px solid var(--border);font-size:15px;color:var(--muted)}
+.as-page select{color:var(--text);background:var(--surface);font:inherit;font-weight:550;min-height:44px;border:none;width:132px;cursor:pointer}
+#asReset{margin-top:18px;width:100%}
+.as-report,.as-examples .as-panel{font-family:var(--as-font),system-ui;border-radius:var(--as-radius);padding:var(--as-gap);box-shadow:var(--as-shadow)}
+.as-report{background:var(--background);margin:26px 0;border:1px solid var(--border)}
+.as-report small{font-size:15px;letter-spacing:0}
+#asBars{height:200px;display:flex;gap:clamp(3px,.6vw,9px);align-items:end;margin:40px 0 12px}
+#asBars i{flex:1;height:var(--h);border-radius:min(var(--as-radius),6px);background:color-mix(in oklab,var(--primary) 40%,var(--background));transform-origin:bottom}
+#asBars i:hover,#asBars i:last-child{background:var(--primary)}
+.as-months{display:grid;grid-template-columns:repeat(4,1fr);font-size:13px;color:var(--muted)}
+#asContrast,.as-tones,#asEmpty{margin-top:24px}
+#asContrast,.as-tones p{font-size:14px}
+#asScale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;margin-top:20px}
+#asScale button{padding:0;border:none;font:12px monospace;text-align:left}
+#asScale i{display:block;height:78px;border-radius:5px;margin-bottom:8px}
+.as-filter{justify-content:space-between;margin-bottom:22px}
+#asTabs button,#asNext,#asTopics button,.as-sample button,.as-examples .as-snippet{background:transparent;border:none;padding:0;font-size:15px}
+.as-examples{grid-template-columns:repeat(3,minmax(0,1fr))}
+.as-examples [data-type]>div{min-height:124px;justify-content:center;gap:8px}
+.as-examples input{max-width:100%;min-width:0;accent-color:var(--primary);background:var(--background)}
+.as-examples input[role=switch]{appearance:none;min-height:30px;width:52px;border:none;border-radius:32px;background:var(--border);padding:3px;cursor:pointer}
+.as-examples input[role=switch]:checked{background:var(--primary)}
+.as-examples input[role=switch]:before{content:'';display:block;width:24px;height:24px;border-radius:50%;background:var(--surface);transition:transform .24s var(--ease)}
+.as-examples input[role=switch]:checked:before{transform:translateX(22px);background:var(--on-primary)}
+.as-status b,.as-people b{font-size:13px;font-weight:550;border-radius:99px;padding:7px 12px;background:color-mix(in srgb,var(--tag,var(--primary)) 17%,var(--surface))}
+.as-status b:first-child{--tag:var(--success)}.as-status b:nth-child(2){--tag:var(--warning)}
+.as-people b{display:grid;place-items:center;width:46px;height:46px;background:var(--primary);color:var(--on-primary);margin-left:-12px}
+.as-people b:nth-child(2){background:var(--accent);color:var(--on-accent)}.as-people b:nth-child(3){background:var(--success);color:var(--on-success)}.as-people b:last-child{background:var(--text);color:var(--background)}
+#asProgress{padding:0;flex:1}.as-examples .as-snippet{color:var(--focus-ring);font-size:13px}
+.as-guide{grid-template-columns:24% minmax(0,1fr);gap:5%}
+#asTopics{display:flex;flex-direction:column;align-items:stretch}
+#asTopics>*{text-align:left;padding:10px 14px!important}
+#asTopics small{color:var(--muted);margin-top:10px}
+#asTopics [aria-pressed=true]{background:var(--primary-subtle);text-decoration:none}
+.as-reading{max-width:704px;min-width:0}.as-reading>*{margin-bottom:22px}
+.as-reading h2{margin-top:12px}.as-reading p{max-width:50ch;font-size:17px}
+.as-sample{border-radius:16px;padding:12px 22px 20px;background:var(--gray-950);color:var(--gray-100);font:14px monospace}
+.as-sample button{color:inherit}.as-sample pre{overflow:auto;line-height:1.7;color:var(--brand-200)}
+.as-page button:hover,.as-page a:hover{text-decoration:underline;text-underline-offset:4px}
+.as-page :focus-visible,#asMenu:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+.as-page,#studio,#motion{animation:asOpen .3s var(--ease)}
+#asBars i{animation:asRise .6s var(--ease)}
+@keyframes asOpen{from{opacity:0;transform:translateY(8px)}}
+@keyframes asRise{from{transform:scaleY(.1)}}
+}
+@media(max-width:1050px){header nav{gap:14px;font-size:14px}.as-examples{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:950px){
+#asMenu{display:block!important;padding:6px 12px;min-height:44px}
+header.flex{gap:10px}header .logo{margin-right:auto}header nav{display:none;order:5;width:100%}
+header nav.open{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 0}
+header nav a{background:var(--surface);padding:12px;border-radius:12px}
+}
+@media(max-width:790px){
+.as-heading,.as-edit,.as-guide,.as-examples{grid-template-columns:minmax(0,1fr);gap:18px}
+.as-page{margin:34px 0}.as-heading{margin-bottom:25px}.as-heading p{font-size:16px}
+.as-panel{padding:18px}.as-report,.as-examples .as-panel{padding:min(5vw,var(--as-gap))}
+#asBars{height:120px;margin-top:24px}
+#asScale button{font-size:10px}#asScale i{height:46px}
+.as-examples [data-type]>div{min-height:76px}
+#asTopics{display:none}#asTopic{display:block!important;width:100%;padding:8px 12px;border-radius:12px}
+.as-page input[type=search]{width:100%}.as-sample{padding:12px;font-size:13px}
+}
+@media(max-width:540px){header .cta{display:none}.as-options{gap:8px}.as-options button{width:32px;min-height:32px}.as-buttons{gap:10px}#asTabs button{font-size:14px}.as-page button{padding-inline:12px}.as-page .cta{font-size:14px}}
+
+@media(max-width:520px){
+  .controls .presets{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));justify-items:center;gap:2px}
+  .controls .presets button{width:min(6vw,28px);min-width:0;min-height:0;height:min(6vw,28px)}
+}
+@media(max-width:350px){
+  .controls .presets{grid-template-columns:repeat(6,1fr);gap:6px}
+  .controls .presets button{width:26px;height:26px}
+}
+@media(max-width:950px){header nav a{font-size:clamp(13px,3.65vw,16px)}}
+.as-page :is(.as-panel,.as-buttons) .cta{border-radius:var(--as-radius)}
+.preset-jumps{display:flex;justify-content:flex-start;gap:6px 22px;margin-top:24px;font-size:15px}
+.browse-motion{display:inline-block;color:var(--focus-ring);margin-top:10px;font-weight:550}
+.browse-motion:hover{text-decoration:underline}
+#sections .cat{scroll-margin-top:20px}
+@media(min-width:951px) and (max-width:1170px){header #asNav{gap:12px;font-size:14px}header .cta{display:none}}
+@media(max-width:540px){.preset-jumps{gap:0 16px}.preset-jumps a{font-size:14px}}
+@media(min-width:951px){header #asNav{gap:clamp(10px,1.2vw,18px);font-size:14px}header.flex{gap:10px}header .cta{font-size:14px;padding-inline:14px}}
+@media(min-width:951px) and (max-width:1100px){header #asNav a:last-child{display:none}}
+/*@@END-SCREENS-css*/
 </style>
 <body id=top><script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("intro")</script>
 <a class=skip href="#main">Skip to content</a><aside class=controls aria-label="Theme preview"><label>Brand <input type=color id=picker name=brand autocomplete=off value="#332d52"></label><output id=hex for=picker translate=no></output><div class=presets role=group aria-label="Brand presets"></div><button id=theme>Dark mode</button><button id=export>Export CSS</button></aside>
-<header class=flex><a class=logo translate=no href="https://aboodiqtr.github.io/" aria-label="AS Design UI — Abdulrahman’s portfolio"><svg width="30" height="30" style="flex:none;vertical-align:middle" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="var(--primary,#1016da)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path fill="var(--focus-ring,#005aff)" d="M7 7h2v2H7Z"/></svg>AS Design UI</a><nav><a href="#work">Work</a><a href="#services">Process</a><a href="#studio">Studio</a><a href="#motion">Motion</a><a href="https://aboodiqtr.github.io/">Portfolio ↗</a></nav><a href="#contact" class=cta>Start a project</a></header>
+<header class=flex><a class=logo translate=no href="https://aboodiqtr.github.io/" aria-label="AS Design UI — Abdulrahman’s portfolio"><svg width="30" height="30" style="flex:none;vertical-align:middle" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="var(--primary,#1016da)" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path fill="currentColor" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path fill="var(--focus-ring,#005aff)" d="M7 7h2v2H7Z"/></svg>AS Design UI</a><button id="asMenu" aria-expanded="false" aria-controls="asNav">Menu +</button><nav id="asNav" aria-label="Main"><a href="#home">Home</a><a href="#theme-studio">Theme Studio</a><a href="#components">Components</a><a href="#motion">Motion Library</a><a href="#studio">Motion Studio</a><a href="#docs">Docs</a><a href="https://aboodiqtr.github.io/">Portfolio ↗</a></nav><a href="#contact" class=cta>Start a project</a></header>
 <main id=main tabindex=-1>
-<section class=hero><div><small>DESIGN SYSTEM BY ABDULRAHMAN</small><h1>From first idea<br><span>to finished site.</span></h1><p>Choose one brand color to preview a complete website in light and dark modes. Export the CSS for your next project.</p><a class=cta href="#work">Explore our work</a></div><div class=pixel-slot aria-hidden=true></div><canvas id=field aria-hidden=true></canvas></section>
+<section class=hero id=home><div><small>DESIGN SYSTEM BY ABDULRAHMAN</small><h1>From first idea<br><span>to finished site.</span></h1><p>Choose one brand color to preview a complete website in light and dark modes. Export the CSS for your next project.</p><a class=cta href="#work">Explore our work</a></div><div class=pixel-slot aria-hidden=true></div><canvas id=field aria-hidden=true></canvas></section>
 <section id=work><div class=flex><h2>Selected work</h2><div class=tabs role=group aria-label="Filter work"><span id=slider></span><button aria-pressed=true>All work</button><button aria-pressed=false>Branding</button><button aria-pressed=false>Websites</button></div></div>
 <div class=grid>
 <article data-kind=Websites><div class=art aria-hidden=true></div><h3>Field Notes</h3><p>Editorial website</p></article>
@@ -513,6 +615,56 @@ html[dir=rtl] .as-switch:after{left:auto;right:4px}html[dir=rtl] .as-switch[aria
 <details><summary><small>01</small>Define the brief</summary><p>Identify the audience, agree on goals and choose the pages the first release needs.</p></details>
 <details><summary><small>02</small>Design the system</summary><p>Set the type scale, test the palette and build reusable components for both themes.</p></details>
 <details><summary><small>03</small>Build and launch</summary><p>Check keyboard access and mobile layouts, then document how to edit each section.</p></details></section>
+<!--@@SCREENS-html-->
+<section id="theme-studio" class="as-page" hidden aria-labelledby="theme-title">
+  <div class="as-heading"><div><small>AS DESIGN UI &nbsp; / &nbsp; 02</small><h2 id="theme-title">Theme Studio</h2></div>
+  <p>Choose a brand colour. See how it translates to a dashboard, check contrast and export both themes.</p></div>
+  <div class="as-edit">
+    <div class="as-panel">
+      <h3>Brand colour</h3>
+      <div class="as-colour"><input id="seed" type="color" aria-label="Brand colour"><input id="seedHex" aria-label="Hex colour" maxlength="7" spellcheck="false"></div>
+      <div class="as-options"></div>
+      <label>Typeface<select id="asFont"><option>Geist</option><option>Segoe UI</option><option>Georgia</option></select></label>
+      <label>Corners<select id="asRadius"><option>12px</option><option>0px</option><option>6px</option><option>20px</option></select></label>
+      <label>Density<select id="asDensity"><option value="24px">Comfortable</option><option value="16px">Compact</option><option value="32px">Spacious</option></select></label>
+      <label>Elevation<select id="asDepth"><option value="soft">Soft</option><option value="flat">Flat</option><option value="raised">Raised</option></select></label>
+      <button id="asReset">Reset to defaults</button>
+    </div>
+    <div class="as-panel"><div class="flex"><h3>Live preview</h3><small id="asMode"></small></div>
+      <div class="as-report"><p>Monthly revenue</p><div class="flex"><h2>$24,860</h2><small>+18.4%</small></div>
+      <div id="asBars" aria-label="Monthly revenue, January to December"></div>
+      <div class="as-months"><span>Jan</span><span>Apr</span><span>Jul</span><span>Oct</span></div></div>
+      <div class="as-buttons"><button class="cta" id="asReport">View report</button><button id="asShare">Share</button></div>
+      <p id="asContrast"></p>
+    </div>
+  </div>
+  <div class="as-panel as-tones"><div class="flex"><h3>Tonal scale</h3><p>Select a shade to copy its value.</p></div><div id="asScale"></div></div>
+</section>
+<section id="components" class="as-page" hidden aria-labelledby="components-title">
+  <div class="as-heading"><div><small>AS DESIGN UI &nbsp; / &nbsp; 03</small><h2 id="components-title">Components</h2></div>
+  <p>Try each control in your theme. Copy the markup and pair it with your exported CSS.</p></div>
+  <div class="as-filter"><div class="as-buttons" id="asTabs"><button>All</button><button>Actions</button><button>Forms</button><button>Feedback</button></div>
+  <input type="search" id="asFind" aria-label="Search components" placeholder="Search components…"></div>
+  <div class="as-examples">
+    <div class="as-panel" data-type="Actions"><h3>Buttons</h3><div><button class="cta" id="asSave">Save</button><button id="asCancel">Cancel</button></div></div>
+    <div class="as-panel" data-type="Forms"><h3>Inputs</h3><div><input type="text" placeholder="Project name" aria-label="Project name" id="asName"></div></div>
+    <div class="as-panel" data-type="Forms"><h3>Switches</h3><div><input type="checkbox" role="switch" checked aria-label="Notifications"><input type="checkbox" role="switch" aria-label="Reminders"></div></div>
+    <div class="as-panel" data-type="Feedback"><h3>Status badges</h3><div class="as-status"><b>Active</b><b>Pending</b><b>Draft</b></div></div>
+    <div class="as-panel" data-type="Feedback"><h3>Progress</h3><div><input id="asProgress" type="range" value="75" aria-label="Progress"><output for="asProgress">75%</output></div></div>
+    <div class="as-panel" data-type="Feedback"><h3>Avatars</h3><div class="as-people"><b>AS</b><b>JL</b><b>MK</b><b>+4</b></div></div>
+  </div>
+  <p id="asEmpty" hidden>No matching components. Try a different category.</p>
+</section>
+<section id="docs" class="as-page" hidden aria-labelledby="docs-title">
+  <div class="as-heading"><div><small>AS DESIGN UI &nbsp; / &nbsp; 05</small><h2 id="docs-title">Documentation</h2></div><p>From a single colour to your first interface. Examples follow your active theme.</p></div>
+  <div class="as-guide"><div id="asTopics"><small>GET STARTED</small><button>Introduction</button><button>Installation</button><button>Quick start</button><small>FOUNDATIONS</small><button>Colors</button><button>Typography</button><button>Spacing</button><button>Motion</button><small>RESOURCES</small><a href="https://www.figma.com/design/7HgSFJEkyyf1V7b1upVFaM/">Figma file ↗</a><button id="asTokens">Export tokens</button></div>
+  <div class="as-reading"><select id="asTopic" aria-label="Documentation topic"></select><small id="asPath"></small><h2></h2><p></p><h3></h3>
+  <div class="as-sample"><div class="flex"><span>theme.css</span><button id="asCopy">Copy</button></div><pre></pre></div>
+  <h3>02 &nbsp; Preview a button</h3>
+  <div class="as-panel as-buttons"><a href="#theme-studio" class="cta">Get started</a><a href="#components">Learn more ↗</a></div>
+  <div class="flex"><button id="asNext"></button><button id="asPageCopy">Copy page</button></div></div></div>
+</section>
+<!--@@END-SCREENS-html-->
 <!--@@MOTION-HTML-->
 <section id=studio aria-labelledby=studio-title><div class=lab-head><h2 class=big id=studio-title>Motion Studio</h2><p>Turn a logo, illustration or photo into motion graphics. Every shape becomes a layer on a timeline and moves on real springs, with a camera, shadows and film grain. Merge or delete layers when the split isn't right, then export a video. Your image never leaves this browser.</p></div>
 <div class=ed>
@@ -662,7 +814,7 @@ const field=(()=>{
  const hx=v=>v.replace('#',''),mix=(a,b,k)=>{const pa=a.match(/\w\w/g).map(x=>parseInt(x,16)),pb=b.match(/\w\w/g).map(x=>parseInt(x,16));return 'rgb('+pa.map((v,i)=>Math.round(v+(pb[i]-v)*k)).join(',')+')'}
  const colors=()=>{const t=dark?p.dark:p.light;return {bg:hx(t.background),dot:hx(p.gray[dark?800:200]),glow:hx(p.brand[dark?300:400]),a:hx(t.primary),b:hx(t.text),c:hx(t.accent)}}
  function layout(){
-  col=colors();const r=hero.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);w=r.width;h=r.height
+  if(hero.hidden)return;col=colors();const r=hero.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);w=r.width;h=r.height
   cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);cell=w<700?12:16;dots=[];logo=[]
   for(let y=cell/2;y<h;y+=cell)for(let x=cell/2;x<w;x+=cell)dots.push({x,y})
   const sr=slot.getBoundingClientRect(),size=Math.min(sr.width,sr.height)*.86,step=size/32,ox=sr.left-r.left+(sr.width-size)/2,oy=sr.top-r.top+(sr.height-size)/2,test=document.createElement('canvas').getContext('2d')
@@ -694,7 +846,7 @@ const field=(()=>{
  new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start()}).observe(hero)
  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,150)})
  document.fonts.ready.then(layout);layout()
- return {recolor(flood){const next=colors();if(!flood||reduce){col=next;start();return}const b=$('theme').getBoundingClientRect(),r=hero.getBoundingClientRect();prev=col;col=next;wave={x:b.left+b.width/2-r.left,y:b.top+b.height/2-r.top,t:performance.now()};start()}}
+ return {layout,recolor(flood){const next=colors();if(!flood||reduce){col=next;start();return}const b=$('theme').getBoundingClientRect(),r=hero.getBoundingClientRect();prev=col;col=next;wave={x:b.left+b.width/2-r.left,y:b.top+b.height/2-r.top,t:performance.now()};start()}}
 })()
 // keep the pixels in step with the theme: a flood on mode change, an instant recolour on brand change
 {let lastDark=dark;const d0=draw;draw=()=>{d0();if(field)field.recolor(dark!==lastDark);lastDark=dark};$('picker').oninput=()=>draw()}
@@ -1322,4 +1474,170 @@ seg('feel',S.feel);seg('bg',S.bg);seg('ending',S.ending);syncUI();sampleLogo()
  all('.as-stack').forEach(s=>s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();s.click()}}))}
 
 /*@@END-MOTION-JS*/
+/*@@SCREENS-js*/
+// Additional screens share Website Starter's palette, view transitions and motion engine.
+;(()=>{
+const q=s=>document.querySelector(s)
+const options={asFont:'Geist',asRadius:'12px',asDensity:'24px',asDepth:'soft'}
+const query=new URLSearchParams(location.search)
+if(/^#[a-f0-9]{6}$/i.test(query.get('brand')))$('picker').value=query.get('brand')
+if(['light','dark'].includes(query.get('mode')))dark=query.get('mode')==='dark'
+let saved={}
+try{saved=JSON.parse(localStorage.getItem('as.studio'))||{}}catch{}
+for(const key in options){
+ const value=query.get(key)||saved[key]
+ if([...$(key).options].some(o=>o.value===value))$(key).value=value
+ $(key).onchange=()=>draw()
+}
+function prefs(){return Object.fromEntries(Object.keys(options).map(key=>[key,$(key).value]))}
+function copyText(value){
+ if(navigator.clipboard)return navigator.clipboard.writeText(value).then(()=>toast('Copied')).catch(()=>manual(value))
+ manual(value)
+}
+function manual(value){
+ const box=document.createElement('dialog'),area=document.createElement('textarea'),close=document.createElement('button')
+ area.value=value;area.readOnly=true;area.style.cssText='width:100%;height:12em;margin-bottom:12px';area.setAttribute('aria-label','Select and copy')
+ close.textContent='Close';close.onclick=()=>box.close();box.onclose=()=>box.remove()
+ box.append(area,close);document.body.append(box);box.showModal();area.select()
+}
+for(const [name,hex] of presets){
+ const b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name);b.style.background=hex;b.dataset.hex=hex
+ b.onclick=()=>vt(()=>choose(hex));q('.as-options').append(b)
+}
+for(const n of steps){
+ const b=document.createElement('button');b.innerHTML='<i></i>'+n
+ b.onclick=()=>copyText(p.brand[n]);$('asScale').append(b)
+}
+function choose(hex){$('picker').value=hex;draw();markPreset()}
+$('seed').oninput=e=>choose(e.target.value)
+$('seedHex').oninput=e=>{if(/^#?[a-f0-9]{6}$/i.test(e.target.value))choose('#'+e.target.value.replace('#',''))}
+$('seedHex').onblur=()=>{$('seedHex').value=p.base.brand.toUpperCase()}
+$('seedHex').onkeydown=e=>{if(e.key==='Enter')e.target.blur()}
+$('asReset').onclick=()=>{for(const k in options)$(k).value=options[k];choose($('picker').defaultValue);toast('Theme reset')}
+$('asShare').onclick=()=>{
+ const args=new URLSearchParams({...prefs(),brand:p.base.brand,mode:dark?'dark':'light'})
+ const url=new URL(location.href);url.search=args;url.hash='theme-studio'
+ if(url.protocol==='file:')manual('Open Website Starter.html with these settings appended to its URL:\n?'+args+'#theme-studio')
+ else copyText(url.href)
+}
+const monthly=[39,52,44,65,53,79,70,88,61,84,76,100].map((h,i)=>{
+ const s='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[i]+'   $'+Math.round(h*248.6).toLocaleString('en-US')
+ const bar=document.createElement('i');bar.style.setProperty('--h',h+'%');bar.title=s;$('asBars').append(bar);return s
+})
+$('asReport').onclick=()=>manual('Monthly revenue · USD\n\n'+monthly.join('\n'))
+const cards=all('.as-examples [data-type]'),tabs=all('#asTabs button')
+let group='All'
+function filterCards(){
+ const term=$('asFind').value.toLowerCase().trim()
+ cards.forEach(c=>c.hidden=(group!=='All'&&group!==c.dataset.type)||!c.querySelector('h3').textContent.toLowerCase().includes(term))
+ tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===group)))
+ $('asEmpty').hidden=cards.some(c=>!c.hidden)
+}
+tabs.forEach(b=>b.onclick=()=>{group=b.textContent;filterCards()});$('asFind').oninput=filterCards;filterCards()
+for(const c of cards){
+ const b=document.createElement('button');b.className='as-snippet';b.textContent='Copy HTML'
+ b.setAttribute('aria-label','Copy '+c.querySelector('h3').textContent+' HTML')
+ b.onclick=()=>copyText(c.querySelector('div').outerHTML);c.append(b)
+}
+let demo={name:'',flags:[true,false],value:75}
+try{demo=JSON.parse(localStorage.getItem('as.demo.v1'))||demo}catch{}
+const flags=all('.as-examples [role=switch]')
+$('asProgress').oninput=()=>q('output[for=asProgress]').textContent=$('asProgress').value+'%'
+function restore(){
+ $('asName').value=demo.name;flags.forEach((c,i)=>c.checked=demo.flags[i]);$('asProgress').value=demo.value;$('asProgress').oninput()
+}
+restore()
+$('asSave').onclick=()=>{
+ demo={name:$('asName').value,flags:flags.map(c=>c.checked),value:$('asProgress').value}
+ try{localStorage.setItem('as.demo.v1',JSON.stringify(demo))}catch{}
+ toast('Component settings saved')
+}
+$('asCancel').onclick=()=>{restore();toast('Changes discarded')}
+const topics=all('#asTopics button:not(#asTokens)')
+let topic=2
+function read(){
+ const label=topics[topic].textContent,t=dark?p.dark:p.light
+ const [title,body,step,code]=[
+ ['AS Design UI','Start with one colour. Use the same theme in your site, components and motion previews.','Use the theme','body {\n  background: var(--background);\n  color: var(--text);\n}'],
+ ['Installation','Export the CSS and link the file in your document head.','Load the stylesheet','<link rel="stylesheet" href="AS-Design-UI.css">'],
+ ['Your first theme','Choose a colour in Theme Studio, then export your theme as CSS variables.','Add your tokens',':root {\n  --brand: '+p.base.brand+';\n  --primary: '+t.primary+';\n  --on-primary: '+t['on-primary']+';\n}'],
+ ['Colours','Set data-theme="dark" on the root element to switch the exported stylesheet to dark mode.','Use semantic colours','button {\n  background: var(--primary);\n  color: var(--on-primary);\n}'],
+ ['Typography','Your CSS uses the font selected in Theme Studio. Load the font separately if needed.','Choose the typeface','body { font-family: var(--as-font), system-ui; }'],
+ ['Spacing','Density sets the padding on preview cards. Use the same spacing in your own panels.','Space your panels','.panel {\n  padding: var(--as-gap);\n  border-radius: var(--as-radius);\n}'],
+ ['Motion','Copy a preset from the motion library and include the two motion assets from the project.','Add the motion library','<link rel="stylesheet" href="motion/as-motion.css">\n<script defer src="motion/as-motion.js"></'+'script>']
+ ][topic]
+ $('asTopic').value=String(topic)
+ topics.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===topic)))
+ $('asPath').textContent=(topic<3?'GET STARTED':'FOUNDATIONS')+'   /   '+label.toUpperCase()
+ q('.as-reading h2').textContent=title;q('.as-reading p').textContent=body;q('.as-reading h3').textContent='01   '+step
+ q('.as-sample pre').textContent=code;q('.as-sample span').textContent=code.startsWith('<')?'index.html':'theme.css'
+ $('asNext').textContent='Next   /   '+topics[(topic+1)%topics.length].textContent+' →'
+}
+topics.forEach((b,i)=>{b.onclick=()=>{topic=i;read()};$('asTopic').add(new Option(b.textContent,i))})
+$('asTopic').onchange=e=>{topic=+e.target.value;read()}
+$('asNext').onclick=()=>{topic=(topic+1)%topics.length;read();$('docs').scrollIntoView()}
+$('asTokens').onclick=()=>$('export').click()
+$('asCopy').onclick=()=>copyText(q('.as-sample pre').textContent)
+$('asPageCopy').onclick=()=>copyText(q('.as-reading').innerText)
+const original=draw
+draw=()=>{
+ original()
+ const pref=prefs(),shadow={soft:'0 2px 6px rgb(0 0 0 / 4%)',raised:'0 12px 36px rgb(0 0 0 / 14%)',flat:'none'}
+ const extra={'as-font':'"'+pref.asFont+'"','as-radius':pref.asRadius,'as-gap':pref.asDensity,'as-shadow':shadow[pref.asDepth]}
+ Object.assign(p.base,extra)
+ Object.entries(extra).forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v))
+ try{localStorage.setItem('as.studio',JSON.stringify(pref))}catch{}
+ $('seed').value=p.base.brand;$('seedHex').value=p.base.brand.toUpperCase()
+ $('asMode').textContent=dark?'DARK':'LIGHT'
+ all('.as-options button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hex===p.base.brand)))
+ all('#asScale button').forEach((b,i)=>{const v=p.brand[steps[i]];b.firstChild.style.background=v;b.title='Copy '+v})
+ const t=dark?p.dark:p.light
+ $('asContrast').textContent='Button text contrast   '+contrast(t.primary,t['on-primary']).toFixed(2)+' : 1'
+ read()
+}
+$('picker').oninput=()=>draw();draw();markPreset()
+const menu=open=>{q('header nav').classList.toggle('open',open);$('asMenu').textContent=open?'Close ×':'Menu +';$('asMenu').setAttribute('aria-expanded',String(open))}
+$('asMenu').onclick=()=>menu(!q('header nav').classList.contains('open'))
+q('header nav').addEventListener('click',()=>menu(false))
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
+// Keep the original preset elements, replay controls and event handlers intact.
+const categories=all('#sections .cat')
+const jumps=document.createElement('nav')
+jumps.className='preset-jumps'
+jumps.setAttribute('aria-label','Motion categories')
+for(const category of categories){
+ const a=document.createElement('a')
+ a.href='#'+category.id
+ a.textContent=category.querySelector('h2').textContent
+ jumps.append(a)
+}
+$('motion-title').textContent='Three curves move everything.'
+$('curveList').before(jumps)
+const more=document.createElement('a')
+more.href='#motion'
+more.className='browse-motion'
+more.textContent='Explore all 21 motion presets →'
+$('studio').querySelector('.lab-head p').append(document.createElement('br'),more)
+const browse=more.cloneNode(true)
+$('components').querySelector('.as-heading p').append(document.createElement('br'),browse)
+function route(){
+ const id=location.hash.slice(1),target=$(id)
+ const view=target?.closest('#motion')?'motion':target?.closest('#studio')?'studio':['docs','components','theme-studio'].includes(id)?id:'home'
+ for(const section of all('main>section')){
+ const belongs=section.classList.contains('as-page')?section.id:['studio','motion'].includes(section.id)?section.id:'home'
+ section.hidden=belongs!==view
+ }
+ for(const a of all('header nav a')){
+ if(a.hash==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
+ }
+ document.title=({home:'Home',motion:'Motion Library',studio:'Motion Studio',components:'Components',docs:'Documentation','theme-studio':'Theme Studio'})[view]+' · AS Design UI'
+ menu(false)
+ if(view==='home'){slide();field?.layout()}
+ if(view!=='studio')q('#studio .st-play[aria-pressed=true]')?.click()
+ if(target&&!['home','top','motion','studio','docs','components','theme-studio'].includes(id))target.scrollIntoView({behavior:'instant'})
+ else window.scrollTo({top:0,behavior:'instant'})
+}
+addEventListener('hashchange',route);route()
+})()
+/*@@END-SCREENS-js*/
 </script></body></html>

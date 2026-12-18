@@ -1,0 +1,48 @@
+<section id="theme-studio" class="as-page" hidden aria-labelledby="theme-title">
+  <div class="as-heading"><div><small>AS DESIGN UI &nbsp; / &nbsp; 02</small><h2 id="theme-title">Theme Studio</h2></div>
+  <p>Choose a brand colour. See how it translates to a dashboard, check contrast and export both themes.</p></div>
+  <div class="as-edit">
+    <div class="as-panel">
+      <h3>Brand colour</h3>
+      <div class="as-colour"><input id="seed" type="color" aria-label="Brand colour"><input id="seedHex" aria-label="Hex colour" maxlength="7" spellcheck="false"></div>
+      <div class="as-options"></div>
+      <label>Typeface<select id="asFont"><option>Geist</option><option>Segoe UI</option><option>Georgia</option></select></label>
+      <label>Corners<select id="asRadius"><option>12px</option><option>0px</option><option>6px</option><option>20px</option></select></label>
+      <label>Density<select id="asDensity"><option value="24px">Comfortable</option><option value="16px">Compact</option><option value="32px">Spacious</option></select></label>
+      <label>Elevation<select id="asDepth"><option value="soft">Soft</option><option value="flat">Flat</option><option value="raised">Raised</option></select></label>
+      <button id="asReset">Reset to defaults</button>
+    </div>
+    <div class="as-panel"><div class="flex"><h3>Live preview</h3><small id="asMode"></small></div>
+      <div class="as-report"><p>Monthly revenue</p><div class="flex"><h2>$24,860</h2><small>+18.4%</small></div>
+      <div id="asBars" aria-label="Monthly revenue, January to December"></div>
+      <div class="as-months"><span>Jan</span><span>Apr</span><span>Jul</span><span>Oct</span></div></div>
+      <div class="as-buttons"><button class="cta" id="asReport">View report</button><button id="asShare">Share</button></div>
+      <p id="asContrast"></p>
+    </div>
+  </div>
+  <div class="as-panel as-tones"><div class="flex"><h3>Tonal scale</h3><p>Select a shade to copy its value.</p></div><div id="asScale"></div></div>
+</section>
+<section id="components" class="as-page" hidden aria-labelledby="components-title">
+  <div class="as-heading"><div><small>AS DESIGN UI &nbsp; / &nbsp; 03</small><h2 id="components-title">Components</h2></div>
+  <p>Try each control in your theme. Copy the markup and pair it with your exported CSS.</p></div>
+  <div class="as-filter"><div class="as-buttons" id="asTabs"><button>All</button><button>Actions</button><button>Forms</button><button>Feedback</button></div>
+  <input type="search" id="asFind" aria-label="Search components" placeholder="Search components…"></div>
+  <div class="as-examples">
+    <div class="as-panel" data-type="Actions"><h3>Buttons</h3><div><button class="cta" id="asSave">Save</button><button id="asCancel">Cancel</button></div></div>
+    <div class="as-panel" data-type="Forms"><h3>Inputs</h3><div><input type="text" placeholder="Project name" aria-label="Project name" id="asName"></div></div>
+    <div class="as-panel" data-type="Forms"><h3>Switches</h3><div><input type="checkbox" role="switch" checked aria-label="Notifications"><input type="checkbox" role="switch" aria-label="Reminders"></div></div>
+    <div class="as-panel" data-type="Feedback"><h3>Status badges</h3><div class="as-status"><b>Active</b><b>Pending</b><b>Draft</b></div></div>
+    <div class="as-panel" data-type="Feedback"><h3>Progress</h3><div><input id="asProgress" type="range" value="75" aria-label="Progress"><output for="asProgress">75%</output></div></div>
+    <div class="as-panel" data-type="Feedback"><h3>Avatars</h3><div class="as-people"><b>AS</b><b>JL</b><b>MK</b><b>+4</b></div></div>
+  </div>
+  <p id="asEmpty" hidden>No matching components. Try a different category.</p>
+</section>
+<section id="docs" class="as-page" hidden aria-labelledby="docs-title">
+  <div class="as-heading"><div><small>AS DESIGN UI &nbsp; / &nbsp; 05</small><h2 id="docs-title">Documentation</h2></div><p>From a single colour to your first interface. Examples follow your active theme.</p></div>
+  <div class="as-guide"><div id="asTopics"><small>GET STARTED</small><button>Introduction</button><button>Installation</button><button>Quick start</button><small>FOUNDATIONS</small><button>Colors</button><button>Typography</button><button>Spacing</button><button>Motion</button><small>RESOURCES</small><a href="https://www.figma.com/design/7HgSFJEkyyf1V7b1upVFaM/">Figma file ↗</a><button id="asTokens">Export tokens</button></div>
+  <div class="as-reading"><select id="asTopic" aria-label="Documentation topic"></select><small id="asPath"></small><h2></h2><p></p><h3></h3>
+  <div class="as-sample"><div class="flex"><span>theme.css</span><button id="asCopy">Copy</button></div><pre></pre></div>
+  <h3>02 &nbsp; Preview a button</h3>
+  <div class="as-panel as-buttons"><a href="#theme-studio" class="cta">Get started</a><a href="#components">Learn more ↗</a></div>
+  <div class="flex"><button id="asNext"></button><button id="asPageCopy">Copy page</button></div></div></div>
+</section>
