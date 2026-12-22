@@ -25,12 +25,12 @@ async function apply(msg){
  const paints=await figma.getLocalPaintStylesAsync()
  let group=collections.find(x=>key(x)==='theme')
  if(!group){
-   group=V.createVariableCollection('Chroma • Theme')
+   group=V.createVariableCollection('AS Design UI • Theme')
    mark(group,'theme')
    group.renameMode(group.defaultModeId,'Light')
  }
  let light=group.modes.find(x=>x.name==='Light'),dark=group.modes.find(x=>x.name==='Dark')
- if(!light)throw Error('Restore the Light mode name in Chroma • Theme and retry.')
+ if(!light)throw Error('Restore the Light mode name in the theme collection and retry.')
  if(!dark){
    try{dark={modeId:group.addMode('Dark')}}catch(e){
     if(!/limit|only 1|upgrade|plan/i.test(String(e.message)))throw e
@@ -73,7 +73,7 @@ async function apply(msg){
  for(const spec of styles){
    const name=(theme==='dark'?'Dark/':'')+spec[0],angle=spec[1]
    let style=paints.find(x=>key(x)===name)
-   if(!style){style=figma.createPaintStyle();mark(style,name);style.name='Chroma/'+name}
+   if(!style){style=figma.createPaintStyle();mark(style,name);style.name='AS Design UI/'+name}
    style.description=angle+'° · '+spec[4]
    const stops=spec.slice(2,4).map((k,position)=>({position,color:raw[k]||rgba(p[theme][k]),boundVariables:{color:V.createVariableAlias(refs[theme==='dark'&&!raw[k]?'Dark/'+k:k])}}))
    style.paints=[{type:'GRADIENT_LINEAR',gradientTransform:transform(angle),gradientStops:stops}]
@@ -103,7 +103,7 @@ async function apply(msg){
  figma.commitUndo()
  send({done:true,message:auditSite(refs,p,dark)||Object.keys(refs).length+' variables · '+(dark?'5 styles · Light + Dark':'10 styles · Light + Dark groups (1 mode)')})
 }
-figma.showUI(__html__,{width:380,height:680,title:'Chroma'})
+figma.showUI(__html__,{width:380,height:680,title:'AS Design UI'})
 let busy=false,pending=null
 if(figma.on)figma.on('selectionchange',()=>{pending=null;send({selection:true})})
 figma.ui.onmessage=async msg=>{
@@ -146,10 +146,10 @@ async function showcase(refs,group,dark,light){
   const style=paints.find(x=>key(x)===(night&&!dark?'Dark/':'')+name)
   await n.setFillStyleIdAsync(style.id)
  }
- const board=box(page,'Chroma / Color showcase',page.children.reduce((right,n)=>Math.max(right,n.x+n.width+120),-600),-660,1200,1320,'background',32)
+ const board=box(page,'AS Design UI / Color showcase',page.children.reduce((right,n)=>Math.max(right,n.x+n.width+120),-600),-660,1200,1320,'background',32)
  try{
  if(dark)board.setExplicitVariableModeForCollection(group,light.modeId)
- label(board,'CHROMA     /     COLOR SYSTEM',48,40,15,'focus-ring',true)
+ label(board,'AS DESIGN UI     /     COLOR SYSTEM',48,40,15,'focus-ring',true)
  const headline=label(board,'One color, two themes',46,68,54,'text',true);await grad(headline,'Text')
  const chip=box(board,'Brand source',944,55,208,68,'brand',34)
  label(chip,'Brand source',48,23,18,'on-brand',true)
@@ -199,7 +199,7 @@ const font=style=>({family:'Geist',style})
 await Promise.all(['Regular','Medium','SemiBold'].map(s=>figma.loadFontAsync(font(s))))
 const tokens={},ts={}
 for(const [name,nums,keys] of [['spacing',[0,2,4,8,12,16,24,32,40,48,64,80,96],[0,25,50,75,100,200,300,400,500,600,700,800,900]],['radius',[0,2,4,6,8,12,16,24,9999],[0,2,4,6,8,12,16,24,'full']]]){
- const g=groups.find(x=>key(x)==='studio-'+name)||V.createVariableCollection(groups.some(x=>x.name===name)?'Chroma '+name:name);mark(g,'studio-'+name)
+ const g=groups.find(x=>key(x)==='studio-'+name)||V.createVariableCollection(groups.some(x=>x.name===name)?'AS Design UI '+name:name);mark(g,'studio-'+name)
  nums.forEach((v,i)=>{let path=name+'/'+keys[i],x=floats.find(y=>y.name===path&&y.variableCollectionId===g.id)
  if(!x){x=V.createVariable(path,g,'FLOAT');x.scopes=[name==='radius'?'CORNER_RADIUS':'GAP'];x.setValueForMode(g.defaultModeId,v)}
  tokens[name+v]=x})
@@ -207,7 +207,7 @@ for(const [name,nums,keys] of [['spacing',[0,2,4,8,12,16,24,32,40,48,64,80,96],[
 for(const [type,sizes,weights] of [['Heading',[60,48,36,30,24,20],'000000'],['Title',[20,18,16,14,12],'11111'],['Body',[16,16,16,14,14,14],'210210'],['Button',[18,16,14,12],'2222'],['Caption',[14,14,12,12,12],'10210']]){
  sizes.forEach((z,i)=>{const name=type+'/'+type+(type==='Button'?'-'+['lg','md','sm','Xsm'][i]:' '+(i+1))
  let s=styles2.find(x=>key(x)==='studio-'+name)
- if(!s){s=figma.createTextStyle();mark(s,'studio-'+name);s.name=styles2.some(x=>x.name===name)?'Chroma/'+name:name;s.fontName=font(['Regular','Medium','SemiBold'][weights[i]]);s.fontSize=z;s.lineHeight={unit:'PIXELS',value:({60:60,48:48,36:40,30:36,24:32,20:28,18:28,16:24,14:20,12:16})[z]}}
+ if(!s){s=figma.createTextStyle();mark(s,'studio-'+name);s.name=styles2.some(x=>x.name===name)?'AS Design UI/'+name:name;s.fontName=font(['Regular','Medium','SemiBold'][weights[i]]);s.fontSize=z;s.lineHeight={unit:'PIXELS',value:({60:60,48:48,36:40,30:36,24:32,20:28,18:28,16:24,14:20,12:16})[z]}}
  ts[type+(i+1)]=s})
 }
 async function type(n,k,str){await n.setTextStyleIdAsync(ts[k].id);if(str){n.characters=str;n.name=str}return n}
@@ -234,11 +234,11 @@ function panel(name,w,h){
 }
 async function txt(parent,str,k,color='muted'){return type(label(parent,str,0,0,16,color),k)}
 const index=row(board,'Section index',1104,[
- await type(original[0],'Body1','CHROMA   /   COLOR STUDIO'),
+ await type(original[0],'Body1','AS DESIGN UI   /   COLOR STUDIO'),
  await txt(board,'01   Palette          02   Gradients          03   Storefront','Title4'),
  await txt(board,'FIGMA   /   LIVE THEME','Caption1','focus-ring')])
 const rule=box(board,'Rule',0,0,1104,1,'border')
-const copy=row(board,'Introduction',680,[await type(headline,'Heading1','One brand color\nTwo storefront themes'),await txt(board,'Open Chroma, enable Live sync and pick a color to update both previews.','Body3')],16,true)
+const copy=row(board,'Introduction',680,[await type(headline,'Heading1','One brand color\nTwo storefront themes'),await txt(board,'Open AS Design UI, enable Live sync and pick a color to update both previews.','Body3')],16,true)
 await type(chip.children[0],'Title1','Aa')
 layout(chip,'HORIZONTAL',0);chip.primaryAxisSizingMode='FIXED';chip.primaryAxisAlignItems='CENTER';chip.resize(80,80);round(chip,16)
 const brandCard=panel('Brand card',320,112)
@@ -640,7 +640,7 @@ async function prototypeSites(pair,refs,group,dark,light){
    const c=figma.createComponentFromNode(clone);created.push(c);c.name='State='+value;return c
   }
   function combine(parts,name){
-   const set=figma.combineAsVariants(parts,page);created.push(set);set.name='Chroma / Forma / '+mode+' / '+name
+   const set=figma.combineAsVariants(parts,page);created.push(set);set.name='AS Design UI / Forma / '+mode+' / '+name
    set.x=root.x;set.y=y
    if(dark)set.setExplicitVariableModeForCollection(group,night?dark.modeId:light.modeId)
    let offset=32
